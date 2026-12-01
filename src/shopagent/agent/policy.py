@@ -66,6 +66,9 @@ that merely lists stainless steel among its surfaces, while a clearly better mat
 its place.
 """
 _SUPERLATIVE_PICKS: Final[dict[rules.Superlative, Callable[[Sequence[ProductHit]], ProductHit]]] = {
+    "best_value": lambda products: min(
+        products, key=lambda p: (p.price_per_oz is None, p.price_per_oz or 0.0, p.price)
+    ),
     "cheapest": lambda products: min(products, key=lambda p: p.price),
     "priciest": lambda products: max(products, key=lambda p: p.price),
     "best_rated": lambda products: max(products, key=lambda p: (p.rating, p.rating_count)),

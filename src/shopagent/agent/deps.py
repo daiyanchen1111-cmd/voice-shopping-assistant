@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 from shopagent.agent.safety import SafetyKB
 from shopagent.config import Settings
-from shopagent.interfaces import ASREngine, LLMGateway, Toolbox, TTSEngine
+from shopagent.interfaces import ASREngine, Guardrail, LLMGateway, Toolbox, TTSEngine
 from shopagent.prompts import PromptLibrary
 
 
@@ -22,6 +22,7 @@ class AgentDeps:
         tts: Text-to-speech engine (``None`` disables spoken answers).
         prompts: Prompt library (``prompts/`` folder).
         safety_kb: Safety knowledge base (defaults to the packaged YAML).
+        guard: ProofAgent Nano runtime guardrail (``None``: not configured or off).
     """
 
     settings: Settings
@@ -31,3 +32,4 @@ class AgentDeps:
     tts: TTSEngine | None
     prompts: PromptLibrary
     safety_kb: SafetyKB = field(default_factory=SafetyKB.load)
+    guard: Guardrail | None = None

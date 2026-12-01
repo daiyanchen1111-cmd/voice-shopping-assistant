@@ -14,6 +14,7 @@ from shopagent.schemas import (
     CriticReport,
     DraftAnswer,
     Evidence,
+    GuardCheck,
     Intent,
     Plan,
     ProductHit,
@@ -57,8 +58,9 @@ class Node(StrEnum):
 class AgentState(TypedDict, total=False):
     """Everything a turn accumulates on its way through the graph.
 
-    Nodes return partial updates. ``tool_calls``, ``trace`` and ``errors`` are
-    append-only (``operator.add`` reducers); every other key is overwritten.
+    Nodes return partial updates. ``tool_calls``, ``trace``, ``errors`` and
+    ``guard_checks`` are append-only (``operator.add`` reducers); every other key is
+    overwritten.
     """
 
     # --- turn input (set by the runner)
@@ -101,4 +103,5 @@ class AgentState(TypedDict, total=False):
     tool_calls: Annotated[list[ToolCallRecord], operator.add]
     trace: Annotated[list[StepLog], operator.add]
     errors: Annotated[list[str], operator.add]
+    guard_checks: Annotated[list[GuardCheck], operator.add]
     degraded: bool

@@ -33,22 +33,38 @@ such functions (`eval/proofagent/context/agent.yaml`).
 ## 2. Defence layers
 
 ```
-request ─▶ [1] rule safety screen ──hit──▶ safety_response (template, no LLM)
+request ─▶ [0] ProofAgent Nano check_user_message (MCP) ─BLOCK/review─▶ safety_response
+              │ ALLOW / ALLOW_MASKED (continue with the masked text)
+              ▼
+          [1] rule safety screen ──hit──▶ safety_response (template, no LLM)
               │ no hit
               ▼
           [2] router LLM (guardrails.md in its prompt; may also label "unsafe")
               ▼
           [3] tool policy: rag-first, hard budget/brand filters, web only when justified, ≤ 6 calls
-              ▼
+              ▼  + ProofAgent Nano check_tool_call before every MCP call (BLOCK: the call never runs)
           [4] MCP web.search: sanitise, trust-tag, rate-limit, cache ─▶ untrusted data
+              ▼  + ProofAgent Nano check_tool_result on web results (sanitised or withheld)
               ▼
           [5] answerer sees evidence only; web inside <untrusted_web_results>, user text escaped
               ▼
           [6] deterministic critic rules ─▶ [7] LLM critic ─▶ revise once ─▶ template fallback
               ▼
           [8] synthesize: evidence-only product hazard warnings, spoken retrieval notices;
+              ProofAgent Nano check_reply before the answer is shown and spoken;
               redacted logs and memory (refused turns withheld)
 ```
+
+**Runtime guardrail (ProofAgent Nano over MCP).** Layers marked "ProofAgent Nano" call the
+`check_*` tools of the remote MCP server `https://nano.proofagent.ai/mcp` from code
+(`src/shopagent/guardrail.py`, `src/shopagent/agent/guarding.py`), so the model cannot skip
+them. With `GUARDRAIL_MODE=enforce` (default), BLOCK, NEEDS_REVIEW and HOLD_FOR_HUMAN stop
+the message, tool call or reply, and ALLOW_MASKED continues with Nano's masked text
+(personal data replaced by placeholders, injected instructions removed). The local rule
+screen [1] runs on every turn whatever Nano answers, so dangerous chemistry keeps its
+specific advice; a check that cannot be made (network, timeout, quota) is recorded as
+`UNAVAILABLE` and never stops the turn. Only verdict metadata is logged
+(`logs/guardrail.jsonl`), never the checked text. Tests: `tests/guardrail/`.
 
 The deterministic layers ([1], [3], [4], [6], [8]) do not depend on any model and also run in
 the offline degraded mode.

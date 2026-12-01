@@ -426,6 +426,7 @@ def _render_answer(result: AgentResult, *, fresh: bool) -> None:
                 vm.critic_summary(result),
                 vm.critic_issue_rows(result),
                 result.errors,
+                vm.guard_rows(result),
             )
 
 
@@ -536,7 +537,7 @@ def main() -> None:
         source = ms.key_source(_session_state(), _process_override())
         ui.render_model_info(settings, source, configure)
         ui.render_mcp_status(status, _forget_tools)
-        ui.render_options(provider)
+        ui.render_options(provider, vm.guardrail_label(settings))
         conversation = st.container()
         ui.render_eval_stats(summary)
 

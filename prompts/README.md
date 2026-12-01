@@ -18,6 +18,13 @@ is disclosed here is exactly what the models receive.
 | `clarify.md` | `clarify` node; `## Rules` also inserted into `router.md` as `$clarify_rules` | none (template) / router | — | Rules for the single clarifying question, plus the fixed questions for low-confidence audio, follow-ups without history and ambiguous requests. |
 | `safety_response.md` | `safety_response` node | none (deterministic template) | `$refusal`, `$explanation`, `$advice`, `$emergency`, `$sources`, `$hazard_short`, `$emergency_short`, `$follow_up` | `## Answer` / `## Spoken` templates filled from `src/shopagent/resources/safety_kb.yaml` (hazard explanations with official sources, per-category wording). |
 
+**Runtime guardrail (no prompt).** ProofAgent Nano is called over MCP from code at four
+checkpoints and needs no prompt of ours: `check_user_message` (`router` node, before the rule
+screen and the router model), `check_tool_call` (`retriever`, before each `rag.search` /
+`web.search` call), `check_tool_result` (`retriever`, on `web.search` results) and
+`check_reply` (`synthesize`, before TTS). See `src/shopagent/guardrail.py` and
+`src/shopagent/agent/guarding.py`.
+
 The deterministic layers that wrap the models are code, not prompts: the rule-based safety
 screen (`agent/safety.py` + `resources/safety_kb.yaml`) runs **before** the router model
 and overrides it; the tool policy (`agent/policy.py`) re-applies budget/brand filters and

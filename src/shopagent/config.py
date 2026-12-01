@@ -28,6 +28,9 @@ GEMINI_API_VERSION: Final = "v1beta"
 GEMINI_MIN_TIMEOUT_S: Final = 10.0
 """Shortest request deadline the Gemini API accepts ("Minimum allowed deadline is 10s")."""
 WebFixture = Literal["", "conflict", "empty", "wrong", "injection"]
+GuardrailMode = Literal["enforce", "monitor", "off"]
+NANO_MCP_URL: Final = "https://nano.proofagent.ai/mcp"
+"""ProofAgent Nano guardrail, served as a remote MCP server (Streamable HTTP, stateless)."""
 
 DEFAULT_FALLBACK_MODELS: Final[dict[LLMProvider, tuple[str, ...]]] = {
     "google_genai": ("gemma-4-26b-a4b-it",),
@@ -115,6 +118,19 @@ class Settings(BaseSettings):
     web_timeout_s: float = Field(default=25.0, gt=0)
     web_search_fixture: WebFixture = ""
 
+    # --- Runtime guardrail: ProofAgent Nano over MCP ---------------------------------------
+    # "enforce": a BLOCK / review verdict stops the message, tool call or reply;
+    # "monitor": verdicts are recorded and shown but never stop anything; "off": no checks.
+    # Without a key the guardrail is not configured and the local rule screen alone applies.
+    guardrail_mode: GuardrailMode = "enforce"
+    nano_key: SecretStr | None = Field(
+        default=None, validation_alias=AliasChoices("NANO_KEY", "PROOFAGENT_NANO_API_KEY")
+    )
+    nano_url: str = NANO_MCP_URL
+    nano_timeout_s: float = Field(default=8.0, gt=0)
+    # Also scan web.search results for indirect prompt injection (one extra check per search).
+    guard_web_results: bool = True
+
     # --- Voice ---------------------------------------------------------------------------
     asr_model: str = "small.en"
     asr_device: str = "cpu"
@@ -140,7 +156,12 @@ class Settings(BaseSettings):
     match_threshold: float = Field(default=85.0, ge=0, le=100)
 
     @field_validator(
-        "google_api_key", "openai_api_key", "anthropic_api_key", "serper_api_key", mode="after"
+        "google_api_key",
+        "openai_api_key",
+        "anthropic_api_key",
+        "serper_api_key",
+        "nano_key",
+        mode="after",
     )
     @classmethod
     def _empty_secret_is_unset(cls, value: SecretStr | None) -> SecretStr | None:
@@ -179,6 +200,11 @@ class Settings(BaseSettings):
     def tts_model_chain(self) -> tuple[str, ...]:
         """Return the Gemini TTS models to try: ``TTS_MODEL`` first, then the fallbacks."""
         return _model_chain(self.tts_model, self.tts_fallback_models, DEFAULT_TTS_FALLBACK_MODELS)
+
+    @property
+    def guardrail_enabled(self) -> bool:
+        """Whether ProofAgent Nano checks run (a key is set and the mode is not ``off``)."""
+        return self.guardrail_mode != "off" and self.nano_key is not None
 
     @property
     def has_llm_credentials(self) -> bool:

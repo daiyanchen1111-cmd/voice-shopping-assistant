@@ -178,15 +178,17 @@ def tools_card_html(status: vm.McpStatus) -> str:
     )
 
 
-def live_check_html(provider: str | None) -> str:
-    """Whether answers check live prices, and with which search service."""
+def live_check_html(provider: str | None, guardrail: str | None = None) -> str:
+    """Whether answers check live prices (and with which service), and the guardrail."""
     value = (
         f"On, {PROVIDER_LABELS.get(provider, provider)}"
         if provider
         else f"Off, catalog prices from {vm.CATALOG_YEAR}"
     )
-    row = _row("live", "sky", "Live web check", value, wrap=True)
-    return _section("Answer options", f'<div class="sa-sb-card">{row}</div>')
+    rows = _row("live", "sky", "Live web check", value, wrap=True)
+    if guardrail is not None:
+        rows += _row("critic-ok", "mint", "Runtime guardrail", guardrail, wrap=True)
+    return _section("Answer options", f'<div class="sa-sb-card">{rows}</div>')
 
 
 def conversation_html(thread_id: str, turn_count: int) -> str:

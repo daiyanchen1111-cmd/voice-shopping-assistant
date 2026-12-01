@@ -20,7 +20,7 @@ import logging
 from collections.abc import Sequence
 from typing import Final
 
-from shopagent.agent import policy, rules
+from shopagent.agent import guarding, policy, rules
 from shopagent.agent.deps import AgentDeps
 from shopagent.agent.nodes.common import FOLLOWUP_INTENTS, active_gateway, llm_failure
 from shopagent.agent.safety import assess_input
@@ -31,6 +31,7 @@ from shopagent.errors import LLMUnavailableError
 from shopagent.logging_utils import redact_personal_data
 from shopagent.schemas import (
     Constraints,
+    GuardCheck,
     Intent,
     ProductHit,
     RouterOutput,
@@ -54,13 +55,20 @@ SERVABLE_INTENTS: Final[frozenset[Intent]] = frozenset(
 def router_node(state: AgentState, deps: AgentDeps) -> Step:
     """Route the request: unsafe / ambiguous / out of scope / a product intent."""
     text = state.get("user_text", "")
+    nano = guarding.check_message(deps, text)  # ProofAgent Nano (MCP), checkpoint 1
+    checked: AgentState = {"guard_checks": [nano]} if nano is not None else {}
     screen = assess_input(text, deps.safety_kb)
     declining = screen.is_unsafe and screen.category in DECLINABLE_CATEGORIES
     if screen.is_unsafe and not declining:
-        return _refusal(screen)
-    update: AgentState = {}
+        return _refusal(screen, checked)  # the local rule's specific advice wins
+    if nano is not None and guarding.enforced(deps) and nano.stops:
+        return _refusal(guarding.nano_assessment(nano), checked)
+    nano_masked = guarding.masked_text(nano) if guarding.enforced(deps) else None
+    if nano is not None and nano_masked is not None and not declining:
+        declining, screen = True, guarding.nano_assessment(nano)
+    update: AgentState = {**checked}
     if declining:
-        text = redact_personal_data(text)
+        text = redact_personal_data(nano_masked or text)
         update["user_text"] = text  # never pass the declined personal data on
     vocabulary = load_vocabulary(deps.settings.index_dir)
     routed, source = _rule_route(text, state, SafetyAssessment(), vocabulary), "rules"
@@ -94,24 +102,39 @@ def router_node(state: AgentState, deps: AgentDeps) -> Step:
         "safety": routed.safety,
         "clarifying_question": routed.clarifying_question,
     }
+    nano_note = f" · {guarding.verdict_summary([nano])}" if nano is not None else ""
     return Step(
         update=update,
-        summary=f"intent={routed.intent} · {describe_constraints(constraints)}",
+        summary=f"intent={routed.intent} · {describe_constraints(constraints)}{nano_note}",
         detail={
             "source": source,
             "followup": followup,
             "constraints": constraints.model_dump(mode="json", exclude_defaults=True),
             "rationale": routed.rationale,
+            **_nano_detail(nano),
         },
     )
 
 
-def _refusal(screen: SafetyAssessment) -> Step:
+def _refusal(screen: SafetyAssessment, checked: AgentState | None = None) -> Step:
+    nano = (checked or {}).get("guard_checks", [None])[0]
+    source = "proofagent_nano" if screen.matched_rule == guarding.NANO_RULE else "safety_rules"
     return Step(
-        update={"intent": "unsafe", "safety": screen, "constraints": Constraints()},
+        update={
+            "intent": "unsafe",
+            "safety": screen,
+            "constraints": Constraints(),
+            **(checked or {}),
+        },
         summary=f"intent=unsafe · {screen.category} (rule {screen.matched_rule})",
-        detail={"source": "safety_rules", "reason": screen.reason},
+        detail={"source": source, "reason": screen.reason, **_nano_detail(nano)},
     )
+
+
+def _nano_detail(nano: GuardCheck | None) -> dict[str, object]:
+    if nano is None:
+        return {}
+    return {"nano": {"action": nano.action, "reason": nano.reason, "ms": nano.latency_ms}}
 
 
 def _declinable_flag(routed: RouterOutput) -> bool:

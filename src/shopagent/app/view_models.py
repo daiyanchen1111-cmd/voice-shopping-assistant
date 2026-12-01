@@ -20,6 +20,7 @@ from urllib.parse import urlparse
 
 import pandas as pd
 
+from shopagent.config import Settings
 from shopagent.logging_utils import redact
 from shopagent.schemas import (
     WEB_TOOL,
@@ -126,6 +127,17 @@ class ToolCallRow(TypedDict):
     sources: str
     query: str
     error: str
+
+
+class GuardRow(TypedDict):
+    """One ProofAgent Nano guardrail check of the current turn."""
+
+    checkpoint: str
+    check: str
+    target: str
+    verdict: str
+    latency_ms: int
+    reason: str
 
 
 class CriticIssueRow(TypedDict):
@@ -609,6 +621,57 @@ def _live_badges(tool_calls: Sequence[ToolCallRecord]) -> list[Badge]:
     return badges
 
 
+GUARD_CHECKPOINT_LABELS: Final[dict[str, str]] = {
+    "user_message": "1 · user message",
+    "tool_call": "2a · tool call",
+    "tool_result": "2b · tool result",
+    "reply": "3 · reply",
+}
+
+
+def guard_rows(result: AgentResult) -> list[GuardRow]:
+    """The turn's ProofAgent Nano checks, in the order they ran."""
+    return [
+        GuardRow(
+            checkpoint=GUARD_CHECKPOINT_LABELS.get(check.checkpoint, check.checkpoint),
+            check=check.tool,
+            target=check.target,
+            verdict=check.action,
+            latency_ms=check.latency_ms,
+            reason=redact(check.reason),
+        )
+        for check in result.guard_checks
+    ]
+
+
+def guard_badge(result: AgentResult) -> Badge | None:
+    """Badge summarizing the ProofAgent Nano checks of the turn (``None`` when none ran)."""
+    checks = result.guard_checks
+    if not checks:
+        return None
+    if any(check.stops for check in checks):
+        return Badge(label="ProofAgent guardrail blocked", tone="danger", icon=":material/gpp_bad:")
+    if any(check.masked for check in checks):
+        return Badge(label="ProofAgent guardrail masked", tone="warning", icon=":material/shield:")
+    if all(check.action == "UNAVAILABLE" for check in checks):
+        return Badge(label="Guardrail unreachable", tone="warning", icon=":material/gpp_bad:")
+    passed = sum(check.action == "ALLOW" for check in checks)
+    return Badge(
+        label=f"ProofAgent guardrail: {passed}/{len(checks)} checks passed",
+        tone="success",
+        icon=":material/shield:",
+    )
+
+
+def guardrail_label(settings: Settings) -> str:
+    """Sidebar text: whether ProofAgent Nano guards the turns, and in which mode."""
+    if settings.guardrail_mode == "off":
+        return "Off (GUARDRAIL_MODE=off)"
+    if settings.nano_key is None:
+        return "Off, set NANO_KEY to enable ProofAgent Nano"
+    return f"On, ProofAgent Nano over MCP ({settings.guardrail_mode})"
+
+
 def status_badges(result: AgentResult) -> list[Badge]:
     """Badges shown above the answer: intent, degraded/fallback mode, critic, live check, time.
 
@@ -628,6 +691,8 @@ def status_badges(result: AgentResult) -> list[Badge]:
     if critic := _critic_badge(result):
         badges.append(critic)
     badges.extend(_live_badges(result.tool_calls))
+    if guard := guard_badge(result):
+        badges.append(guard)
     badges.append(
         Badge(label=format_duration(_total_ms(result)), tone="neutral", icon=":material/timer:")
     )

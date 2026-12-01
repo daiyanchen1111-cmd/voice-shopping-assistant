@@ -1,0 +1,7 @@
+parent_asin,usable,amazon_brand,amazon_title,cpdat_product_id,cpdat_title,cpdat_family,n_chem,score,method
+B0TEST0001,True,EcoShine,EcoShine Plant-Based Stainless Steel Cleaner Spray,9001,ecoshine stainless steel cleaner,metal specific,2,96.0,brand+title
+B0TEST0004,True,Method,"Method Daily Granite Cleaner, Orange Tangerine",9004,daily granite cleaner orange tangerine,general household cleaning,3,95.0,brand+title
+B0TEST0005,True,Clorox,Clorox Scentiva Bleach-Free Disinfecting Wipes,9005,clorox bleach wipes,general household cleaning,2,100.0,brand+title
+B0TEST0006,True,Scrubbing Bubbles,Scrubbing Bubbles Bathroom Grime Fighter Aerosol,9006,scrubbing bubbles,bathroom,4,100.0,brand+title
+B0TEST0007,True,Zep,Zep Heavy-Duty Oven and Grill Cleaner,9007,oven grill cleaner,appliance cleaner,3,100.0,brand+title
+B0TEST0008,True,Old English,Old English Lemon Oil Furniture Polish,9008,old english lemon oil polish,wood specific,2,85.0,brand+title

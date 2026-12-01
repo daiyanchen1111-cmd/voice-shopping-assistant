@@ -3,10 +3,12 @@
 .env.*
 !.env.example
 
-# Data, indexes and runtime artefacts (rebuilt by `make data preprocess index`)
-data/
-logs/
-audio_out/
+# Data, indexes and runtime artefacts (rebuilt by `make data preprocess index`).
+# Anchored with a leading slash: a bare `data/` also matched src/shopagent/data/ and
+# tests/data/, so the preprocessing/indexing package and its tests were never committed.
+/data/
+/logs/
+/audio_out/
 eval/voice/synth/
 eval/results/cache/
 
@@ -25,3 +27,7 @@ dist/
 .ipynb_checkpoints/
 .DS_Store
 .claude/
+.superpowers/
+
+# Which Python env the demo scripts use (conda or venv), written by scripts/setup_mac.command
+.demo_env

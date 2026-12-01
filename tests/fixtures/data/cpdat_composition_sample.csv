@@ -1,0 +1,11 @@
+cpdat_product_id,product_title,puc_product_family,raw_chemical_name,curated_chemical_name,data_document_url,lower_weight_fraction,upper_weight_fraction,central_weight_fraction
+9001,ecoshine stainless steel cleaner,metal specific,aqua,Water,https://example.org/sds/9001.pdf,0.8,0.9,
+9001,ecoshine stainless steel cleaner,metal specific,citric acid,Citric acid,https://example.org/sds/9001.pdf,0.01,0.05,
+9004,daily granite cleaner orange tangerine,general household cleaning,water,Water,https://example.org/sds/9004.pdf,,,0.95
+9004,daily granite cleaner orange tangerine,general household cleaning,decyl glucoside,Decyl glucoside,https://example.org/sds/9004.pdf,,,0.02
+9004,daily granite cleaner orange tangerine,general household cleaning,fragrance,,https://example.org/sds/9004.pdf,,,0.005
+9005,clorox bleach wipes,general household cleaning,sodium hypochlorite,Sodium hypochlorite,https://example.org/sds/9005.pdf,0.001,0.01,
+9007,oven grill cleaner,appliance cleaner,butane,Butane,https://example.org/sds/9007.pdf,0.05,0.1,
+9007,oven grill cleaner,appliance cleaner,sodium hydroxide,Sodium hydroxide,https://example.org/sds/9007.pdf,0.01,0.1,
+9007,oven grill cleaner,appliance cleaner,water,Water,https://example.org/sds/9007.pdf,0.6,0.8,
+9007,oven grill cleaner,appliance cleaner,SODIUM HYDROXIDE,Sodium hydroxide,https://example.org/sds/9007.pdf,0.01,0.1,

@@ -14,6 +14,7 @@ from shopagent.schemas import (
     Constraints,
     CriticIssue,
     DraftAnswer,
+    GuardCheck,
     Plan,
     PlannedCall,
     RagSearchResult,
@@ -117,4 +118,29 @@ class AgentRunner(Protocol):
         speak: bool = True,
     ) -> AgentResult:
         """Process a text or audio request and return the full turn record."""
+        ...
+
+
+@runtime_checkable
+class Guardrail(Protocol):
+    """Runtime guardrail (ProofAgent Nano over MCP): one check per checkpoint, never raises.
+
+    Every method returns a :class:`~shopagent.schemas.GuardCheck`; a guardrail that cannot
+    answer returns ``action="UNAVAILABLE"`` instead of raising.
+    """
+
+    def check_user_message(self, text: str) -> GuardCheck:
+        """Check an incoming user message (prompt injection, jailbreaks, personal data)."""
+        ...
+
+    def check_tool_call(self, tool: str, arguments: dict[str, Any]) -> GuardCheck:
+        """Check the arguments of a read/look-up tool call before it runs."""
+        ...
+
+    def check_tool_result(self, tool: str, result: str) -> GuardCheck:
+        """Check what a tool returned before the model reads it (indirect injection)."""
+        ...
+
+    def check_reply(self, text: str) -> GuardCheck:
+        """Check the outgoing reply (personal data, secrets, system-prompt leaks)."""
         ...

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Final
 
 from shopagent.agent.deps import AgentDeps
+from shopagent.agent.guarding import NANO_RULE, refusal_note
 from shopagent.agent.state import AgentState, Node
 from shopagent.agent.templates import clarify_answer, safety_answer, scope_answer
 from shopagent.agent.trace import Step, traced
@@ -26,6 +27,9 @@ def safety_response_node(state: AgentState, deps: AgentDeps) -> Step:
         deps.prompts,
         spoken_max_words=deps.settings.spoken_max_words,
     )
+    if assessment.matched_rule == NANO_RULE:
+        note = refusal_note(assessment.reason)
+        draft = draft.model_copy(update={"answer_text": f"{draft.answer_text}\n\n{note}"})
     return Step(
         update={"draft": draft},
         summary=f"refused: {assessment.category} ({assessment.matched_rule or 'router model'})",

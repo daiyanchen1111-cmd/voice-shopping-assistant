@@ -25,7 +25,8 @@ from shopagent.agent.llm_gateway import LangChainGateway
 from shopagent.agent.state import AgentState
 from shopagent.config import Settings, get_settings
 from shopagent.errors import ConfigurationError
-from shopagent.interfaces import ASREngine, LLMGateway, Toolbox, TTSEngine
+from shopagent.guardrail import NanoGuard
+from shopagent.interfaces import ASREngine, Guardrail, LLMGateway, Toolbox, TTSEngine
 from shopagent.llm import PromptLogCallback
 from shopagent.logging_utils import JsonlWriter, redact, write_json
 from shopagent.prompts import PromptLibrary
@@ -177,6 +178,7 @@ class ShopAgentRunner:
             "tool_calls": [],
             "trace": [],
             "errors": [],
+            "guard_checks": [],
         }
 
     def _write_run_log(self, result: AgentResult) -> None:
@@ -213,6 +215,7 @@ def build_runner(settings: Settings | None = None) -> ShopAgentRunner:
             asr=_build_asr(settings),
             tts=_build_tts(settings),
             prompts=prompts,
+            guard=_build_guard(settings),
         )
     )
 
@@ -246,6 +249,7 @@ def with_settings(base: ShopAgentRunner, settings: Settings) -> ShopAgentRunner:
             tts=_build_tts(settings),
             prompts=deps.prompts,
             safety_kb=deps.safety_kb,
+            guard=_build_guard(settings),
         )
     )
 
@@ -290,6 +294,7 @@ def _to_result(state: AgentState, run_id: str, thread_id: str, total_ms: int) ->
         fallback_used=state.get("fallback_used", False),
         degraded=state.get("degraded", False),
         errors=state.get("errors", []),
+        guard_checks=state.get("guard_checks", []),
         total_ms=total_ms,
     )
 
@@ -313,6 +318,14 @@ def _build_gateway(settings: Settings, prompts: PromptLibrary) -> LLMGateway | N
         return None
     callback = PromptLogCallback(JsonlWriter(settings.log_dir / PROMPT_LOG))
     return LangChainGateway(settings, prompts, callback)
+
+
+def _build_guard(settings: Settings) -> Guardrail | None:
+    """ProofAgent Nano (MCP) when a key is set and ``GUARDRAIL_MODE`` is not ``off``."""
+    guard = NanoGuard.from_settings(settings)
+    if guard is None:
+        logger.info("ProofAgent Nano guardrail not configured (set NANO_KEY to enable it)")
+    return guard
 
 
 def _build_toolbox(settings: Settings) -> Toolbox:

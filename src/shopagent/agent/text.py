@@ -9,7 +9,9 @@ from typing import Final
 from shopagent.number_words import UNIT_WORDS
 
 SHORT_TITLE_WORDS: Final = 6
-_TITLE_BREAK = re.compile(r"\s*(?:,|\(|\||\s-\s|\s–\s)")
+# A sentence break ("… Refill Pack. Includes 2 Pods") also ends the name; "Dr. Bronner"
+# and "22 oz. (a)" do not (an abbreviation, or no capital letter after the period).
+_TITLE_BREAK = re.compile(r"\s*(?:,|\(|\||\s-\s|\s–\s|(?<=[a-z]{3})\.\s+(?=[A-Z]))")
 _TRAILING_CONNECTORS = frozenset({"and", "&", "with", "for", "of", "the", "in", "to", "-"})
 _MAX_SPELLED_COUNT = 9
 _COMPOUND_LABELS = frozenset(

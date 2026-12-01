@@ -19,7 +19,7 @@ from shopagent.brands import FALLBACK_VOCABULARY, BrandVocabulary
 from shopagent.number_words import NUMBER_PHRASE, WORD_VALUES, phrase_value
 from shopagent.schemas import Constraints, EcoAttribute, Intent, SortBy, Surface
 
-Superlative = Literal["cheapest", "priciest", "best_rated"]
+Superlative = Literal["best_value", "cheapest", "priciest", "best_rated"]
 
 # --------------------------------------------------------------------------- vocabularies
 
@@ -71,6 +71,12 @@ _ORDINAL_REFERENCE: Final = re.compile(
     re.IGNORECASE,
 )
 _SUPERLATIVES: Final[tuple[tuple[Superlative, str], ...]] = (
+    # Unit price first: "cheapest per ounce" selects by $/oz, not by sticker price.
+    (
+        "best_value",
+        r"\b(?:cheapest|lowest|best)(?:\s+price)?\s+(?:per|an?|by\s+the)\s+(?:fl\.?\s*)?"
+        r"(?:ounce|oz)\b|\bbest\s+value\b|\b(?:lowest|cheapest|best)\s+unit\s+price\b",
+    ),
     ("cheapest", r"\bcheapest\b|\bleast expensive\b|\bmost affordable\b|\blowest[\s-]priced?\b"),
     ("priciest", r"\bmost expensive\b|\bpriciest\b|\bhighest[\s-]priced?\b"),
     ("best_rated", r"\b(?:best|highest|top)[\s-]rated\b|\bbest[\s-]reviewed\b|\bhighest rating\b"),
@@ -308,6 +314,13 @@ _REFERENCE_WORDS: Final = frozenset(
         "versus",
         "between",
         "difference",
+        "per",
+        "ounce",
+        "ounces",
+        "oz",
+        "fl",
+        "unit",
+        "value",
         "1st",
         "2nd",
         "3rd",
@@ -467,6 +480,8 @@ def classify_intent(
         return "compare"
     if _FOLLOWUP.search(text):
         return "followup_refine"
+    if has_history and not about_products and superlative(text) is not None:
+        return "followup_refine"  # "which is the best value per ounce?" about the shown ones
     if _PRONOUN_QUESTION.match(text):
         return "product_question" if has_history else "followup_refine"
     if has_history and _REFINE.search(text):

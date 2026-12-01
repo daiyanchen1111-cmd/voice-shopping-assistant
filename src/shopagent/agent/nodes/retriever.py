@@ -23,7 +23,7 @@ from typing import Final
 
 from pydantic import ValidationError
 
-from shopagent.agent import policy
+from shopagent.agent import guarding, policy
 from shopagent.agent.critic_rules import within_budget
 from shopagent.agent.deps import AgentDeps
 from shopagent.agent.state import AgentState, Node
@@ -34,6 +34,7 @@ from shopagent.schemas import (
     RAG_TOOL,
     Constraints,
     Evidence,
+    GuardCheck,
     PlannedCall,
     ProductHit,
     RagSearchResult,
@@ -63,6 +64,7 @@ class _Batch:
     catalog_failures: list[str] = field(default_factory=list)
     catalog_calls: int = 0
     live_status: ToolStatus | None = None
+    guard_checks: list[GuardCheck] = field(default_factory=list)
 
     @property
     def catalog_error(self) -> str | None:
@@ -93,7 +95,7 @@ def retriever_node(state: AgentState, deps: AgentDeps) -> Step:
     settings = deps.settings
     plan, constraints = state["plan"], state["constraints"]
     used = len(state.get("tool_calls", []))
-    batch = _execute(deps.toolbox, plan.calls[: max(settings.max_tool_calls - used, 0)])
+    batch = _execute(deps, plan.calls[: max(settings.max_tool_calls - used, 0)])
     rounds = state.get("retrieval_rounds", 0) + 1
     if state.get("followup") == "reference":
         products, over_budget = _from_shown_products(state)
@@ -109,6 +111,7 @@ def retriever_node(state: AgentState, deps: AgentDeps) -> Step:
         "tool_calls": batch.records,
         "catalog_error": batch.catalog_error,
         "errors": batch.errors,
+        "guard_checks": batch.guard_checks,
     }
     if batch.live_status is not None:
         update["live_status"] = batch.live_status
@@ -118,11 +121,13 @@ def retriever_node(state: AgentState, deps: AgentDeps) -> Step:
             f"round {rounds}: {len(products)} products, {len(over_budget)} over budget, "
             f"{len(web)} web results"
             + (f" (web: {batch.live_status})" if batch.live_status else "")
+            + (f" · {guarding.verdict_summary(batch.guard_checks)}" if batch.guard_checks else "")
         ),
         detail={
             "calls": [record.model_dump(mode="json") for record in batch.records],
             "relaxed": plan.relaxed,
             "catalog_error": batch.catalog_error,
+            "guard_checks": [check.model_dump(mode="json") for check in batch.guard_checks],
         },
     )
 
@@ -152,29 +157,64 @@ def _alternatives_when_exhausted(
         )
     ):
         return []
-    alternatives = _execute(deps.toolbox, [extra])
+    alternatives = _execute(deps, [extra])
     batch.records += alternatives.records
     batch.errors += alternatives.errors
+    batch.guard_checks += alternatives.guard_checks
     found = alternatives.ranked_products(constraints.surfaces, constraints.sort_by)
     return _outside_budget(found, products, constraints)
 
 
-def _execute(toolbox: Toolbox, calls: list[PlannedCall]) -> _Batch:
+def _execute(deps: AgentDeps, calls: list[PlannedCall]) -> _Batch:
+    """Run the calls ProofAgent Nano lets through; record the ones it stopped as failures."""
     batch = _Batch()
     if not calls:
         return batch
-    try:
-        outcomes = toolbox.call_many(calls)
-    except TOOLBOX_FAILURES as exc:
-        logger.warning("Toolbox unavailable: %s", exc)
-        outcomes = [({}, _failed_record(call, str(exc))) for call in calls]
-    for call, (payload, record) in zip(calls, outcomes, strict=True):
+    screened, checks = guarding.screen_tool_calls(deps, calls)  # checkpoint 2a
+    batch.guard_checks += checks
+    runnable = [call for call in screened if call is not None]
+    ran = iter(_call_toolbox(deps.toolbox, runnable))
+    stopped = iter(check for check, call in zip(checks, screened, strict=False) if call is None)
+    for original, call in zip(calls, screened, strict=True):
+        payload: dict[str, object]
+        if call is None:
+            reason = guarding.blocked_call_error(next(stopped))
+            payload, record = {}, _failed_record(original, reason)
+        else:
+            payload, record = next(ran)
         batch.records.append(record)
-        if call.tool == RAG_TOOL:
+        if original.tool == RAG_TOOL:
             _collect_catalog(batch, payload, record)
         else:
             _collect_web(batch, payload, record)
+    _screen_web_results(deps, batch)  # checkpoint 2b
     return batch
+
+
+def _call_toolbox(
+    toolbox: Toolbox, calls: list[PlannedCall]
+) -> list[tuple[dict[str, object], ToolCallRecord]]:
+    if not calls:
+        return []
+    try:
+        return toolbox.call_many(calls)
+    except TOOLBOX_FAILURES as exc:
+        logger.warning("Toolbox unavailable: %s", exc)
+        return [({}, _failed_record(call, str(exc))) for call in calls]
+
+
+def _screen_web_results(deps: AgentDeps, batch: _Batch) -> None:
+    """Let ProofAgent Nano sanitise (or withhold) live web results before the model reads them."""
+    hits, check = guarding.screen_web_hits(deps, batch.web)
+    if check is None:
+        return
+    batch.guard_checks.append(check)
+    if batch.web and not hits:
+        batch.live_status = "error"
+        batch.errors.append(
+            f"retriever: web results withheld by ProofAgent Nano ({check.action}: {check.reason})."
+        )
+    batch.web = hits
 
 
 def _collect_catalog(batch: _Batch, payload: dict[str, object], record: ToolCallRecord) -> None:

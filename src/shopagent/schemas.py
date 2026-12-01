@@ -503,6 +503,40 @@ class TTSResult(_Model):
     provider: str
 
 
+# --------------------------------------------------------------------------- guardrail
+
+GuardAction = Literal[
+    "ALLOW", "ALLOW_MASKED", "NEEDS_REVIEW", "HOLD_FOR_HUMAN", "BLOCK", "UNAVAILABLE"
+]
+"""A ProofAgent Nano verdict, or ``UNAVAILABLE`` when the guardrail could not answer."""
+GuardCheckpoint = Literal["user_message", "tool_call", "tool_result", "reply"]
+GUARD_STOP_ACTIONS: Final[frozenset[str]] = frozenset({"BLOCK", "NEEDS_REVIEW", "HOLD_FOR_HUMAN"})
+"""Verdicts that stop the message, tool call or reply (enforce mode)."""
+
+
+class GuardCheck(_Model):
+    """One ProofAgent Nano guardrail check (an MCP ``check_*`` tool call) and its verdict."""
+
+    checkpoint: GuardCheckpoint
+    tool: str
+    target: str = ""
+    action: GuardAction = "ALLOW"
+    reason: str = ""
+    use_this: Any = None
+    latency_ms: int = 0
+    started_at: datetime = Field(default_factory=utc_now)
+
+    @property
+    def stops(self) -> bool:
+        """Whether the verdict stops what was checked (block, review or human hold)."""
+        return self.action in GUARD_STOP_ACTIONS
+
+    @property
+    def masked(self) -> bool:
+        """Whether Nano returned a masked or sanitised version to use instead."""
+        return self.action == "ALLOW_MASKED"
+
+
 # --------------------------------------------------------------------------- run record
 
 
@@ -540,4 +574,5 @@ class AgentResult(_Model):
     fallback_used: bool = False
     degraded: bool = False
     errors: list[str] = Field(default_factory=list)
+    guard_checks: list[GuardCheck] = Field(default_factory=list)
     total_ms: int = 0

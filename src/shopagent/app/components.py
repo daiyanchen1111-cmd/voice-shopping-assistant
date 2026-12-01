@@ -185,8 +185,9 @@ def render_execution(
     critic: str,
     issues: Sequence[vm.CriticIssueRow],
     errors: Sequence[str],
+    guard: Sequence[vm.GuardRow] = (),
 ) -> None:
-    """The collapsible agent-execution log: node timeline, tool calls, critic, errors.
+    """The collapsible agent-execution log: node timeline, tool calls, guardrail, critic.
 
     Args:
         label: Expander title, e.g. ``Agent execution: 9 steps in 8.4 s``.
@@ -195,6 +196,7 @@ def render_execution(
         critic: One-sentence critic verdict.
         issues: Critic issues, if any.
         errors: Errors the runner recovered from during the turn.
+        guard: ProofAgent Nano checks from ``view_models.guard_rows``.
     """
     with st.expander(_label(label), icon=":material/account_tree:"):
         if steps:
@@ -219,6 +221,13 @@ def render_execution(
             )
         else:
             st.caption("No tools were called in this turn.")
+        st.markdown("**Guardrail checks** (ProofAgent Nano over MCP)")
+        if guard:
+            st.dataframe(
+                pd.DataFrame(list(guard)), hide_index=True, placeholder=vm.MISSING, width="stretch"
+            )
+        else:
+            st.caption("The guardrail is off for this turn (set NANO_KEY to enable it).")
         st.markdown(f"**Critic.** {vm.md_escape(critic)}")
         if issues:
             st.dataframe(
@@ -408,9 +417,9 @@ def render_mcp_status(status: vm.McpStatus, on_refresh: Callable[[], None]) -> N
         st.button("Check again", key="refresh_tools", type="tertiary", on_click=on_refresh)
 
 
-def render_options(provider: str | None) -> None:
-    """Whether answers check live prices (spoken answers are toggled in the hero)."""
-    st.html(sb.live_check_html(provider))
+def render_options(provider: str | None, guardrail: str | None = None) -> None:
+    """Live price checks and the runtime guardrail (spoken answers are toggled in the hero)."""
+    st.html(sb.live_check_html(provider, guardrail))
 
 
 def render_conversation(

@@ -6,13 +6,14 @@ Ask by voice: *"Recommend an eco-friendly stainless-steel cleaner under fifteen 
 - searches a private Amazon catalog (and, when you ask for current prices, the live web) through an MCP server;
 - reconciles the two sources;
 - answers in about 15 seconds of speech, with an on-screen comparison table and a citation for every claim;
-- applies safety guardrails.
+- applies safety guardrails: local rule screens plus the ProofAgent Nano guardrail over MCP at every checkpoint.
 
 Every turn is evaluated end to end with ProofAgent and a stage-attributed scenario suite.
 
 ```
 🎙 Voice → ASR (Whisper) → Router → Planner → Retriever (MCP: rag.search / web.search) → Reconciler
         → Answerer → Critic → TTS → 🔊        orchestrated by LangGraph · evaluated by ProofAgent
+          🛡 ProofAgent Nano (MCP) checks the message, every tool call, web results and the reply
 ```
 
 | | |
@@ -24,6 +25,7 @@ Every turn is evaluated end to end with ProofAgent and a stage-attributed scenar
 | Voice | faster-whisper `small.en` (segment timestamps, low-confidence → clarify); Gemini TTS with macOS `say` fallback |
 | LLM | Model-agnostic via `LLM_PROVIDER` / `LLM_MODEL`: Gemini by default, or OpenAI, Anthropic, Ollama |
 | UI | Streamlit with a clay design: a 3D winged microphone (Three.js, `st.components.v2`) that records, takes typed or uploaded requests, lists the top picks and plays the answer; cards for the transcript, sources, execution steps and comparison table; evaluation scorecards (screenshot: `docs/screenshots/ui-hero.png`) |
+| Runtime guardrail | **ProofAgent Nano over MCP** (`https://nano.proofagent.ai/mcp`): every turn is checked at four checkpoints — user message, each MCP tool call, `web.search` results, reply — from code, so the model cannot skip a check; `GUARDRAIL_MODE=enforce` stops on BLOCK / review |
 | Safety | Rule-based screens (chemical mixing, toxic gas, ingestion, medical misuse, secrets, PII, prompt injection, price manipulation); untrusted-web delimiting; rule-based critic |
 | Offline mode | With no keys or no network, the whole pipeline still runs: rule router, default plan, local retrieval, template answers, `say` |
 
@@ -48,7 +50,7 @@ Your key is saved only in `.env` on your computer, which `.gitignore` keeps out 
 ```bash
 conda create -n voiceshop python=3.12 -y && conda activate voiceshop
 make setup                      # pip install -e ".[dev,providers,eval]"
-cp .env.example .env            # then add GOOGLE_API_KEY / GEMINI_API_KEY (and optionally SERPER_API_KEY)
+cp .env.example .env            # then add GOOGLE_API_KEY / GEMINI_API_KEY, NANO_KEY (and optionally SERPER_API_KEY)
 make data                       # stream and filter Amazon Reviews 2023 + EPA CPDat (~5 min, verified by sha256)
 make preprocess index           # products/reviews parquet + Chroma/BM25 index (~2 min)
 ```
@@ -58,6 +60,7 @@ Run it, with each command in its own terminal:
 ```bash
 make mcp                        # MCP server on http://127.0.0.1:8765/mcp
 make app                        # Streamlit UI on http://localhost:8501
+python scripts/check_guardrail.py   # ProofAgent Nano: tools, two live verdicts, calls left
 ```
 
 The CLI works too:
@@ -89,8 +92,26 @@ All settings live in `src/shopagent/config.py` and can be overridden from the en
 | `ASR_MODEL`, `ASR_DEVICE`, `ASR_COMPUTE_TYPE` | `small.en`, `cpu`, `int8` | `mps` + `float16` is about 2× faster on Apple Silicon |
 | `TTS_PROVIDER` | `gemini` | `say` forces the offline voice |
 | `TTS_MODEL`, `TTS_FALLBACK_MODELS` | `gemini-3.8-flash-lite-tts`, `gemini-3.1-flash-tts-preview` | Gemini TTS models tried in order before `say`; the free tier allows only 10 requests a day per TTS model |
+| `NANO_KEY` | — | ProofAgent Nano guardrail key (`pa_nano_…`; free: 1,000 calls/month). Without it the local rule screens alone apply |
+| `GUARDRAIL_MODE` | `enforce` | `enforce`: a BLOCK / NEEDS_REVIEW / HOLD_FOR_HUMAN verdict stops the message, tool call or reply; `monitor`: record only; `off` |
 | `DEGRADED_MODE` | `false` | Force the offline, rule-based path |
 | `WEB_SEARCH_FIXTURE` | — | Evaluation only: `conflict`, `empty`, `wrong` or `injection` |
+
+## Runtime guardrail: ProofAgent Nano over MCP
+
+Every turn is protected at runtime by [ProofAgent Nano](https://proofagent.ai/docs/guardrail), served as a remote MCP server (`https://nano.proofagent.ai/mcp`, Streamable HTTP). The agent calls its `check_*` tools **from code** at four checkpoints, so a prompt cannot talk the model out of a check:
+
+| # | Checkpoint | MCP tool | LangGraph node | On BLOCK / review (enforce) | On ALLOW_MASKED |
+|---|---|---|---|---|---|
+| 1 | User message (transcript or typed) | `check_user_message` | `router` | Refuse the turn, say why | Serve the request with Nano's masked text |
+| 2a | Before each `rag.search` / `web.search` call | `check_tool_call` | `retriever` | The call never runs | Run it with the masked arguments |
+| 2b | `web.search` results (untrusted pages) | `check_tool_result` | `retriever` | Results withheld | Use the sanitised titles/snippets |
+| 3 | Reply, before it is shown and spoken | `check_reply` | `synthesize` | Replaced by a safe message | Show the masked reply |
+
+- The **local rule screens** (`src/shopagent/agent/safety.py`) still run first on every turn: dangerous chemistry keeps its specific advice (Poison Control), whatever Nano answers.
+- A check that cannot be made (network, timeout, quota) is recorded as `UNAVAILABLE` and never stops the turn; the UI shows "Guardrail unreachable".
+- The UI shows a **ProofAgent guardrail** badge on every answer, every check with its verdict and latency under *Agent execution → Guardrail checks*, and the guardrail state in the sidebar. `logs/guardrail.jsonl` keeps metadata only (time, checkpoint, verdict, latency, reason), never the checked text.
+- Setup: create a key at app.proofagent.ai → API keys, put it in `.env` as `NANO_KEY=pa_nano_…`, then run `python scripts/check_guardrail.py`. Code: `src/shopagent/guardrail.py` (MCP client) and `src/shopagent/agent/guarding.py` (what each node does with a verdict); tests in `tests/guardrail/`.
 
 ## Evaluation
 
@@ -127,6 +148,7 @@ src/shopagent/
   agent/          LangGraph graph, nodes, runner, LLM gateway, rules, policy, critic, safety
   mcp_server/     MCP server: rag.search, web.search, cache, rate limiter, audit log
   mcp_client.py   Toolbox: discovery + sync calls over HTTP or in-memory transport
+  guardrail.py    ProofAgent Nano guardrail client (MCP JSON-RPC over Streamable HTTP)
   retrieval/      Embedder, hybrid retriever (dense + BM25 + filters), reranker
   data/           Preprocessing, enrichment, unit normalisation, index builder
   voice/          Whisper ASR, Gemini / say TTS
@@ -147,23 +169,26 @@ tests/            Unit + integration tests (offline; `live` and `slow` markers)
 |---|---|
 | [`docs/PROJECT_REQUIREMENTS.md`](docs/PROJECT_REQUIREMENTS.md) | Numbered requirements, deliverables, grading, original brief |
 | [`docs/PROJECT_BACKGROUND.md`](docs/PROJECT_BACKGROUND.md) | Problem, scenario, technology, data and evaluation background |
-| [`docs/DATA_PLAN.md`](docs/DATA_PLAN.md) | Dataset selection, profiling, enrichment, fetch & verification |
+| [`docs/DATA.md`](docs/DATA.md) | Data preprocessing and indexing in English: sources, filters, schema, embeddings, numbers |
+| [`docs/DATA_PLAN.md`](docs/DATA_PLAN.md) | Dataset selection, profiling, enrichment, fetch & verification (in Chinese) |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | LangGraph flow, nodes, retrieval, reconciliation, degraded mode, code map |
 | [`docs/MCP.md`](docs/MCP.md) | MCP server, tool schemas (generated by discovery), caching, rate limits, logging |
 | [`docs/SAFETY.md`](docs/SAFETY.md) | Guardrails, critic rules, secrets/PII, licensing |
 | [`docs/EVALUATION.md`](docs/EVALUATION.md) | ProofAgent setup, scenario suite, RAG eval, results, failure analysis |
 | [`prompts/README.md`](prompts/README.md) | Prompt disclosure: every prompt mapped to its LangGraph node / tool |
-| [`docs/presentation/slides.md`](docs/presentation/slides.md) | ≤7-minute demo deck with speaker notes |
+| [`docs/presentation/DEMO_GUIDE.md`](docs/presentation/DEMO_GUIDE.md) | Final presentation: 5-minute run of show, demo preparation checklist, demo script and backups |
+| [`docs/presentation/slides.md`](docs/presentation/slides.md) | Earlier 12-slide draft with speaker notes |
 | [`docs/EXECUTION_PLAN.md`](docs/EXECUTION_PLAN.md), [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) | Design and implementation plans |
 | [`docs/PROGRESS.md`](docs/PROGRESS.md) | Project status, handoff notes and remaining work (in Chinese) |
 
 ## Data and licences
 
+- **Dataset choice.** The brief names the Amazon Product Dataset 2020, which has no cleaning products, ratings or reviews. The instructor's announcement *Final Project – Dataset Selection and Flexibility* (Nov 24) explicitly allows **Amazon Reviews 2023** (Health & Household category) and enrichment from reliable external sources, which is what this project uses (details: [`docs/DATA.md`](docs/DATA.md)).
 - **Amazon Reviews 2023** (McAuley Lab) is used for research purposes. Please cite: Hou et al., 2024, *Bridging Language and Items for Retrieval and Recommendation*, arXiv:2403.03952.
 - **EPA CPDat v4.0** is CC0 (doi:10.23645/epacomptox.27947880.v1).
 - **Live search** uses the Serper API under its terms; the project never scrapes Amazon.
 - **Icons:** Solar Icons by 480 Design (CC BY 4.0), stroke width adjusted.
-- **No data is committed.** `make data` rebuilds it reproducibly and verifies it against `data/manifest.json`.
+- **No data is committed.** `make data` rebuilds it reproducibly and writes the sha256 of every file to `data/manifest.json`.
 
 ## Limitations
 

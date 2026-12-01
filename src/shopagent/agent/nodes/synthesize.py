@@ -6,6 +6,7 @@ import logging
 from pathlib import Path
 from typing import Final
 
+from shopagent.agent import guarding
 from shopagent.agent.deps import AgentDeps
 from shopagent.agent.presentation import build_citations, build_table, compared_brands
 from shopagent.agent.safety import product_warnings
@@ -32,6 +33,7 @@ def synthesize_node(state: AgentState, deps: AgentDeps) -> Step:
     warnings = product_warnings(products, deps.safety_kb)
     notices = [*_declined_notices(state, deps), *_notices(state)]
     final = finalize_answer(draft, notices, warnings, deps.settings.spoken_max_words)
+    final, reply_check = guarding.screen_reply(deps, final)  # checkpoint 3, before TTS
     citations = build_citations(table, evidence, final.answer_text)
     speech, errors = _speak(final.spoken_text, state, deps)
     update: AgentState = {
@@ -42,10 +44,13 @@ def synthesize_node(state: AgentState, deps: AgentDeps) -> Step:
         "audio_seconds": speech.seconds if speech else None,
         "errors": errors,
     }
+    if reply_check is not None:
+        update["guard_checks"] = [reply_check]
     spoken = f"{speech.seconds:.1f} s audio via {speech.provider}" if speech else "not spoken"
+    nano = f" · {guarding.verdict_summary([reply_check])}" if reply_check else ""
     return Step(
         update=update,
-        summary=f"{len(table)} rows, {len(citations)} citations, {spoken}",
+        summary=f"{len(table)} rows, {len(citations)} citations, {spoken}{nano}",
         detail={"warnings": len(warnings), "spoken_text": final.spoken_text},
     )
 

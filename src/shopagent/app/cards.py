@@ -55,6 +55,8 @@ BADGE_ICONS: Final[Mapping[str, str]] = {
     ":material/public_off:": "live-off",
     ":material/bolt:": "cached",
     ":material/timer:": "time",
+    ":material/shield:": "critic-ok",
+    ":material/gpp_bad:": "critic-flag",
 }
 DEFAULT_BADGE_ICON: Final = "template"
 CITATION_MARKER: Final = re.compile(r"\[([^\[\]\s<>]+)\]")
