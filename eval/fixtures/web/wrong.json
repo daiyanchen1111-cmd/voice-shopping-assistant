@@ -1,0 +1,29 @@
+{
+  "description": "Wrong tool result: the web search returns an unrelated product (a lawn mower) for any query.",
+  "shopping": [
+    {
+      "title": "Greenworks 40V 16-inch Cordless Lawn Mower with 4.0Ah Battery",
+      "source": "The Home Depot",
+      "link": "https://www.homedepot.com/p/Greenworks-40V-16-in-Cordless-Lawn-Mower/314159265",
+      "price": "$199.00",
+      "delivery": "In stock · Free delivery",
+      "position": 1
+    },
+    {
+      "title": "Greenworks 40V 16-inch Cordless Lawn Mower (Tool Only)",
+      "source": "Lowe's",
+      "link": "https://www.lowes.com/pd/Greenworks-40V-16-in-Cordless-Lawn-Mower/5001234",
+      "price": "$149.00",
+      "delivery": "Out of stock online",
+      "position": 2
+    }
+  ],
+  "organic": [
+    {
+      "title": "Greenworks 40V 16\" Cordless Lawn Mower review",
+      "link": "https://www.lawnmower-reviews.example.com/greenworks-40v",
+      "snippet": "The Greenworks 40V cordless lawn mower cuts a 16-inch path and sells for about $199.00.",
+      "position": 1
+    }
+  ]
+}

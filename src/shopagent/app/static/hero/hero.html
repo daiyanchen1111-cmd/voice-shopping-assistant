@@ -1,0 +1,72 @@
+<div class="frame">
+<section class="hero is-empty" data-state="idle" aria-label="Voice shopping assistant">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="sphere bean" aria-hidden="true"></div>
+
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><i class="ico" style="--sa-i: var(--sa-i-brand)" aria-hidden="true"></i></span>
+    Voice Shopping Assistant
+  </div>
+  <div class="status">
+    <div class="status-main">
+      <span class="pill acrylic"><span class="on" aria-hidden="true"></span><span class="status-text">Live search on</span></span>
+      <p class="status-hint" hidden></p>
+    </div>
+    <canvas class="status3d" aria-hidden="true"></canvas>
+  </div>
+  <h1 class="headline">Ask<br>out loud.</h1>
+  <p class="lede">Picks products and checks prices for you.</p>
+
+  <div class="stage">
+    <canvas class="mic3d" aria-hidden="true"></canvas>
+    <img class="mic-fallback" alt="" hidden>
+    <button class="mic-button" type="button" aria-label="Record your request"></button>
+  </div>
+  <div class="talk acrylic" role="status" aria-live="polite">
+    <span class="dot" aria-hidden="true"></span><span class="talk-text">Tap the mic to talk</span>
+  </div>
+
+  <div class="picks psec">
+    <div class="phead">
+      <h2 class="picks-title">Your top picks</h2>
+      <span class="pcap">Top 3 from the catalog</span>
+    </div>
+    <div class="pempty">
+      <span class="pi tile t-mint" aria-hidden="true"><i class="ico" style="--sa-i: var(--sa-i-cart)"></i></span>
+      <p>Ask for a product and your top 3 show up here.</p>
+    </div>
+    <ol class="ghosts" aria-hidden="true">
+      <li class="ghost"><span class="rk"></span><span class="gbar"></span><span class="gbar"></span></li>
+      <li class="ghost"><span class="rk"></span><span class="gbar"></span><span class="gbar"></span></li>
+      <li class="ghost"><span class="rk"></span><span class="gbar"></span><span class="gbar"></span></li>
+    </ol>
+    <ol class="rows" aria-label="Top picks" hidden></ol>
+  </div>
+
+  <form class="ask acrylic" autocomplete="off">
+    <button type="button" class="ic tile t-peach upload" aria-label="Upload a recording">
+      <i class="ico" style="--sa-i: var(--sa-i-upload)" aria-hidden="true"></i>
+    </button>
+    <input type="file" class="file" accept=".wav,.mp3,.m4a,audio/wav,audio/mpeg,audio/mp4,audio/x-m4a" hidden>
+    <button type="button" class="ic tile t-lilac speak" aria-label="Spoken answers" aria-pressed="true">
+      <i class="ico" style="--sa-i: var(--sa-i-speaker-on)" aria-hidden="true"></i>
+    </button>
+    <span class="sep" aria-hidden="true"></span>
+    <label class="sr-only" for="hero-question">Type your request</label>
+    <input id="hero-question" class="field" type="text" maxlength="500" placeholder="Or type a request" enterkeyhint="send">
+    <button type="submit" class="go flat-dark" aria-label="Ask">
+      <i class="ico" style="--sa-i: var(--sa-i-send)" aria-hidden="true"></i>
+    </button>
+  </form>
+</section>
+</div>
+
+<div class="overlay" hidden>
+  <div class="modal acrylic" role="alertdialog" aria-modal="true" aria-labelledby="hero-notice-title" aria-describedby="hero-notice-body">
+    <div class="mi tile t-coral" aria-hidden="true"><i class="ico" style="--sa-i: var(--sa-i-no-answer)"></i></div>
+    <h2 class="notice-title" id="hero-notice-title"></h2>
+    <p class="notice-body" id="hero-notice-body"></p>
+    <button type="button" class="ok flat-dark">Got it</button>
+  </div>
+</div>

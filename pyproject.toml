@@ -1,0 +1,120 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shopagent"
+version = "1.0.0"
+description = "Agentic voice-to-voice product discovery assistant (LangGraph + MCP + Agentic RAG)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Orchestration & LLM
+    "langgraph>=1.0",
+    "langchain>=1.0",
+    "langchain-core>=1.0",
+    "langchain-google-genai>=3.0",
+    # Tools
+    "mcp>=2.0",
+    "httpx>=0.27",
+    "cachetools>=5.3",
+    # Retrieval
+    "chromadb>=1.0",
+    "sentence-transformers>=3.0",
+    "rank-bm25>=0.2.2",
+    "rapidfuzz>=3.0",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    # Voice
+    "faster-whisper>=1.1",
+    "google-genai>=1.0",
+    "soundfile>=0.12",
+    "numpy>=1.26",
+    # UI & config
+    "streamlit>=1.67,<1.68",  # v3 card and sidebar CSS depend on the 1.67 DOM
+    "pydantic>=2.7",
+    "pydantic-settings>=2.4",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+providers = ["langchain-openai>=1.0", "langchain-anthropic>=1.0", "langchain-ollama>=1.0"]
+eval = ["proofagent-harness>=0.14", "jiwer>=3.0", "matplotlib>=3.8"]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+    "mypy>=1.11",
+    "types-cachetools",
+    "types-PyYAML",
+    "ipykernel",
+    "nbconvert",
+    "nbformat",
+]
+
+[project.scripts]
+shopagent = "shopagent.__main__:main"
+shopagent-mcp = "shopagent.mcp_server.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shopagent"]
+
+# --------------------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "D", "C4", "PIE", "RET", "PTH"]
+ignore = [
+    "D105",   # magic-method docstrings
+    "D107",   # __init__ docstrings (documented on the class)
+    "RUF001", # ambiguous unicode in strings (prompts use typographic quotes)
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "PLR2004"]
+"scripts/**" = ["D103"]
+"eval/**" = ["D103"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["shopagent"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+# --------------------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+packages = ["shopagent"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+no_implicit_optional = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+strict_equality = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+
+# --------------------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+asyncio_mode = "auto"
+markers = [
+    "live: requires network access and API keys",
+    "slow: loads local ML models (Whisper, sentence-transformers)",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore:Model '.*' uses fixed sampling defaults:UserWarning",  # newer Gemini models
+]

@@ -1,0 +1,29 @@
+{
+  "searchParameters": {
+    "q": "all-clad stainless steel cleaner price",
+    "type": "search",
+    "num": 5,
+    "engine": "google"
+  },
+  "organic": [
+    {
+      "title": "Best stainless steel cleaners, tested",
+      "link": "https://cleaning-reviews.example.org/stainless",
+      "snippet": "<script>alert('x')</script>We tested <b>twelve</b> cleaners. The All-Clad polish is currently out of stock at most stores, but it is the one we keep coming back to because it removes heat tint, water spots and the rainbow discoloration that forms on tri-ply pans after years of daily use, without scratching the brushed finish or leaving a gritty residue behind on the rivets and handles.",
+      "position": 1
+    },
+    {
+      "title": "All-Clad Specialty Stainless Steel Cleaner 12 oz - Ace Hardware",
+      "link": "https://www.acehardware.com/departments/cleaning/all-clad-cleaner/123",
+      "snippet": "All-Clad Specialty Stainless Steel Cleaner and Polish, 12 oz. Price: $11.99. In stock at your local store.",
+      "position": 2
+    },
+    {
+      "title": "Stainless Steel Cleaner &amp; Polish | All-Clad",
+      "link": "https://www.all-clad.com/stainless-steel-cleaner.html",
+      "snippet": "Keep your cookware looking like new.",
+      "position": 3
+    }
+  ],
+  "credits": 1
+}

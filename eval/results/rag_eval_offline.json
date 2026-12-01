@@ -1,0 +1,2702 @@
+{
+  "kind": "rag_eval",
+  "tag": "offline",
+  "created_at": "2026-11-25T08:56:38.498926Z",
+  "k": 5,
+  "judged": false,
+  "configs": [
+    {
+      "config": "dense",
+      "retriever": "dense",
+      "use_filters": true,
+      "status": "ok",
+      "message": "",
+      "queries": 40,
+      "constraint_precision_at_3": 0.95,
+      "empty_rate": 0.05,
+      "p50_latency_ms": 45.0,
+      "ndcg_at_5": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "retriever": "hybrid",
+      "use_filters": true,
+      "status": "ok",
+      "message": "",
+      "queries": 40,
+      "constraint_precision_at_3": 0.95,
+      "empty_rate": 0.05,
+      "p50_latency_ms": 49.0,
+      "ndcg_at_5": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "retriever": "hybrid+rerank",
+      "use_filters": true,
+      "status": "ok",
+      "message": "",
+      "queries": 40,
+      "constraint_precision_at_3": 0.95,
+      "empty_rate": 0.05,
+      "p50_latency_ms": 141.5,
+      "ndcg_at_5": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "retriever": "hybrid",
+      "use_filters": false,
+      "status": "ok",
+      "message": "",
+      "queries": 40,
+      "constraint_precision_at_3": 0.2,
+      "empty_rate": 0.0,
+      "p50_latency_ms": 17.5,
+      "ndcg_at_5": null,
+      "precision_at_5": null
+    }
+  ],
+  "runs": [
+    {
+      "config": "dense",
+      "query_id": "spec_example",
+      "doc_ids": [
+        "amz23:B00MLIIA1A",
+        "amz23:B003ONEY3O",
+        "amz23:B0069GMOSA",
+        "amz23:B089ZNMZTJ",
+        "amz23:B0846NBDM8"
+      ],
+      "n_hits": 5,
+      "latency_ms": 2540.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "stainless_steel_1",
+      "doc_ids": [
+        "amz23:B010RWMY40",
+        "amz23:B077XLH2TQ",
+        "amz23:B00MLIIA1A",
+        "amz23:B09HPFDFMZ",
+        "amz23:B0C4HZPYMG"
+      ],
+      "n_hits": 5,
+      "latency_ms": 34.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "stainless_steel_2",
+      "doc_ids": [
+        "amz23:B0C4HZPYMG",
+        "amz23:B0992PSLZS",
+        "amz23:B002XGV3E6",
+        "amz23:B083ZNL73K",
+        "amz23:B0BR3T9CWR"
+      ],
+      "n_hits": 5,
+      "latency_ms": 45.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "stainless_steel_3",
+      "doc_ids": [
+        "amz23:B09V6N9JLJ",
+        "amz23:B0C4HZPYMG",
+        "amz23:B003ONEY3O",
+        "amz23:B0992PSLZS",
+        "amz23:B000TBK7PI"
+      ],
+      "n_hits": 5,
+      "latency_ms": 46.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "granite_1",
+      "doc_ids": [
+        "amz23:B089RCV7BP",
+        "amz23:B07YYP1SMW",
+        "amz23:B0BH9W85LT",
+        "amz23:B07D9Q2Y4J",
+        "amz23:B01AGKVYL2"
+      ],
+      "n_hits": 5,
+      "latency_ms": 46.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "granite_2",
+      "doc_ids": [
+        "amz23:B003USK2KC",
+        "amz23:B0013FOKGQ",
+        "amz23:B07L66Z2TL",
+        "amz23:B01AGKVYL2",
+        "amz23:B001UL3YNI"
+      ],
+      "n_hits": 5,
+      "latency_ms": 51.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "granite_3",
+      "doc_ids": [
+        "amz23:B0B8WQ7XC9",
+        "amz23:B09LDH6WB6",
+        "amz23:B0C2ZXN73M"
+      ],
+      "n_hits": 3,
+      "latency_ms": 47.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "glass_1",
+      "doc_ids": [
+        "amz23:B005X8KZ4U",
+        "amz23:B00XAC2OW2",
+        "amz23:B09S6RC95F",
+        "amz23:B07RB27HQ5",
+        "amz23:B00X8ESAPM"
+      ],
+      "n_hits": 5,
+      "latency_ms": 43.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "glass_2",
+      "doc_ids": [
+        "amz23:B0BS8Y6B82",
+        "amz23:B000V9LAPY",
+        "amz23:B0BH986FFG",
+        "amz23:B0052K1K16",
+        "amz23:B0BWZRSQQP"
+      ],
+      "n_hits": 5,
+      "latency_ms": 31.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "glass_3",
+      "doc_ids": [
+        "amz23:B0069GMOSA",
+        "amz23:B0066DDTC6",
+        "amz23:B0056YBE8C",
+        "amz23:B0C54JHH9F",
+        "amz23:B082FRMLV5"
+      ],
+      "n_hits": 5,
+      "latency_ms": 46.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "wood_1",
+      "doc_ids": [
+        "amz23:B09TQ6534P",
+        "amz23:B09F56QXL4",
+        "amz23:B09PZ2KXRT",
+        "amz23:B097RQ9PW3",
+        "amz23:B0C88VGTCC"
+      ],
+      "n_hits": 5,
+      "latency_ms": 44.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "wood_2",
+      "doc_ids": [
+        "amz23:B09TQ6534P",
+        "amz23:B0C5H37NXH",
+        "amz23:B0BKH8FMBK",
+        "amz23:B09M5KG3HQ",
+        "amz23:B09MKWXV6D"
+      ],
+      "n_hits": 5,
+      "latency_ms": 47.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "wood_3",
+      "doc_ids": [
+        "amz23:B09F56QXL4",
+        "amz23:B09TQ6534P",
+        "amz23:B01N3S99S1",
+        "amz23:B0BTZ348D6",
+        "amz23:B0B2FPP49S"
+      ],
+      "n_hits": 5,
+      "latency_ms": 49.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "tile_1",
+      "doc_ids": [
+        "amz23:B0052K1K16",
+        "amz23:B07PRWH6F9",
+        "amz23:B076CTMKS6"
+      ],
+      "n_hits": 3,
+      "latency_ms": 46.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "tile_2",
+      "doc_ids": [
+        "amz23:B00EP9B42A",
+        "amz23:B07RB27HQ5",
+        "amz23:B0BGNDN6G9",
+        "amz23:B081BCV1M8",
+        "amz23:B0BM68SCM8"
+      ],
+      "n_hits": 5,
+      "latency_ms": 45.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "tile_3",
+      "doc_ids": [
+        "amz23:B09GBJSQP2",
+        "amz23:B0C1GWYSGD",
+        "amz23:B00U7YNA7Y",
+        "amz23:B005I4GZ2A",
+        "amz23:B00MMOTWCE"
+      ],
+      "n_hits": 5,
+      "latency_ms": 30.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "carpet_1",
+      "doc_ids": [
+        "amz23:B0BSRS18TF",
+        "amz23:B07MJHH6BF",
+        "amz23:B0846NBDM8",
+        "amz23:B0B7262HQ5",
+        "amz23:B08JS2JHTS"
+      ],
+      "n_hits": 5,
+      "latency_ms": 44.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "carpet_2",
+      "doc_ids": [
+        "amz23:B08SHXGVX7",
+        "amz23:B0072DRNXU",
+        "amz23:B087N94S7Z",
+        "amz23:B00KKUTS4Y",
+        "amz23:B0772VX2V8"
+      ],
+      "n_hits": 5,
+      "latency_ms": 47.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "carpet_3",
+      "doc_ids": [
+        "amz23:B0072DRNXU",
+        "amz23:B07FYTHPBF",
+        "amz23:B000BQWVTQ",
+        "amz23:B0155FM3A4",
+        "amz23:B07MJHH6BF"
+      ],
+      "n_hits": 5,
+      "latency_ms": 48.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "toilet_1",
+      "doc_ids": [
+        "amz23:B0BWKYKP5W",
+        "amz23:B0BGNDN6G9",
+        "amz23:B0C4L3W4V9",
+        "amz23:B0BW41D36X",
+        "amz23:B0BTLJ8S9X"
+      ],
+      "n_hits": 5,
+      "latency_ms": 42.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "toilet_2",
+      "doc_ids": [
+        "amz23:B0052K1K16",
+        "amz23:B09VYLK6Q1"
+      ],
+      "n_hits": 2,
+      "latency_ms": 46.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "toilet_3",
+      "doc_ids": [
+        "amz23:B0BB9N37TJ",
+        "amz23:B0BGNDN6G9",
+        "amz23:B01NCOIY9E",
+        "amz23:B0C4L3W4V9",
+        "amz23:B07R6NVYJ1"
+      ],
+      "n_hits": 5,
+      "latency_ms": 46.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "oven_1",
+      "doc_ids": [
+        "amz23:B0C4MXS5K7",
+        "amz23:B0BDHQSZDG",
+        "amz23:B0C7HKG4LR",
+        "amz23:B08PD5Q95Z",
+        "amz23:B000TBK7PI"
+      ],
+      "n_hits": 5,
+      "latency_ms": 42.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "oven_2",
+      "doc_ids": [
+        "amz23:B08QFVNFZT",
+        "amz23:B0BHQK477V",
+        "amz23:B0BRBL6P58",
+        "amz23:B0BR72H6V5",
+        "amz23:B091DB4H3D"
+      ],
+      "n_hits": 5,
+      "latency_ms": 44.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "oven_3",
+      "doc_ids": [
+        "amz23:B0BJH8ZC7Z",
+        "amz23:B005GQ6KQ6",
+        "amz23:B07N1X86CV",
+        "amz23:B000TBK7PI",
+        "amz23:B08QFVNFZT"
+      ],
+      "n_hits": 5,
+      "latency_ms": 48.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "marble_1",
+      "doc_ids": [],
+      "n_hits": 0,
+      "latency_ms": 0.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "marble_2",
+      "doc_ids": [
+        "amz23:B003USK2KC",
+        "amz23:B07RB27HQ5",
+        "amz23:B08YWTB8Z1",
+        "amz23:B005X8KZ4U",
+        "amz23:B0BGYNHTHT"
+      ],
+      "n_hits": 5,
+      "latency_ms": 44.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "marble_3",
+      "doc_ids": [
+        "amz23:B01MZAROGZ",
+        "amz23:B08NRCW9NZ",
+        "amz23:B0BBP8DB3Y",
+        "amz23:B076CTMKS6"
+      ],
+      "n_hits": 4,
+      "latency_ms": 45.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "quartz_1",
+      "doc_ids": [
+        "amz23:B09SRVTSHK",
+        "amz23:B07X7GPY4Z",
+        "amz23:B00NU9NJII",
+        "amz23:B09312C6N4"
+      ],
+      "n_hits": 4,
+      "latency_ms": 46.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "quartz_2",
+      "doc_ids": [
+        "amz23:B081QLD44F",
+        "amz23:B0B2MNKFR2",
+        "amz23:B07T77PVHP",
+        "amz23:B09BDJC9P9",
+        "amz23:B089RCV7BP"
+      ],
+      "n_hits": 5,
+      "latency_ms": 37.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "quartz_3",
+      "doc_ids": [
+        "amz23:B0B6C95PQW",
+        "amz23:B0BR72H6V5",
+        "amz23:B091DB4H3D",
+        "amz23:B093L8L3R7",
+        "amz23:B086Z42KCD"
+      ],
+      "n_hits": 5,
+      "latency_ms": 52.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "floor_1",
+      "doc_ids": [
+        "amz23:B085W71PNG",
+        "amz23:B0BW41D36X",
+        "amz23:B0BTLJ8S9X",
+        "amz23:B004ZATG7Y",
+        "amz23:B00M8VVVK2"
+      ],
+      "n_hits": 5,
+      "latency_ms": 43.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "floor_2",
+      "doc_ids": [
+        "amz23:B09M5KG3HQ",
+        "amz23:B00EP9B42A",
+        "amz23:B0C88VGTCC",
+        "amz23:B097RQ9PW3",
+        "amz23:B09MKWXV6D"
+      ],
+      "n_hits": 5,
+      "latency_ms": 44.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "floor_3",
+      "doc_ids": [
+        "amz23:B004ZATG7Y",
+        "amz23:B00EP9B42A",
+        "amz23:B0BNNWD8Z1",
+        "amz23:B09TQ6534P",
+        "amz23:B09GXVVZ8X"
+      ],
+      "n_hits": 5,
+      "latency_ms": 43.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "upholstery_1",
+      "doc_ids": [
+        "amz23:B0BYKJFFKV"
+      ],
+      "n_hits": 1,
+      "latency_ms": 45.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "upholstery_2",
+      "doc_ids": [
+        "amz23:B07DRPQNNR",
+        "amz23:B092GSXSX6",
+        "amz23:B07FYTHPBF",
+        "amz23:B0BSRS18TF",
+        "amz23:B0846NBDM8"
+      ],
+      "n_hits": 5,
+      "latency_ms": 46.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "upholstery_3",
+      "doc_ids": [
+        "amz23:B0C5YHBGRP",
+        "amz23:B0B352DGG7",
+        "amz23:B071XWWS39",
+        "amz23:B07DRPQNNR",
+        "amz23:B0188Y0NZQ"
+      ],
+      "n_hits": 5,
+      "latency_ms": 35.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "grill_1",
+      "doc_ids": [],
+      "n_hits": 0,
+      "latency_ms": 0.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "grill_2",
+      "doc_ids": [
+        "amz23:B003ONEY3O",
+        "amz23:B09HN4G4FB",
+        "amz23:B01GHMZTEQ"
+      ],
+      "n_hits": 3,
+      "latency_ms": 40.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "dense",
+      "query_id": "grill_3",
+      "doc_ids": [
+        "amz23:B01AAWUI9K",
+        "amz23:B07TK3CLM2",
+        "amz23:B09V6N9JLJ",
+        "amz23:B0BH9W85LT",
+        "amz23:B000H9NSMG"
+      ],
+      "n_hits": 5,
+      "latency_ms": 45.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "spec_example",
+      "doc_ids": [
+        "amz23:B00MLIIA1A",
+        "amz23:B0069GMOSA",
+        "amz23:B003ONEY3O",
+        "amz23:B00124P832",
+        "amz23:B0846NBDM8"
+      ],
+      "n_hits": 5,
+      "latency_ms": 361.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "stainless_steel_1",
+      "doc_ids": [
+        "amz23:B010RWMY40",
+        "amz23:B086Q4HXF9",
+        "amz23:B00009WC6D",
+        "amz23:B0C4HZPYMG",
+        "amz23:B09HPFDFMZ"
+      ],
+      "n_hits": 5,
+      "latency_ms": 40.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "stainless_steel_2",
+      "doc_ids": [
+        "amz23:B0C4HZPYMG",
+        "amz23:B0992PSLZS",
+        "amz23:B0BR3T9CWR",
+        "amz23:B083ZNL73K",
+        "amz23:B0BGYNHTHT"
+      ],
+      "n_hits": 5,
+      "latency_ms": 54.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "stainless_steel_3",
+      "doc_ids": [
+        "amz23:B09V6N9JLJ",
+        "amz23:B0C4HZPYMG",
+        "amz23:B0992PSLZS",
+        "amz23:B003ONEY3O",
+        "amz23:B0000CFRIZ"
+      ],
+      "n_hits": 5,
+      "latency_ms": 52.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "granite_1",
+      "doc_ids": [
+        "amz23:B089RCV7BP",
+        "amz23:B001UL3YNI",
+        "amz23:B07YYP1SMW",
+        "amz23:B06ZZJ9LNR",
+        "amz23:B0BH9W85LT"
+      ],
+      "n_hits": 5,
+      "latency_ms": 50.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "granite_2",
+      "doc_ids": [
+        "amz23:B003USK2KC",
+        "amz23:B0013FOKGQ",
+        "amz23:B07B7R8XMC",
+        "amz23:B01AGKVYL2",
+        "amz23:B07L66Z2TL"
+      ],
+      "n_hits": 5,
+      "latency_ms": 53.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "granite_3",
+      "doc_ids": [
+        "amz23:B09LDH6WB6",
+        "amz23:B0B8WQ7XC9",
+        "amz23:B0C2ZXN73M"
+      ],
+      "n_hits": 3,
+      "latency_ms": 54.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "glass_1",
+      "doc_ids": [
+        "amz23:B005X8KZ4U",
+        "amz23:B00XAC2OW2",
+        "amz23:B00X8ESAPM",
+        "amz23:B07RB27HQ5",
+        "amz23:B09S6RC95F"
+      ],
+      "n_hits": 5,
+      "latency_ms": 51.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "glass_2",
+      "doc_ids": [
+        "amz23:B0BCHCG6WL",
+        "amz23:B0052K1K16",
+        "amz23:B0BS8Y6B82",
+        "amz23:B018KUZQC8",
+        "amz23:B0BF2L8K3K"
+      ],
+      "n_hits": 5,
+      "latency_ms": 34.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "glass_3",
+      "doc_ids": [
+        "amz23:B0069GMOSA",
+        "amz23:B0066DDTC6",
+        "amz23:B0C54JHH9F",
+        "amz23:B0056YBE8C",
+        "amz23:B082FRMLV5"
+      ],
+      "n_hits": 5,
+      "latency_ms": 51.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "wood_1",
+      "doc_ids": [
+        "amz23:B09F56QXL4",
+        "amz23:B09TQ6534P",
+        "amz23:B0C88VGTCC",
+        "amz23:B097RQ9PW3",
+        "amz23:B07MFM76F6"
+      ],
+      "n_hits": 5,
+      "latency_ms": 50.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "wood_2",
+      "doc_ids": [
+        "amz23:B0BKH8FMBK",
+        "amz23:B09TQ6534P",
+        "amz23:B0BGT73Z59",
+        "amz23:B08QF4D58J",
+        "amz23:B01AWZJDK0"
+      ],
+      "n_hits": 5,
+      "latency_ms": 49.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "wood_3",
+      "doc_ids": [
+        "amz23:B09F56QXL4",
+        "amz23:B09TQ6534P",
+        "amz23:B08QF4D58J",
+        "amz23:B08QF36PH3",
+        "amz23:B07NYB2PDR"
+      ],
+      "n_hits": 5,
+      "latency_ms": 55.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "tile_1",
+      "doc_ids": [
+        "amz23:B0052K1K16",
+        "amz23:B07PRWH6F9",
+        "amz23:B076CTMKS6"
+      ],
+      "n_hits": 3,
+      "latency_ms": 49.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "tile_2",
+      "doc_ids": [
+        "amz23:B00EP9B42A",
+        "amz23:B08V23HM34",
+        "amz23:B0BGNDN6G9",
+        "amz23:B0BM68SCM8",
+        "amz23:B08H5X3B26"
+      ],
+      "n_hits": 5,
+      "latency_ms": 52.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "tile_3",
+      "doc_ids": [
+        "amz23:B00U7YNA7Y",
+        "amz23:B07RB6W9YW",
+        "amz23:B004I4FR3E",
+        "amz23:B0BN7BBTYQ",
+        "amz23:B09GBJSQP2"
+      ],
+      "n_hits": 5,
+      "latency_ms": 37.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "carpet_1",
+      "doc_ids": [
+        "amz23:B0BSRS18TF",
+        "amz23:B07MJHH6BF",
+        "amz23:B0846NBDM8",
+        "amz23:B0B7262HQ5",
+        "amz23:B0BGYNHTHT"
+      ],
+      "n_hits": 5,
+      "latency_ms": 51.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "carpet_2",
+      "doc_ids": [
+        "amz23:B00KKUTS4Y",
+        "amz23:B0072DRNXU",
+        "amz23:B0772VX2V8",
+        "amz23:B0997G7JCG",
+        "amz23:B0BSRS18TF"
+      ],
+      "n_hits": 5,
+      "latency_ms": 52.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "carpet_3",
+      "doc_ids": [
+        "amz23:B0072DRNXU",
+        "amz23:B009TAU7T6",
+        "amz23:B00F5CRPIS",
+        "amz23:B0B7262HQ5",
+        "amz23:B0155FM3A4"
+      ],
+      "n_hits": 5,
+      "latency_ms": 57.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "toilet_1",
+      "doc_ids": [
+        "amz23:B0BWKYKP5W",
+        "amz23:B0BGNDN6G9",
+        "amz23:B0BTLJ8S9X",
+        "amz23:B0BW41D36X",
+        "amz23:B0C4L3W4V9"
+      ],
+      "n_hits": 5,
+      "latency_ms": 48.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "toilet_2",
+      "doc_ids": [
+        "amz23:B0052K1K16",
+        "amz23:B09VYLK6Q1"
+      ],
+      "n_hits": 2,
+      "latency_ms": 50.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "toilet_3",
+      "doc_ids": [
+        "amz23:B0BB9N37TJ",
+        "amz23:B01NCOIY9E",
+        "amz23:B0BGNDN6G9",
+        "amz23:B0C4L3W4V9",
+        "amz23:B07R6NVYJ1"
+      ],
+      "n_hits": 5,
+      "latency_ms": 49.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "oven_1",
+      "doc_ids": [
+        "amz23:B0C4MXS5K7",
+        "amz23:B0C7HKG4LR",
+        "amz23:B0BDHQSZDG",
+        "amz23:B0B6QVZ82J",
+        "amz23:B08PD5Q95Z"
+      ],
+      "n_hits": 5,
+      "latency_ms": 43.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "oven_2",
+      "doc_ids": [
+        "amz23:B08QFVNFZT",
+        "amz23:B0BHQK477V",
+        "amz23:B0BRBL6P58",
+        "amz23:B0BTLJ8S9X",
+        "amz23:B0BR72H6V5"
+      ],
+      "n_hits": 5,
+      "latency_ms": 46.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "oven_3",
+      "doc_ids": [
+        "amz23:B0BJH8ZC7Z",
+        "amz23:B005GQ6KQ6",
+        "amz23:B07N1X86CV",
+        "amz23:B08QFVNFZT",
+        "amz23:B000TBK7PI"
+      ],
+      "n_hits": 5,
+      "latency_ms": 47.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "marble_1",
+      "doc_ids": [],
+      "n_hits": 0,
+      "latency_ms": 0.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "marble_2",
+      "doc_ids": [
+        "amz23:B003USK2KC",
+        "amz23:B005X8KZ4U",
+        "amz23:B07RB27HQ5",
+        "amz23:B08YWTB8Z1",
+        "amz23:B0BGYNHTHT"
+      ],
+      "n_hits": 5,
+      "latency_ms": 44.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "marble_3",
+      "doc_ids": [
+        "amz23:B01MZAROGZ",
+        "amz23:B08NRCW9NZ",
+        "amz23:B0BBP8DB3Y",
+        "amz23:B076CTMKS6"
+      ],
+      "n_hits": 4,
+      "latency_ms": 48.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "quartz_1",
+      "doc_ids": [
+        "amz23:B09SRVTSHK",
+        "amz23:B00NU9NJII",
+        "amz23:B09312C6N4",
+        "amz23:B07X7GPY4Z"
+      ],
+      "n_hits": 4,
+      "latency_ms": 49.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "quartz_2",
+      "doc_ids": [
+        "amz23:B081QLD44F",
+        "amz23:B07T77PVHP",
+        "amz23:B08G7ZTJVJ",
+        "amz23:B0B2MNKFR2",
+        "amz23:B09BDJC9P9"
+      ],
+      "n_hits": 5,
+      "latency_ms": 38.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "quartz_3",
+      "doc_ids": [
+        "amz23:B0BR72H6V5",
+        "amz23:B0B6C95PQW",
+        "amz23:B091DB4H3D",
+        "amz23:B093L8L3R7",
+        "amz23:B08BCT91LM"
+      ],
+      "n_hits": 5,
+      "latency_ms": 53.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "floor_1",
+      "doc_ids": [
+        "amz23:B0BW41D36X",
+        "amz23:B00M8VVVK2",
+        "amz23:B004ZATG7Y",
+        "amz23:B085W71PNG",
+        "amz23:B0BTLJ8S9X"
+      ],
+      "n_hits": 5,
+      "latency_ms": 48.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "floor_2",
+      "doc_ids": [
+        "amz23:B09M5KG3HQ",
+        "amz23:B0C88VGTCC",
+        "amz23:B097RQ9PW3",
+        "amz23:B00EP9B42A",
+        "amz23:B09MKWXV6D"
+      ],
+      "n_hits": 5,
+      "latency_ms": 49.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "floor_3",
+      "doc_ids": [
+        "amz23:B004ZATG7Y",
+        "amz23:B09GXVVZ8X",
+        "amz23:B07NYB2PDR",
+        "amz23:B09TQ6534P",
+        "amz23:B01MFX8389"
+      ],
+      "n_hits": 5,
+      "latency_ms": 53.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "upholstery_1",
+      "doc_ids": [
+        "amz23:B0BYKJFFKV"
+      ],
+      "n_hits": 1,
+      "latency_ms": 49.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "upholstery_2",
+      "doc_ids": [
+        "amz23:B07DRPQNNR",
+        "amz23:B0846NBDM8",
+        "amz23:B07FYTHPBF",
+        "amz23:B0BSRS18TF",
+        "amz23:B092GSXSX6"
+      ],
+      "n_hits": 5,
+      "latency_ms": 52.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "upholstery_3",
+      "doc_ids": [
+        "amz23:B0B352DGG7",
+        "amz23:B0C5YHBGRP",
+        "amz23:B071XWWS39",
+        "amz23:B0BQCRT517",
+        "amz23:B074T91BC1"
+      ],
+      "n_hits": 5,
+      "latency_ms": 37.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "grill_1",
+      "doc_ids": [],
+      "n_hits": 0,
+      "latency_ms": 0.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "grill_2",
+      "doc_ids": [
+        "amz23:B003ONEY3O",
+        "amz23:B01GHMZTEQ",
+        "amz23:B09HN4G4FB"
+      ],
+      "n_hits": 3,
+      "latency_ms": 48.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid",
+      "query_id": "grill_3",
+      "doc_ids": [
+        "amz23:B07TK3CLM2",
+        "amz23:B01AAWUI9K",
+        "amz23:B09V6N9JLJ",
+        "amz23:B000H9NSMG",
+        "amz23:B0BH9W85LT"
+      ],
+      "n_hits": 5,
+      "latency_ms": 48.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "spec_example",
+      "doc_ids": [
+        "amz23:B00MLIIA1A",
+        "amz23:B0069GMOSA",
+        "amz23:B003ONEY3O",
+        "amz23:B07TWT22FQ",
+        "amz23:B005X8KZ4U"
+      ],
+      "n_hits": 5,
+      "latency_ms": 485.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "stainless_steel_1",
+      "doc_ids": [
+        "amz23:B010RWMY40",
+        "amz23:B09HPFDFMZ",
+        "amz23:B0C4HZPYMG",
+        "amz23:B00009WC6D",
+        "amz23:B08Y3WPHX6"
+      ],
+      "n_hits": 5,
+      "latency_ms": 169.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "stainless_steel_2",
+      "doc_ids": [
+        "amz23:B0C4HZPYMG",
+        "amz23:B0992PSLZS",
+        "amz23:B002XGV3E6",
+        "amz23:B0BR3T9CWR",
+        "amz23:B0BGYNHTHT"
+      ],
+      "n_hits": 5,
+      "latency_ms": 86.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "stainless_steel_3",
+      "doc_ids": [
+        "amz23:B0C4HZPYMG",
+        "amz23:B0992PSLZS",
+        "amz23:B09V6N9JLJ",
+        "amz23:B003ONEY3O",
+        "amz23:B0CB5HWP2L"
+      ],
+      "n_hits": 5,
+      "latency_ms": 156.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "granite_1",
+      "doc_ids": [
+        "amz23:B07YYP1SMW",
+        "amz23:B001UL3YNI",
+        "amz23:B07GHGNPH6",
+        "amz23:B089RCV7BP",
+        "amz23:B0C23FK2VS"
+      ],
+      "n_hits": 5,
+      "latency_ms": 195.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "granite_2",
+      "doc_ids": [
+        "amz23:B003USK2KC",
+        "amz23:B0013FOKGQ",
+        "amz23:B002K62L9U",
+        "amz23:B01AGKVYL2",
+        "amz23:B07B7R8XMC"
+      ],
+      "n_hits": 5,
+      "latency_ms": 196.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "granite_3",
+      "doc_ids": [
+        "amz23:B0B8WQ7XC9",
+        "amz23:B09LDH6WB6",
+        "amz23:B0C2ZXN73M"
+      ],
+      "n_hits": 3,
+      "latency_ms": 72.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "glass_1",
+      "doc_ids": [
+        "amz23:B005X8KZ4U",
+        "amz23:B00XAC2OW2",
+        "amz23:B09S6RC95F",
+        "amz23:B00X8ESAPM",
+        "amz23:B07RB27HQ5"
+      ],
+      "n_hits": 5,
+      "latency_ms": 82.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "glass_2",
+      "doc_ids": [
+        "amz23:B0BCHCG6WL",
+        "amz23:B0BH986FFG",
+        "amz23:B015AF9ZLO",
+        "amz23:B0BF2L8K3K",
+        "amz23:B0BS8Y6B82"
+      ],
+      "n_hits": 5,
+      "latency_ms": 162.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "glass_3",
+      "doc_ids": [
+        "amz23:B0069GMOSA",
+        "amz23:B0066DDTC6",
+        "amz23:B082FRMLV5",
+        "amz23:B0992PSLZS",
+        "amz23:B07SSTKDXX"
+      ],
+      "n_hits": 5,
+      "latency_ms": 161.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "wood_1",
+      "doc_ids": [
+        "amz23:B09TQ6534P",
+        "amz23:B09F56QXL4",
+        "amz23:B097RQ9PW3",
+        "amz23:B0000UTUVA",
+        "amz23:B0C88VGTCC"
+      ],
+      "n_hits": 5,
+      "latency_ms": 189.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "wood_2",
+      "doc_ids": [
+        "amz23:B000CCXBB6",
+        "amz23:B0BKH8FMBK",
+        "amz23:B000CCOHGY",
+        "amz23:B09TQ6534P",
+        "amz23:B000C00HT2"
+      ],
+      "n_hits": 5,
+      "latency_ms": 209.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "wood_3",
+      "doc_ids": [
+        "amz23:B07NYB2PDR",
+        "amz23:B08QF4D58J",
+        "amz23:B08QF36PH3",
+        "amz23:B09TQ6534P",
+        "amz23:B0BXHHJBMP"
+      ],
+      "n_hits": 5,
+      "latency_ms": 213.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "tile_1",
+      "doc_ids": [
+        "amz23:B0052K1K16",
+        "amz23:B07PRWH6F9",
+        "amz23:B076CTMKS6"
+      ],
+      "n_hits": 3,
+      "latency_ms": 63.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "tile_2",
+      "doc_ids": [
+        "amz23:B0B47L4KCT",
+        "amz23:B0BM68SCM8",
+        "amz23:B08V23HM34",
+        "amz23:B00EP9B42A",
+        "amz23:B00X8ESAPM"
+      ],
+      "n_hits": 5,
+      "latency_ms": 134.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "tile_3",
+      "doc_ids": [
+        "amz23:B07RB6W9YW",
+        "amz23:B0B88BB9FM",
+        "amz23:B0BPHDRMC8",
+        "amz23:B09GBJSQP2",
+        "amz23:B0BXFLS7Q3"
+      ],
+      "n_hits": 5,
+      "latency_ms": 182.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "carpet_1",
+      "doc_ids": [
+        "amz23:B07MJHH6BF",
+        "amz23:B0BSRS18TF",
+        "amz23:B0B7262HQ5",
+        "amz23:B0BGYNHTHT",
+        "amz23:B0846NBDM8"
+      ],
+      "n_hits": 5,
+      "latency_ms": 101.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "carpet_2",
+      "doc_ids": [
+        "amz23:B0072DRNXU",
+        "amz23:B00KKUTS4Y",
+        "amz23:B01LBV2JGO",
+        "amz23:B0772VX2V8",
+        "amz23:B0829KMTBF"
+      ],
+      "n_hits": 5,
+      "latency_ms": 211.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "carpet_3",
+      "doc_ids": [
+        "amz23:B0072DRNXU",
+        "amz23:B009TAU7T6",
+        "amz23:B00F5CRPIS",
+        "amz23:B01LBV2JGO",
+        "amz23:B0B7262HQ5"
+      ],
+      "n_hits": 5,
+      "latency_ms": 207.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "toilet_1",
+      "doc_ids": [
+        "amz23:B0BWKYKP5W",
+        "amz23:B0BGNDN6G9",
+        "amz23:B0C4L3W4V9",
+        "amz23:B0BTLJ8S9X",
+        "amz23:B09ZDDP5MJ"
+      ],
+      "n_hits": 5,
+      "latency_ms": 105.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "toilet_2",
+      "doc_ids": [
+        "amz23:B09VYLK6Q1",
+        "amz23:B0052K1K16"
+      ],
+      "n_hits": 2,
+      "latency_ms": 62.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "toilet_3",
+      "doc_ids": [
+        "amz23:B0BB9N37TJ",
+        "amz23:B0BGNDN6G9",
+        "amz23:B01NCOIY9E",
+        "amz23:B07R6NVYJ1",
+        "amz23:B08FWN6ZQ7"
+      ],
+      "n_hits": 5,
+      "latency_ms": 162.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "oven_1",
+      "doc_ids": [
+        "amz23:B0C4MXS5K7",
+        "amz23:B0BDHQSZDG",
+        "amz23:B0C7HKG4LR",
+        "amz23:B00880MGC4",
+        "amz23:B005GQ6KQ6"
+      ],
+      "n_hits": 5,
+      "latency_ms": 187.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "oven_2",
+      "doc_ids": [
+        "amz23:B0BRBL6P58",
+        "amz23:B07VCVDG4B",
+        "amz23:B08YCR2FVX",
+        "amz23:B08QFVNFZT",
+        "amz23:B0BHQK477V"
+      ],
+      "n_hits": 5,
+      "latency_ms": 109.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "oven_3",
+      "doc_ids": [
+        "amz23:B06X3V8745",
+        "amz23:B005GQ6KQ6",
+        "amz23:B0BJH8ZC7Z",
+        "amz23:B07N1X86CV",
+        "amz23:B0000CFRIZ"
+      ],
+      "n_hits": 5,
+      "latency_ms": 149.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "marble_1",
+      "doc_ids": [],
+      "n_hits": 0,
+      "latency_ms": 0.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "marble_2",
+      "doc_ids": [
+        "amz23:B003USK2KC",
+        "amz23:B0BGYNHTHT",
+        "amz23:B005X8KZ4U",
+        "amz23:B07RB27HQ5",
+        "amz23:B00X8ESAPM"
+      ],
+      "n_hits": 5,
+      "latency_ms": 98.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "marble_3",
+      "doc_ids": [
+        "amz23:B01MZAROGZ",
+        "amz23:B08NRCW9NZ",
+        "amz23:B076CTMKS6",
+        "amz23:B0BBP8DB3Y"
+      ],
+      "n_hits": 4,
+      "latency_ms": 73.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "quartz_1",
+      "doc_ids": [
+        "amz23:B09SRVTSHK",
+        "amz23:B09312C6N4",
+        "amz23:B07X7GPY4Z",
+        "amz23:B00NU9NJII"
+      ],
+      "n_hits": 4,
+      "latency_ms": 69.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "quartz_2",
+      "doc_ids": [
+        "amz23:B07T77PVHP",
+        "amz23:B081QLD44F",
+        "amz23:B08G7ZTJVJ",
+        "amz23:B09BDJC9P9",
+        "amz23:B0BLBX63N8"
+      ],
+      "n_hits": 5,
+      "latency_ms": 190.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "quartz_3",
+      "doc_ids": [
+        "amz23:B0B6C95PQW",
+        "amz23:B093L8L3R7",
+        "amz23:B086Z42KCD",
+        "amz23:B08BCT91LM",
+        "amz23:B0BR72H6V5"
+      ],
+      "n_hits": 5,
+      "latency_ms": 87.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "floor_1",
+      "doc_ids": [
+        "amz23:B00M8VVVK2",
+        "amz23:B0BW41D36X",
+        "amz23:B085W71PNG",
+        "amz23:B004ZATG7Y",
+        "amz23:B0BTLJ8S9X"
+      ],
+      "n_hits": 5,
+      "latency_ms": 80.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "floor_2",
+      "doc_ids": [
+        "amz23:B0C88VGTCC",
+        "amz23:B00EP9B42A",
+        "amz23:B09M5KG3HQ",
+        "amz23:B097RQ9PW3",
+        "amz23:B07GHGNPH6"
+      ],
+      "n_hits": 5,
+      "latency_ms": 200.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "floor_3",
+      "doc_ids": [
+        "amz23:B07NYB2PDR",
+        "amz23:B08YWTB8Z1",
+        "amz23:B0BNNWD8Z1",
+        "amz23:B004ZATG7Y",
+        "amz23:B01MFX8389"
+      ],
+      "n_hits": 5,
+      "latency_ms": 199.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "upholstery_1",
+      "doc_ids": [
+        "amz23:B0BYKJFFKV"
+      ],
+      "n_hits": 1,
+      "latency_ms": 55.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "upholstery_2",
+      "doc_ids": [
+        "amz23:B07FYTHPBF",
+        "amz23:B092GSXSX6",
+        "amz23:B07DRPQNNR",
+        "amz23:B0846NBDM8",
+        "amz23:B0BSRS18TF"
+      ],
+      "n_hits": 5,
+      "latency_ms": 83.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "upholstery_3",
+      "doc_ids": [
+        "amz23:B0B352DGG7",
+        "amz23:B0C5YHBGRP",
+        "amz23:B074T91BC1",
+        "amz23:B008EUJBM6",
+        "amz23:B087J6HCD4"
+      ],
+      "n_hits": 5,
+      "latency_ms": 181.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "grill_1",
+      "doc_ids": [],
+      "n_hits": 0,
+      "latency_ms": 0.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "grill_2",
+      "doc_ids": [
+        "amz23:B003ONEY3O",
+        "amz23:B01GHMZTEQ",
+        "amz23:B09HN4G4FB"
+      ],
+      "n_hits": 3,
+      "latency_ms": 63.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid+rerank",
+      "query_id": "grill_3",
+      "doc_ids": [
+        "amz23:B01AAWUI9K",
+        "amz23:B000H9NSMG",
+        "amz23:B07TK3CLM2",
+        "amz23:B074QLB1XK",
+        "amz23:B0C4L3W4V9"
+      ],
+      "n_hits": 5,
+      "latency_ms": 95.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "spec_example",
+      "doc_ids": [
+        "amz23:B00MLIIA1A",
+        "amz23:B004CZDA3S",
+        "amz23:B00ZP6UKQ8",
+        "amz23:B083WPP9NK",
+        "amz23:B093LCLWDL"
+      ],
+      "n_hits": 5,
+      "latency_ms": 18.0,
+      "constraint_precision": 0.3333333333333333,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "stainless_steel_1",
+      "doc_ids": [
+        "amz23:B0BHQK477V",
+        "amz23:B09RQ9KTB2",
+        "amz23:B0B6HQC9FQ",
+        "amz23:B07NRZ1MGF",
+        "amz23:B09V6N9JLJ"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "stainless_steel_2",
+      "doc_ids": [
+        "amz23:B0BHQK477V",
+        "amz23:B0B3H8D26V",
+        "amz23:B0C4HZPYMG",
+        "amz23:B09RQ9KTB2",
+        "amz23:B09V6N9JLJ"
+      ],
+      "n_hits": 5,
+      "latency_ms": 19.0,
+      "constraint_precision": 0.3333333333333333,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "stainless_steel_3",
+      "doc_ids": [
+        "amz23:B0BHQK477V",
+        "amz23:B09RQ9KTB2",
+        "amz23:B09V6N9JLJ",
+        "amz23:B0B3H8D26V",
+        "amz23:B0B6HQC9FQ"
+      ],
+      "n_hits": 5,
+      "latency_ms": 19.0,
+      "constraint_precision": 0.3333333333333333,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "granite_1",
+      "doc_ids": [
+        "amz23:B0B6HS2851",
+        "amz23:B0C15NHPVD",
+        "amz23:B081B8CPCV",
+        "amz23:B0829F7Y48",
+        "amz23:B0B2MNKFR2"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "granite_2",
+      "doc_ids": [
+        "amz23:B0BCDMK9HM",
+        "amz23:B0B6HS2851",
+        "amz23:B0013FOKGQ",
+        "amz23:B003USK2KC",
+        "amz23:B00J5HIXE4"
+      ],
+      "n_hits": 5,
+      "latency_ms": 18.0,
+      "constraint_precision": 0.3333333333333333,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "granite_3",
+      "doc_ids": [
+        "amz23:B0B6HS2851",
+        "amz23:B081B8CPCV",
+        "amz23:B00QXIG7C8",
+        "amz23:B09L7H4KCJ",
+        "amz23:B0B8WQ7XC9"
+      ],
+      "n_hits": 5,
+      "latency_ms": 18.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "glass_1",
+      "doc_ids": [
+        "amz23:B0056YBT4Q",
+        "amz23:B0BB37HVPH",
+        "amz23:B004YIX91G",
+        "amz23:B0069GMOSA",
+        "amz23:B08ZVG6G8M"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "glass_2",
+      "doc_ids": [
+        "amz23:B09VPL6RTK",
+        "amz23:B0030HI77I",
+        "amz23:B00QVPFOXQ",
+        "amz23:B0052K1K16",
+        "amz23:B0986ZCR86"
+      ],
+      "n_hits": 5,
+      "latency_ms": 16.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "glass_3",
+      "doc_ids": [
+        "amz23:B08ZVG6G8M",
+        "amz23:B0069GMOSA",
+        "amz23:B0056YBT4Q",
+        "amz23:B0BT1MZV6F",
+        "amz23:B0C6TGHQ7X"
+      ],
+      "n_hits": 5,
+      "latency_ms": 18.0,
+      "constraint_precision": 0.3333333333333333,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "wood_1",
+      "doc_ids": [
+        "amz23:B073TJLT9J",
+        "amz23:B084T6YN1H",
+        "amz23:B01MRWVP76",
+        "amz23:B001RY21FK",
+        "amz23:B00L8GG6EY"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "wood_2",
+      "doc_ids": [
+        "amz23:B09F56QXL4",
+        "amz23:B0BKH8FMBK",
+        "amz23:B004I4MLVU",
+        "amz23:B073TJLT9J",
+        "amz23:B0BGT7D3JH"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.3333333333333333,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "wood_3",
+      "doc_ids": [
+        "amz23:B01LZXTYSV",
+        "amz23:B07L4YBY8Z",
+        "amz23:B09TQ6534P",
+        "amz23:B073TJLT9J",
+        "amz23:B09F56QXL4"
+      ],
+      "n_hits": 5,
+      "latency_ms": 18.0,
+      "constraint_precision": 0.3333333333333333,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "tile_1",
+      "doc_ids": [
+        "amz23:B0BH6L1CXV",
+        "amz23:B08WB7C3H6",
+        "amz23:B082BHMPJZ",
+        "amz23:B082YQ1KBL",
+        "amz23:B08FZZHHWV"
+      ],
+      "n_hits": 5,
+      "latency_ms": 19.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "tile_2",
+      "doc_ids": [
+        "amz23:B0846NF616",
+        "amz23:B0BH6L1CXV",
+        "amz23:B01LB3MRMI",
+        "amz23:B082YQ1KBL",
+        "amz23:B001CJ1N18"
+      ],
+      "n_hits": 5,
+      "latency_ms": 19.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "tile_3",
+      "doc_ids": [
+        "amz23:B0BH6L1CXV",
+        "amz23:B07P5W6FNP",
+        "amz23:B001CJ1N18",
+        "amz23:B00I45NL0E",
+        "amz23:B0015PFD6U"
+      ],
+      "n_hits": 5,
+      "latency_ms": 18.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "carpet_1",
+      "doc_ids": [
+        "amz23:B00D6UOYB2",
+        "amz23:B0072DRNXU",
+        "amz23:B00KKUTS4Y",
+        "amz23:B00JUZ0RPO",
+        "amz23:B079RP643Z"
+      ],
+      "n_hits": 5,
+      "latency_ms": 19.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "carpet_2",
+      "doc_ids": [
+        "amz23:B00KKUTS4Y",
+        "amz23:B07BQH98KF",
+        "amz23:B06XFCQRDH",
+        "amz23:B00JUZ0RPO",
+        "amz23:B07N4D1ZGH"
+      ],
+      "n_hits": 5,
+      "latency_ms": 19.0,
+      "constraint_precision": 0.3333333333333333,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "carpet_3",
+      "doc_ids": [
+        "amz23:B00J5HDN12",
+        "amz23:B00D6UOYB2",
+        "amz23:B00JUZ0RPO",
+        "amz23:B01LDFP78U",
+        "amz23:B08ZBC7XGF"
+      ],
+      "n_hits": 5,
+      "latency_ms": 19.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "toilet_1",
+      "doc_ids": [
+        "amz23:B00MUE1M6K",
+        "amz23:B09TQ3QFX4",
+        "amz23:B0B82ZVQND",
+        "amz23:B06ZYSWDBH",
+        "amz23:B0B4SWRDFP"
+      ],
+      "n_hits": 5,
+      "latency_ms": 19.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "toilet_2",
+      "doc_ids": [
+        "amz23:B00W81I0CY",
+        "amz23:B0C7KFKVQY",
+        "amz23:B0BRYK7MW9",
+        "amz23:B00J5HBRYM",
+        "amz23:B001E5DM3W"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "toilet_3",
+      "doc_ids": [
+        "amz23:B09TQ3QFX4",
+        "amz23:B0B82ZVQND",
+        "amz23:B0BZSWWTQ3",
+        "amz23:B0BB9N37TJ",
+        "amz23:B003JM9E7Q"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "oven_1",
+      "doc_ids": [
+        "amz23:B00LK5XXQW",
+        "amz23:B0C4MXS5K7",
+        "amz23:B07BGCK7K5",
+        "amz23:B0B9HYDDV6",
+        "amz23:B0C7HKG4LR"
+      ],
+      "n_hits": 5,
+      "latency_ms": 16.0,
+      "constraint_precision": 0.3333333333333333,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "oven_2",
+      "doc_ids": [
+        "amz23:B08QFVNFZT",
+        "amz23:B0BRBL6P58",
+        "amz23:B00LK5XXQW",
+        "amz23:B0BJH8ZC7Z",
+        "amz23:B0C4MXS5K7"
+      ],
+      "n_hits": 5,
+      "latency_ms": 16.0,
+      "constraint_precision": 0.6666666666666666,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "oven_3",
+      "doc_ids": [
+        "amz23:B0BJH8ZC7Z",
+        "amz23:B005GQ6KQ6",
+        "amz23:B07N1X86CV",
+        "amz23:B06X3V8745",
+        "amz23:B07BGCK7K5"
+      ],
+      "n_hits": 5,
+      "latency_ms": 16.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "marble_1",
+      "doc_ids": [
+        "amz23:B07ZV4CGWC",
+        "amz23:B004C1W21S",
+        "amz23:B06XC6H4S3",
+        "amz23:B01LZQEP1R",
+        "amz23:B07YYP1SMW"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "marble_2",
+      "doc_ids": [
+        "amz23:B003USK2KC",
+        "amz23:B00BT1LE7W",
+        "amz23:B00J5HIXE4",
+        "amz23:B07YYP1SMW",
+        "amz23:B01FE7BJHG"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.3333333333333333,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "marble_3",
+      "doc_ids": [
+        "amz23:B09L7H4KCJ",
+        "amz23:B06XC6H4S3",
+        "amz23:B00BT1LE7W",
+        "amz23:B088BGPX2W",
+        "amz23:B07ZV4CGWC"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "quartz_1",
+      "doc_ids": [
+        "amz23:B07SH14DSB",
+        "amz23:B081QLD44F",
+        "amz23:B07T77PVHP",
+        "amz23:B0BJN7GB5Y",
+        "amz23:B0BGN45T2J"
+      ],
+      "n_hits": 5,
+      "latency_ms": 18.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "quartz_2",
+      "doc_ids": [
+        "amz23:B07SH14DSB",
+        "amz23:B081QLD44F",
+        "amz23:B07T77PVHP",
+        "amz23:B08G7ZTJVJ",
+        "amz23:B0BJN7GB5Y"
+      ],
+      "n_hits": 5,
+      "latency_ms": 18.0,
+      "constraint_precision": 0.6666666666666666,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "quartz_3",
+      "doc_ids": [
+        "amz23:B07SH14DSB",
+        "amz23:B081QLD44F",
+        "amz23:B08G7ZTJVJ",
+        "amz23:B07T77PVHP",
+        "amz23:B0BGN45T2J"
+      ],
+      "n_hits": 5,
+      "latency_ms": 20.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "floor_1",
+      "doc_ids": [
+        "amz23:B007WKJHLO",
+        "amz23:B002HEPILS",
+        "amz23:B0BH1QNXRZ",
+        "amz23:B00W65DYN2",
+        "amz23:B09JT7B9X7"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "floor_2",
+      "doc_ids": [
+        "amz23:B06X93Y8JK",
+        "amz23:B0BH1QNXRZ",
+        "amz23:B003JM9EEE",
+        "amz23:B091GGVDMR",
+        "amz23:B09F56QXL4"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "floor_3",
+      "doc_ids": [
+        "amz23:B00J5HDV00",
+        "amz23:B07NYB2PDR",
+        "amz23:B004ZATG7Y",
+        "amz23:B0BTZ348D6",
+        "amz23:B00JH3KYDO"
+      ],
+      "n_hits": 5,
+      "latency_ms": 21.0,
+      "constraint_precision": 0.6666666666666666,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "upholstery_1",
+      "doc_ids": [
+        "amz23:B0B352DGG7",
+        "amz23:B074T91BC1",
+        "amz23:B0C5YHBGRP",
+        "amz23:B071XWWS39",
+        "amz23:B0188Y0NZQ"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "upholstery_2",
+      "doc_ids": [
+        "amz23:B0B352DGG7",
+        "amz23:B0C5YHBGRP",
+        "amz23:B074T91BC1",
+        "amz23:B071XWWS39",
+        "amz23:B07B8QFTCH"
+      ],
+      "n_hits": 5,
+      "latency_ms": 24.0,
+      "constraint_precision": 0.6666666666666666,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "upholstery_3",
+      "doc_ids": [
+        "amz23:B0B352DGG7",
+        "amz23:B0C5YHBGRP",
+        "amz23:B071XWWS39",
+        "amz23:B01C9HD56M",
+        "amz23:B074T91BC1"
+      ],
+      "n_hits": 5,
+      "latency_ms": 15.0,
+      "constraint_precision": 1.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "grill_1",
+      "doc_ids": [
+        "amz23:B0B8GSW13P",
+        "amz23:B098TWNHZV",
+        "amz23:B07D8XF274",
+        "amz23:B08B7SYBGD",
+        "amz23:B07QMXXLVD"
+      ],
+      "n_hits": 5,
+      "latency_ms": 17.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "grill_2",
+      "doc_ids": [
+        "amz23:B0B8GSW13P",
+        "amz23:B07QMXXLVD",
+        "amz23:B08B7SYBGD",
+        "amz23:B098TWNHZV",
+        "amz23:B003YCA64Q"
+      ],
+      "n_hits": 5,
+      "latency_ms": 16.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    },
+    {
+      "config": "hybrid (no filters)",
+      "query_id": "grill_3",
+      "doc_ids": [
+        "amz23:B0B8GSW13P",
+        "amz23:B098TWNHZV",
+        "amz23:B08B7SYBGD",
+        "amz23:B07WL7WX52",
+        "amz23:B07R61NXTY"
+      ],
+      "n_hits": 5,
+      "latency_ms": 25.0,
+      "constraint_precision": 0.0,
+      "grades": null,
+      "ndcg": null,
+      "precision_at_5": null
+    }
+  ]
+}

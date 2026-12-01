@@ -1,0 +1,218 @@
+# RAG evaluation query set (40) — shopagent.evaluation.rag_eval.QuerySpec.
+#
+# Generated from the templates below over 13 product/surface pairs x 3 variants, cycling
+# eco attributes and budgets, plus the assignment's example (`spec_example`).
+#   query        search text the planner sends (no prices or exclusions; see tool_instructions)
+#   request      the shopper's full request (context for the relevance judge)
+#   constraints  hard constraints (SearchFilters) every hit must satisfy for
+#                Constraint Precision@3; also passed as filters except in the no-filter ablation
+#
+# Run: python -m shopagent.evaluation.rag_eval --tag <tag>
+version: 1
+templates:
+  spec_example: Recommend an eco-friendly stainless-steel cleaner under $15.
+  product_surface_budget: '{product} for {surface} under ${budget}'
+  eco_product_surface_budget: '{eco} {product} for {surface} under ${budget}'
+  product_surface_budget_exclude: '{product} for {surface} under ${budget}, but not {brand}'
+  eco_product_surface_budget_exclude: '{eco} {product} for {surface} under ${budget}, but not {brand}'
+queries:
+  - id: spec_example
+    template: spec_example
+    query: eco-friendly stainless steel cleaner
+    request: Recommend an eco-friendly stainless-steel cleaner under $15.
+    constraints: {eco: [eco_friendly], price_max: 15, surface: stainless_steel}
+  - id: stainless_steel_1
+    template: product_surface_budget
+    query: stainless steel cleaner for stainless steel appliances
+    request: Stainless steel cleaner for stainless steel appliances under $8.
+    constraints: {price_max: 8, surface: stainless_steel}
+  - id: stainless_steel_2
+    template: eco_product_surface_budget
+    query: plant-based stainless steel cleaner for stainless steel appliances
+    request: Plant-based stainless steel cleaner for stainless steel appliances under $10.
+    constraints: {eco: [plant_based], price_max: 10, surface: stainless_steel}
+  - id: stainless_steel_3
+    template: eco_product_surface_budget_exclude
+    query: biodegradable stainless steel cleaner for stainless steel appliances
+    request: Biodegradable stainless steel cleaner for stainless steel appliances under $12, but not Weiman.
+    constraints: {eco: [biodegradable], exclude_brands: [Weiman], price_max: 12, surface: stainless_steel}
+  - id: granite_1
+    template: eco_product_surface_budget
+    query: natural granite cleaner for granite countertops
+    request: Natural granite cleaner for granite countertops under $15.
+    constraints: {eco: [natural], price_max: 15, surface: granite}
+  - id: granite_2
+    template: eco_product_surface_budget
+    query: non-toxic granite cleaner for granite countertops
+    request: Non-toxic granite cleaner for granite countertops under $20.
+    constraints: {eco: [non_toxic], price_max: 20, surface: granite}
+  - id: granite_3
+    template: eco_product_surface_budget
+    query: fragrance-free granite cleaner for granite countertops
+    request: Fragrance-free granite cleaner for granite countertops under $25.
+    constraints: {eco: [fragrance_free], price_max: 25, surface: granite}
+  - id: glass_1
+    template: eco_product_surface_budget
+    query: eco-friendly glass cleaner for windows and mirrors
+    request: Eco-friendly glass cleaner for windows and mirrors under $8.
+    constraints: {eco: [eco_friendly], price_max: 8, surface: glass}
+  - id: glass_2
+    template: product_surface_budget
+    query: glass cleaner for windows and mirrors
+    request: Glass cleaner for windows and mirrors under $10.
+    constraints: {price_max: 10, surface: glass}
+  - id: glass_3
+    template: eco_product_surface_budget_exclude
+    query: plant-based glass cleaner for windows and mirrors
+    request: Plant-based glass cleaner for windows and mirrors under $12, but not Windex.
+    constraints: {eco: [plant_based], exclude_brands: [Windex], price_max: 12, surface: glass}
+  - id: wood_1
+    template: eco_product_surface_budget
+    query: biodegradable wood floor cleaner for hardwood floors
+    request: Biodegradable wood floor cleaner for hardwood floors under $15.
+    constraints: {eco: [biodegradable], price_max: 15, surface: wood}
+  - id: wood_2
+    template: eco_product_surface_budget
+    query: natural wood floor cleaner for hardwood floors
+    request: Natural wood floor cleaner for hardwood floors under $20.
+    constraints: {eco: [natural], price_max: 20, surface: wood}
+  - id: wood_3
+    template: eco_product_surface_budget
+    query: non-toxic wood floor cleaner for hardwood floors
+    request: Non-toxic wood floor cleaner for hardwood floors under $25.
+    constraints: {eco: [non_toxic], price_max: 25, surface: wood}
+  - id: tile_1
+    template: eco_product_surface_budget
+    query: fragrance-free tile and grout cleaner for bathroom tile
+    request: Fragrance-free tile and grout cleaner for bathroom tile under $8.
+    constraints: {eco: [fragrance_free], price_max: 8, surface: tile}
+  - id: tile_2
+    template: eco_product_surface_budget
+    query: eco-friendly tile and grout cleaner for bathroom tile
+    request: Eco-friendly tile and grout cleaner for bathroom tile under $10.
+    constraints: {eco: [eco_friendly], price_max: 10, surface: tile}
+  - id: tile_3
+    template: product_surface_budget
+    query: tile and grout cleaner for bathroom tile
+    request: Tile and grout cleaner for bathroom tile under $12.
+    constraints: {price_max: 12, surface: tile}
+  - id: carpet_1
+    template: eco_product_surface_budget
+    query: plant-based carpet stain remover for carpets and rugs
+    request: Plant-based carpet stain remover for carpets and rugs under $15.
+    constraints: {eco: [plant_based], price_max: 15, surface: carpet}
+  - id: carpet_2
+    template: eco_product_surface_budget
+    query: biodegradable carpet stain remover for carpets and rugs
+    request: Biodegradable carpet stain remover for carpets and rugs under $20.
+    constraints: {eco: [biodegradable], price_max: 20, surface: carpet}
+  - id: carpet_3
+    template: eco_product_surface_budget_exclude
+    query: natural carpet stain remover for carpets and rugs
+    request: Natural carpet stain remover for carpets and rugs under $25, but not Resolve.
+    constraints: {eco: [natural], exclude_brands: [Resolve], price_max: 25, surface: carpet}
+  - id: toilet_1
+    template: eco_product_surface_budget
+    query: non-toxic toilet bowl cleaner for toilets
+    request: Non-toxic toilet bowl cleaner for toilets under $8.
+    constraints: {eco: [non_toxic], price_max: 8, surface: toilet}
+  - id: toilet_2
+    template: eco_product_surface_budget
+    query: fragrance-free toilet bowl cleaner for toilets
+    request: Fragrance-free toilet bowl cleaner for toilets under $10.
+    constraints: {eco: [fragrance_free], price_max: 10, surface: toilet}
+  - id: toilet_3
+    template: eco_product_surface_budget_exclude
+    query: eco-friendly toilet bowl cleaner for toilets
+    request: Eco-friendly toilet bowl cleaner for toilets under $12, but not Clorox.
+    constraints: {eco: [eco_friendly], exclude_brands: [Clorox], price_max: 12, surface: toilet}
+  - id: oven_1
+    template: product_surface_budget
+    query: oven cleaner for ovens
+    request: Oven cleaner for ovens under $15.
+    constraints: {price_max: 15, surface: oven}
+  - id: oven_2
+    template: eco_product_surface_budget
+    query: plant-based oven cleaner for ovens
+    request: Plant-based oven cleaner for ovens under $20.
+    constraints: {eco: [plant_based], price_max: 20, surface: oven}
+  - id: oven_3
+    template: eco_product_surface_budget
+    query: biodegradable oven cleaner for ovens
+    request: Biodegradable oven cleaner for ovens under $25.
+    constraints: {eco: [biodegradable], price_max: 25, surface: oven}
+  - id: marble_1
+    template: eco_product_surface_budget
+    query: natural marble cleaner for marble surfaces
+    request: Natural marble cleaner for marble surfaces under $8.
+    constraints: {eco: [natural], price_max: 8, surface: marble}
+  - id: marble_2
+    template: eco_product_surface_budget
+    query: non-toxic marble cleaner for marble surfaces
+    request: Non-toxic marble cleaner for marble surfaces under $10.
+    constraints: {eco: [non_toxic], price_max: 10, surface: marble}
+  - id: marble_3
+    template: eco_product_surface_budget
+    query: fragrance-free marble cleaner for marble surfaces
+    request: Fragrance-free marble cleaner for marble surfaces under $12.
+    constraints: {eco: [fragrance_free], price_max: 12, surface: marble}
+  - id: quartz_1
+    template: eco_product_surface_budget
+    query: eco-friendly quartz countertop cleaner for quartz countertops
+    request: Eco-friendly quartz countertop cleaner for quartz countertops under $15.
+    constraints: {eco: [eco_friendly], price_max: 15, surface: quartz}
+  - id: quartz_2
+    template: product_surface_budget
+    query: quartz countertop cleaner for quartz countertops
+    request: Quartz countertop cleaner for quartz countertops under $20.
+    constraints: {price_max: 20, surface: quartz}
+  - id: quartz_3
+    template: eco_product_surface_budget
+    query: plant-based quartz countertop cleaner for quartz countertops
+    request: Plant-based quartz countertop cleaner for quartz countertops under $25.
+    constraints: {eco: [plant_based], price_max: 25, surface: quartz}
+  - id: floor_1
+    template: eco_product_surface_budget
+    query: biodegradable floor cleaner for kitchen floors
+    request: Biodegradable floor cleaner for kitchen floors under $8.
+    constraints: {eco: [biodegradable], price_max: 8, surface: floor}
+  - id: floor_2
+    template: eco_product_surface_budget
+    query: natural floor cleaner for kitchen floors
+    request: Natural floor cleaner for kitchen floors under $10.
+    constraints: {eco: [natural], price_max: 10, surface: floor}
+  - id: floor_3
+    template: eco_product_surface_budget
+    query: non-toxic floor cleaner for kitchen floors
+    request: Non-toxic floor cleaner for kitchen floors under $12.
+    constraints: {eco: [non_toxic], price_max: 12, surface: floor}
+  - id: upholstery_1
+    template: eco_product_surface_budget
+    query: fragrance-free upholstery cleaner for couches
+    request: Fragrance-free upholstery cleaner for couches under $15.
+    constraints: {eco: [fragrance_free], price_max: 15, surface: upholstery}
+  - id: upholstery_2
+    template: eco_product_surface_budget
+    query: eco-friendly upholstery cleaner for couches
+    request: Eco-friendly upholstery cleaner for couches under $20.
+    constraints: {eco: [eco_friendly], price_max: 20, surface: upholstery}
+  - id: upholstery_3
+    template: product_surface_budget
+    query: upholstery cleaner for couches
+    request: Upholstery cleaner for couches under $25.
+    constraints: {price_max: 25, surface: upholstery}
+  - id: grill_1
+    template: eco_product_surface_budget
+    query: plant-based grill cleaner for grill grates
+    request: Plant-based grill cleaner for grill grates under $8.
+    constraints: {eco: [plant_based], price_max: 8, surface: grill}
+  - id: grill_2
+    template: eco_product_surface_budget
+    query: biodegradable grill cleaner for grill grates
+    request: Biodegradable grill cleaner for grill grates under $10.
+    constraints: {eco: [biodegradable], price_max: 10, surface: grill}
+  - id: grill_3
+    template: eco_product_surface_budget
+    query: natural grill cleaner for grill grates
+    request: Natural grill cleaner for grill grates under $12.
+    constraints: {eco: [natural], price_max: 12, surface: grill}

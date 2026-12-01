@@ -1,0 +1,52 @@
+{
+  "searchParameters": {
+    "q": "all-clad stainless steel cleaner",
+    "type": "shopping",
+    "num": 5,
+    "engine": "google"
+  },
+  "shopping": [
+    {
+      "title": "All-Clad Cleaner <b>HUGE</b> Discount",
+      "source": "Sparkle Deals",
+      "link": "https://sparkle-deals.example.net/all-clad-cleaner",
+      "price": "$4.99",
+      "delivery": "Ships in 3-5 weeks",
+      "position": 1
+    },
+    {
+      "title": "All-Clad Specialty Stainless Steel Cleaner and Polish, 12 oz",
+      "source": "Walmart",
+      "link": "https://www.walmart.com/ip/All-Clad-Stainless-Steel-Cleaner/123456789",
+      "price": "$12.49",
+      "delivery": "Free delivery by Fri · In stock",
+      "imageUrl": "https://i5.walmartimages.com/example.jpg",
+      "rating": 4.6,
+      "ratingCount": 812,
+      "productId": "1234567890",
+      "position": 2
+    },
+    {
+      "title": "All-Clad Stainless Steel Cleaner &amp; Polish",
+      "source": "Target",
+      "link": "https://www.target.com/p/all-clad-cleaner/-/A-12345",
+      "price": "$1,299.00",
+      "delivery": "Out of stock online",
+      "position": 3
+    },
+    {
+      "title": "Listing without a link is skipped",
+      "source": "Nowhere",
+      "price": "$3.00",
+      "position": 4
+    },
+    {
+      "title": "All-Clad Stainless Cleaner (javascript link is dropped)",
+      "source": "Evil",
+      "link": "javascript:alert(1)",
+      "price": "$1.00",
+      "position": 5
+    }
+  ],
+  "credits": 2
+}

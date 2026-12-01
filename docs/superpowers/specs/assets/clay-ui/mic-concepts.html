@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Mic concepts — Voice Shopping Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #22262A; --muted: #646A71; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #E9EBEE; color: var(--ink); font-family: Outfit, "PingFang SC", system-ui, sans-serif; }
+.sheet { width: 1400px; margin: 30px auto; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.cell { position: relative; height: 640px; border-radius: 44px; overflow: hidden; background: linear-gradient(180deg, #FFFFFF, #F4F5F6);
+  box-shadow: 0 30px 60px rgba(34, 38, 42, .08); }
+.cell::before { content: ""; position: absolute; left: 50%; top: 46%; width: 470px; height: 470px; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow), rgba(255, 255, 255, 0)); }
+canvas { position: absolute; inset: 0 0 110px 0; width: 100%; height: calc(100% - 110px); }
+.tag { position: absolute; left: 36px; top: 30px; width: 46px; height: 46px; border-radius: 16px; background: #2A2E33; color: #FFF;
+  display: grid; place-items: center; font-weight: 700; font-size: 22px; }
+.cap { position: absolute; left: 36px; right: 36px; bottom: 30px; }
+.cap h3 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 12px; }
+.cap h3 span { font-size: 20px; font-weight: 500; color: var(--muted); }
+.cap p { margin: 6px 0 0; font-size: 17px; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="cell" style="--glow: rgba(190, 236, 255, .7)"><canvas id="c1"></canvas><span class="tag">A</span>
+    <div class="cap"><h3>泡泡麦 <span>Bubbly</span></h3><p>透明彩虹肥皂泡脑袋，头顶一团奶油泡沫，站在一块香皂上</p></div></div>
+  <div class="cell" style="--glow: rgba(255, 228, 150, .7)"><canvas id="c2"></canvas><span class="tag">B</span>
+    <div class="cap"><h3>糯米团 <span>Mochi</span></h3><p>Q 版大头小身体，格栅是头顶的小圆点，长出一棵环保小芽</p></div></div>
+  <div class="cell" style="--glow: rgba(190, 240, 222, .75)"><canvas id="c3"></canvas><span class="tag">C</span>
+    <div class="cap"><h3>喷喷 <span>Spritz</span></h3><p>喷瓶小人举着话筒唱歌，喷嘴冒出泡泡，清洁用品本身变成主角</p></div></div>
+  <div class="cell" style="--glow: rgba(255, 214, 160, .7)"><canvas id="c4"></canvas><span class="tag">D</span>
+    <div class="cap"><h3>小黄鸭麦 <span>Quack</span></h3><p>浴室小黄鸭当麦克风头，戴着格栅发带，坐在泡沫底座上</p></div></div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ---------- shared stage ---------- */
+function stage(canvas, groundY) {
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(W, H, false);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.65;
+  const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+  camera.position.set(0, 0.95, 7.6);
+  camera.lookAt(0, 0.72, 0);
+  const key = new THREE.DirectionalLight(0xffffff, 2.0);
+  key.position.set(-1.5, 8, 4.5);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.radius = 9;
+  Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 });
+  key.shadow.bias = -0.0004;
+  scene.add(key);
+  scene.add(new THREE.HemisphereLight(0xfff5e6, 0xf2c4b4, 0.95));
+  const rim = new THREE.DirectionalLight(0xffe2d2, 1.1); rim.position.set(3.5, 2.5, -3); scene.add(rim);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.13 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = groundY; ground.receiveShadow = true; scene.add(ground);
+  return { renderer, scene, camera };
+}
+
+const clay = (color, o = {}) => new THREE.MeshPhysicalMaterial({
+  color, roughness: 0.4, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.3,
+  sheen: 0.6, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffffff), ...o });
+const SPH = new Map();
+const sphere = (r) => { const k = r.toFixed(3); if (!SPH.has(k)) SPH.set(k, new THREE.SphereGeometry(r, 48, 48)); return SPH.get(k); };
+function add(parent, geo, mat, pos = [0, 0, 0], scale = [1, 1, 1], rot = [0, 0, 0]) {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(...pos); m.scale.set(...scale); m.rotation.set(...rot);
+  m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+}
+/* put a group on a sphere surface (centre c, radius R), facing outwards */
+function place(parent, R, x, y, c = [0, 0, 0], lift = 0) {
+  const g = new THREE.Group();
+  const z = Math.sqrt(Math.max(R * R - x * x - y * y, 0.0001));
+  const n = new THREE.Vector3(x, y, z).normalize();
+  g.position.set(c[0] + n.x * (R + lift), c[1] + n.y * (R + lift), c[2] + n.z * (R + lift));
+  g.lookAt(g.position.clone().add(n));
+  parent.add(g); return g;
+}
+function onCapsule(parent, R, half, x, y, c = [0, 0, 0], lift = 0) {
+  const yc = Math.max(-half, Math.min(half, y)), dy = y - yc;
+  const z = Math.sqrt(Math.max(R * R - x * x - dy * dy, 0.0001));
+  const n = new THREE.Vector3(x, dy, z).normalize();
+  const g = new THREE.Group();
+  g.position.set(c[0] + n.x * (R + lift), c[1] + yc + n.y * (R + lift), c[2] + n.z * (R + lift));
+  g.lookAt(g.position.clone().add(n));
+  parent.add(g); return g;
+}
+const INK = new THREE.MeshPhysicalMaterial({ color: 0x23262B, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04 });
+const SHINE = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const BLUSH = clay(0xF5998B, { transparent: true, opacity: 0.6, clearcoat: 0, sheen: 0 });
+function face(parent, R, { c = [0, 0, 0], half = null, eyeX = 0.24, eyeY = 0.04, eyeR = 0.115, mouthY = -0.13, cheekX = 0.42, mouth = 'smile', tongue = 0xF27F86 } = {}) {
+  const onSurface = (p, r, x, y, cc, lift) => half === null ? place(p, r, x, y, cc, lift) : onCapsule(p, r, half, x, y, cc, lift);
+  const eyes = [];
+  for (const s of [-1, 1]) {
+    const g = onSurface(parent, R, s * eyeX, eyeY, c, -eyeR * 0.25);
+    add(g, sphere(eyeR), INK, [0, 0, 0], [1, 1.18, 0.6]);
+    add(g, sphere(eyeR * 0.36), SHINE, [-eyeR * 0.3, eyeR * 0.42, eyeR * 0.52]);
+    add(g, sphere(eyeR * 0.15), SHINE, [eyeR * 0.32, -eyeR * 0.32, eyeR * 0.55]);
+    eyes.push(g);
+    const b = onSurface(parent, R, s * cheekX, mouthY - 0.02, c, -0.02);
+    add(b, sphere(0.1), BLUSH, [0, 0, 0], [1.35, 0.75, 0.3]);
+  }
+  const m = onSurface(parent, R, 0, mouthY, c, -0.01);
+  let mouthMesh;
+  if (mouth === 'open') {
+    mouthMesh = add(m, sphere(0.085), INK, [0, 0, 0], [1.15, 0.85, 0.45]);
+    add(m, sphere(0.05), clay(tongue), [0, -0.035, 0.02], [1.2, 0.6, 0.5]);
+  } else {
+    mouthMesh = add(m, new THREE.TorusGeometry(0.075, 0.02, 16, 48, Math.PI), INK, [0, 0.02, 0], [1, 1, 1], [0, 0, Math.PI]);
+  }
+  return { eyes, mouth: mouthMesh };
+}
+const glass = (color = 0xE4F7FF) => new THREE.MeshPhysicalMaterial({
+  color, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.55, depthWrite: false,
+  iridescence: 1, iridescenceIOR: 1.5, iridescenceThicknessRange: [150, 700],
+  clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.6 });
+
+function sparkle(parent, pos, size, color = 0xF9CF52) {
+  const g = new THREE.Group(); g.position.set(...pos); parent.add(g);
+  const m = clay(color, { clearcoat: 1, roughness: 0.25 });
+  add(g, new THREE.CapsuleGeometry(size * 0.16, size, 8, 16), m);
+  add(g, new THREE.CapsuleGeometry(size * 0.16, size, 8, 16), m, [0, 0, 0], [1, 1, 1], [0, 0, Math.PI / 2]);
+  g.children.forEach((c) => { c.castShadow = false; });
+  return g;
+}
+/* ---------- A: Bubbly ---------- */
+function bubbly(scene) {
+  const g = new THREE.Group(); scene.add(g);
+  const head = new THREE.Group(); head.position.y = 1.05; g.add(head);
+  const R = 0.78;
+  add(head, sphere(R * 0.93), clay(0xFFD3E4, { roughness: 0.45, sheen: 1, sheenColor: new THREE.Color(0xC9F1FF), clearcoat: 0.8 }));
+  const shell = add(head, new THREE.SphereGeometry(R, 96, 96), new THREE.MeshPhysicalMaterial({
+    color: 0xC8F1FF, transparent: true, opacity: 0.24, roughness: 0.05, metalness: 0, iridescence: 1, iridescenceIOR: 1.5,
+    iridescenceThicknessRange: [150, 700], clearcoat: 1, clearcoatRoughness: 0.03, depthWrite: false, envMapIntensity: 1.6 }));
+  shell.castShadow = false; shell.renderOrder = 2;
+  add(head, sphere(0.12), SHINE, [-0.36, 0.38, 0.55], [1, 1.6, 0.4], [0, 0, 0.6]).castShadow = false;
+  const f = face(head, R, { eyeY: -0.02, mouthY: -0.22, eyeR: 0.13, mouth: 'open' });
+  const foam = clay(0xFFFFFF, { roughness: 0.62, clearcoat: 0.15, sheen: 1 });
+  for (const [x, y, z, r] of [[0, 0.72, 0, 0.3], [-0.3, 0.64, 0.08, 0.22], [0.32, 0.66, 0.04, 0.24], [0.06, 0.92, -0.06, 0.21],
+    [-0.15, 0.78, 0.28, 0.16], [0.24, 0.82, 0.26, 0.15], [-0.4, 0.55, -0.16, 0.16], [0.45, 0.52, -0.1, 0.14], [-0.02, 1.08, 0.05, 0.12]]) {
+    add(head, sphere(r), foam, [x, y, z]);
+  }
+  const mint = clay(0x8FD9C4);
+  add(g, new THREE.TorusGeometry(0.3, 0.1, 24, 64), mint, [0, 0.27, 0], [1, 1, 1], [Math.PI / 2, 0, 0]);
+  add(g, new THREE.CylinderGeometry(0.13, 0.16, 0.55, 40), mint, [0, -0.05, 0]);
+  add(g, new RoundedBoxGeometry(1.6, 0.42, 1.0, 6, 0.2), clay(0xCDB8F2), [0, -0.52, 0]);
+  add(g, new RoundedBoxGeometry(0.9, 0.06, 0.5, 4, 0.03), clay(0xE2D6FA), [0, -0.3, 0.05]);
+  const mini = glass();
+  const beads = [];
+  for (const [x, y, z, r] of [[0.62, -0.28, 0.42, 0.09], [0.48, -0.25, 0.5, 0.06], [-0.6, -0.27, 0.45, 0.07], [1.25, 1.6, 0.2, 0.14], [-1.2, 1.25, 0.3, 0.1], [1.05, 0.65, 0.6, 0.07]]) {
+    const b = add(g, sphere(r), mini, [x, y, z]); b.castShadow = false; beads.push(b);
+  }
+  sparkle(g, [-1.15, 0.6, 0.3], 0.22); sparkle(g, [1.2, 1.15, 0.1], 0.16, 0xCDB8F2);
+  return { g, head, ...f, beads, baseY: -0.06 };
+}
+
+/* ---------- B: Mochi ---------- */
+function mochi(scene) {
+  const g = new THREE.Group(); scene.add(g);
+  const head = new THREE.Group(); head.position.y = 1.02; g.add(head);
+  const R = 0.74, cyl = 0.16;
+  add(head, new THREE.CapsuleGeometry(R, cyl * 2, 32, 64), clay(0xFFF3E6));
+  /* grille: golden-spiral dimples on the top dome */
+  const dots = new THREE.InstancedMesh(sphere(0.034), clay(0xF2C9B3), 110);
+  const m4 = new THREE.Matrix4(); let n = 0;
+  for (let i = 0; i < 110; i++) {
+    const t = i / 110, polar = Math.acos(1 - t * (1 - Math.cos(0.95))), az = i * 2.39996;
+    const p = new THREE.Vector3(Math.sin(polar) * Math.cos(az), Math.cos(polar), Math.sin(polar) * Math.sin(az)).multiplyScalar(R + 0.004);
+    p.y += cyl; m4.makeTranslation(p.x, p.y, p.z); dots.setMatrixAt(n++, m4);
+  }
+  dots.castShadow = true; head.add(dots);
+  add(head, new THREE.TorusGeometry(R * Math.sin(1.0) + 0.012, 0.035, 20, 96), clay(0xF6B9A6), [0, cyl + R * Math.cos(1.0), 0], [1, 1, 1], [Math.PI / 2, 0, 0]);
+  const f = face(head, R, { half: cyl, eyeY: -0.04, mouthY: -0.25, eyeR: 0.14, eyeX: 0.26, cheekX: 0.45, mouth: 'open' });
+  /* sprout */
+  const leaf = clay(0x7DCF8E), stem = clay(0x5DB873);
+  const sprout = new THREE.Group(); sprout.position.y = cyl + R - 0.02; head.add(sprout);
+  add(sprout, new THREE.CylinderGeometry(0.025, 0.03, 0.26, 16), stem, [0, 0.12, 0]);
+  add(sprout, sphere(0.2), leaf, [-0.16, 0.27, 0], [1, 0.32, 0.6], [0, 0, 0.5]);
+  add(sprout, sphere(0.17), leaf, [0.15, 0.3, 0], [1, 0.32, 0.6], [0, 0, -0.6]);
+  /* body, arms, feet */
+  const butter = clay(0xF8CB4E);
+  add(g, new THREE.CapsuleGeometry(0.36, 0.14, 24, 48), butter, [0, -0.08, 0]);
+  add(g, new THREE.CapsuleGeometry(0.1, 0.18, 16, 32), butter, [-0.43, 0.08, 0.05], [1, 1, 1], [0, 0, 0.95]);
+  add(g, new THREE.CapsuleGeometry(0.1, 0.18, 16, 32), butter, [0.43, 0.08, 0.05], [1, 1, 1], [0, 0, -0.95]);
+  const shoe = clay(0xF39C7C);
+  add(g, sphere(0.15), shoe, [-0.17, -0.58, 0.08], [1.15, 0.62, 1.35]);
+  add(g, sphere(0.15), shoe, [0.17, -0.58, 0.08], [1.15, 0.62, 1.35]);
+  add(g, sphere(0.09), clay(0xFFFFFF), [0, -0.02, 0.35], [1, 1, 0.4]);
+  sparkle(g, [-1.1, 1.5, 0.2], 0.2); sparkle(g, [1.15, 0.9, 0.3], 0.15, 0xF59A8C);
+  return { g, head, ...f, sprout, beads: [], baseY: 0.06 };
+}
+
+/* ---------- C: Spritz ---------- */
+function spritz(scene) {
+  const g = new THREE.Group(); scene.add(g);
+  const body = new THREE.Group(); body.position.y = 0.3; g.add(body);
+  const R = 0.64, cyl = 0.32;
+  add(body, new THREE.CapsuleGeometry(R, cyl * 2, 32, 64), clay(0x96DEC9, { clearcoat: 0.8 }));
+  add(body, new THREE.CylinderGeometry(R + 0.012, R + 0.012, 0.34, 96, 1, true), clay(0xFFFFFF, { side: THREE.DoubleSide }), [0, -0.12, 0]);
+  const star = place(body, R + 0.012, 0, -0.12, [0, 0, 0], 0);
+  add(star, sphere(0.07), clay(0xF59A8C), [-0.05, 0.02, 0], [1, 1, 0.3]);
+  add(star, sphere(0.07), clay(0xF59A8C), [0.05, 0.02, 0], [1, 1, 0.3]);
+  add(star, new THREE.ConeGeometry(0.098, 0.12, 32), clay(0xF59A8C), [0, -0.055, 0], [1, 1, 0.3], [0, 0, Math.PI]);
+  const f = face(body, R, { half: cyl, eyeY: 0.3, mouthY: 0.12, eyeR: 0.12, eyeX: 0.25, cheekX: 0.42, mouth: 'open' });
+  const coral = clay(0xF59A7F);
+  add(g, new THREE.CylinderGeometry(0.24, 0.28, 0.2, 48), clay(0xFFFFFF), [0, 1.36, 0]);
+  const top = new THREE.Group(); top.position.set(0, 1.62, 0); g.add(top);
+  add(top, new RoundedBoxGeometry(0.82, 0.42, 0.52, 6, 0.18), coral);
+  add(top, new THREE.CylinderGeometry(0.1, 0.1, 0.34, 32), coral, [0.52, 0.04, 0], [1, 1, 1], [0, 0, Math.PI / 2]);
+  add(top, new RoundedBoxGeometry(0.2, 0.26, 0.2, 4, 0.08), clay(0xEE8466), [0.24, -0.27, 0.1], [1, 1, 1], [0, 0, -0.15]);
+  /* arm holding a tiny mic */
+  const mint = clay(0x96DEC9, { clearcoat: 0.8 });
+  add(g, new THREE.CapsuleGeometry(0.1, 0.3, 16, 32), mint, [0.68, 0.42, 0.25], [1, 1, 1], [0.5, 0, -0.55]);
+  const mic = new THREE.Group(); mic.position.set(0.62, 0.72, 0.62); mic.rotation.set(0.7, 0, 0.35); g.add(mic);
+  add(mic, new THREE.CylinderGeometry(0.06, 0.045, 0.34, 24), clay(0x2A2E33, { clearcoat: 1 }), [0, -0.2, 0]);
+  add(mic, sphere(0.16), clay(0xF4E3D7), [0, 0.04, 0]);
+  add(mic, new THREE.TorusGeometry(0.16, 0.022, 16, 48), clay(0xF9CF52), [0, 0.0, 0], [1, 1, 1], [Math.PI / 2, 0, 0]);
+  add(g, new THREE.CapsuleGeometry(0.1, 0.22, 16, 32), mint, [-0.7, 0.3, 0.1], [1, 1, 1], [0, 0, 0.5]);
+  const mini = glass(); const beads = [];
+  for (const [x, y, z, r] of [[1.0, 1.85, 0.1, 0.11], [1.28, 2.1, 0.2, 0.08], [1.15, 1.55, 0.3, 0.06], [1.45, 1.8, 0.0, 0.05]]) {
+    const b = add(g, sphere(r), mini, [x, y, z]); b.castShadow = false; beads.push(b);
+  }
+  sparkle(g, [-1.1, 1.3, 0.2], 0.2);
+  return { g, head: body, ...f, beads, baseY: 0 };
+}
+
+/* ---------- D: Quack ---------- */
+function quack(scene) {
+  const g = new THREE.Group(); scene.add(g);
+  const head = new THREE.Group(); head.position.y = 1.08; g.add(head);
+  const R = 0.72;
+  const duck = clay(0xFFD447);
+  add(head, new THREE.SphereGeometry(R, 96, 96), duck, [0, 0, 0], [1, 0.97, 1]);
+  const orange = clay(0xF7953B, { clearcoat: 0.9 });
+  const beak = place(head, R, 0, -0.12, [0, 0, 0], -0.06);
+  add(beak, sphere(0.2), orange, [0, 0.03, 0.08], [1.25, 0.42, 0.9]);
+  add(beak, sphere(0.16), clay(0xEE8530), [0, -0.06, 0.05], [1.05, 0.32, 0.8]);
+  const f = face(head, R, { eyeY: 0.13, mouthY: -0.2, eyeX: 0.28, cheekX: 0.5, eyeR: 0.125 });
+  f.mouth.visible = false;
+  /* grille headband with dimples */
+  const bandY = 0.32, bandR = Math.sqrt(R * R - bandY * bandY);
+  add(head, new THREE.TorusGeometry(bandR + 0.02, 0.085, 24, 128), clay(0xFFFFFF), [0, bandY, 0], [1, 1, 1], [Math.PI / 2, 0, 0]);
+  const dots = new THREE.InstancedMesh(sphere(0.028), clay(0xD6DCE3), 40); const m4 = new THREE.Matrix4();
+  for (let i = 0; i < 40; i++) { const a = (i / 40) * Math.PI * 2; m4.makeTranslation(Math.cos(a) * (bandR + 0.1), bandY, Math.sin(a) * (bandR + 0.1)); dots.setMatrixAt(i, m4); }
+  head.add(dots);
+  /* feather curl */
+  add(head, new THREE.TorusGeometry(0.1, 0.045, 16, 48, Math.PI * 1.4), duck, [0.02, R + 0.06, 0], [1, 1, 1], [0, 0, 0.5]);
+  /* aqua cradle, stem, foam base */
+  const aqua = clay(0x7CC7E6);
+  add(g, new THREE.TorusGeometry(0.92, 0.12, 32, 128, Math.PI), aqua, [0, 0.98, 0], [1, 1, 1], [0, 0, Math.PI]);
+  for (const x of [-0.92, 0.92]) add(g, sphere(0.12), aqua, [x, 0.98, 0]);
+  add(g, new THREE.CylinderGeometry(0.12, 0.14, 0.5, 40), aqua, [0, -0.15, 0]);
+  const foam = clay(0xFFFFFF, { roughness: 0.6, clearcoat: 0.15, sheen: 1 });
+  add(g, new THREE.CylinderGeometry(0.72, 0.78, 0.26, 64), clay(0xEAF6FB), [0, -0.5, 0]);
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; add(g, sphere(0.14 + (i % 3) * 0.03), foam, [Math.cos(a) * 0.72, -0.4, Math.sin(a) * 0.72]); }
+  const mini = glass(); const beads = [];
+  for (const [x, y, z, r] of [[-1.15, 1.7, 0.2, 0.12], [-1.35, 1.4, 0.4, 0.07], [1.2, 0.3, 0.6, 0.08]]) {
+    const b = add(g, sphere(r), mini, [x, y, z]); b.castShadow = false; beads.push(b);
+  }
+  sparkle(g, [1.2, 1.7, 0.1], 0.2); sparkle(g, [-1.25, 0.55, 0.4], 0.14, 0x7CC7E6);
+  return { g, head, ...f, beads, baseY: -0.02 };
+}
+
+/* ---------- run ---------- */
+const builds = [[bubbly, -0.98], [mochi, -0.68], [spritz, -0.66], [quack, -0.64]];
+const stages = builds.map(([build, groundY], i) => {
+  const s = stage(document.getElementById('c' + (i + 1)), groundY);
+  const rig = build(s.scene); rig.phase = i * 1.3; return { ...s, rig };
+});
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('still');
+const clock = new THREE.Clock();
+function frame() {
+  const t0 = reduce ? 0.8 : clock.getElapsedTime() + 0.8;
+  for (const { renderer, scene, camera, rig } of stages) {
+    const t = t0 + rig.phase;
+    rig.g.position.y = rig.baseY + Math.sin(t * 1.5) * 0.05;
+    rig.g.rotation.y = -0.32 + Math.sin(t * 0.55) * 0.22;
+    const sq = Math.sin(t * 3) * 0.016; rig.head.scale.set(1 + sq, 1 - sq, 1 + sq);
+    const blink = (t % 4.4) < 0.13 ? 0.12 : 1; for (const e of rig.eyes) e.scale.y = blink;
+    if (rig.sprout) rig.sprout.rotation.z = Math.sin(t * 2) * 0.12;
+    rig.beads.forEach((b, k) => { b.position.y += Math.sin(t * 1.3 + k) * 0.0015; });
+    renderer.render(scene, camera);
+  }
+  if (!reduce) requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

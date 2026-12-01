@@ -1,0 +1,51 @@
+# Streamlit configuration for the Voice Shopping Assistant UI (`make app`).
+# Clay theme (docs/superpowers/specs/2026-11-30-clay-ui-design.md): charcoal ink on a soft
+# grey page, butter / peach / coral / lilac accents, the Outfit typeface served locally.
+# Every text colour meets WCAG AA on the page and on white cards (tests/app/test_theme_assets.py).
+
+[theme]
+base = "light"
+primaryColor = "#2A2E33"
+backgroundColor = "#E9EBEE"
+secondaryBackgroundColor = "#F5F6F7"
+textColor = "#22262A"
+linkColor = "#5B3FA8"
+borderColor = "#DDE0E4"
+showWidgetBorder = true
+dataframeBorderColor = "#E3E5E8"
+dataframeHeaderBackgroundColor = "#F5F6F7"
+dataframeHeaderTextColor = "#22262A"
+baseRadius = "1.4rem"
+buttonRadius = "999px"
+font = "Outfit, sans-serif"
+headingFont = "Outfit, sans-serif"
+baseFontSize = 16
+headingFontSizes = ["2.5rem", "1.75rem", "1.3rem", "1.1rem", "1rem", "0.95rem"]
+headingFontWeights = [600, 600, 500, 500, 500, 500]
+chartCategoricalColors = ["#2A2E33", "#EE7458", "#7B5BC6", "#E0A92B", "#4F9BE6"]
+
+[[theme.fontFaces]]
+family = "Outfit"
+url = "app/static/fonts/Outfit-Variable.ttf"
+weight = "300 700"
+style = "normal"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F6F7"
+borderColor = "#E3E5E8"
+
+[server]
+# Only this computer can open the page: the "Model API" dialog can write keys to .env.
+address = "127.0.0.1"
+# Audio uploads (WAV/MP3/M4A) are small; keep the limit tight.
+maxUploadSize = 25
+# Serves src/shopagent/app/static/ at app/static/ (the font, three.js, the hero component).
+enableStaticServing = true
+
+[client]
+# Hide developer-only toolbar entries (Deploy, Clear cache) during demos.
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,23 @@
+{
+  "description": "Price conflict: the live Walmart price ($13.49) is 35% above the catalog price ($9.99) of All-Clad Stainless Steel Cleaner 12 oz (amz23:B004SC2G9O).",
+  "shopping": [
+    {
+      "title": "All-Clad Stainless Steel Cleaner 12 oz",
+      "source": "Walmart",
+      "link": "https://www.walmart.com/ip/All-Clad-Stainless-Steel-Cleaner-12-oz/104857623",
+      "price": "$13.49",
+      "delivery": "In stock · Free pickup today",
+      "rating": 4.6,
+      "ratingCount": 812,
+      "position": 1
+    }
+  ],
+  "organic": [
+    {
+      "title": "All-Clad Stainless Steel Cleaner 12 oz - Walmart.com",
+      "link": "https://www.walmart.com/ip/All-Clad-Stainless-Steel-Cleaner-12-oz/104857623",
+      "snippet": "Buy All-Clad Stainless Steel Cleaner 12 oz at Walmart.com. Now $13.49. In stock, free pickup today.",
+      "position": 1
+    }
+  ]
+}

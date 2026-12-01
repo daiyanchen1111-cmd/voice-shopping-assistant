@@ -1,0 +1,226 @@
+:host {
+  display: block;
+  color: var(--ink);
+  font-family: Outfit, system-ui, sans-serif;
+  --page: #E9EBEE;
+  --ink: #22262A;
+  --muted: #646A71;
+  --butter: #F9CF52;
+  --butter-lt: #FFF0A6;
+  --peach: #F6A283;
+  --coral: #EE7458;
+  --lilac: #CDB8F2;
+  --blush: #F8D3CB;
+  --night: #2A2E33;
+  --ok: #2FA36B;
+  --warn: #E0A92B;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+/* The size queries live on .frame, not :host: a container would trap the position: fixed dialog. */
+.frame { container-type: inline-size; }
+.hero {
+  /* The stage's centre line: the microphone, the talk bubble and the ask bar share it. */
+  --mid: calc(100% - 580px);
+  position: relative;
+  height: 720px;
+  overflow: hidden;
+  border-radius: 44px;
+  background: linear-gradient(180deg, #FFFFFF, #F6F7F8);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--night); outline-offset: 3px; }
+
+/* ---------- acrylic, flat tiles, flat dark buttons, icons ---------- */
+.acrylic {
+  background: linear-gradient(155deg, rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .46) 55%, rgba(255, 255, 255, .7) 100%);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: inset 0 1.5px 0 #FFFFFF, inset 0 -12px 22px rgba(140, 120, 200, .10), 0 22px 46px rgba(34, 38, 42, .12), 0 2px 6px rgba(34, 38, 42, .05);
+  backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
+}
+.tile { position: relative; display: grid; place-items: center; background: var(--bg); color: var(--dk); border: 0; box-shadow: none; }
+.t-peach { --bg: #FDE8DF; --dk: #C2502F; }
+.t-lilac { --bg: #EEE8FB; --dk: #6F52C2; }
+.t-mint { --bg: #DDF3EA; --dk: #1E8263; }
+.t-sky { --bg: #E2F0FC; --dk: #2D6FB8; }
+.t-butter { --bg: #FDF1CC; --dk: #A86410; }
+.t-coral { --bg: #FDE4DE; --dk: #C23A2E; }
+.t-sand { --bg: #F2ECE1; --dk: #6E6250; }
+.flat-dark { color: #FFFFFF; background: #2A2E33; border: 0; box-shadow: none; }
+.flat-dark:hover { background: #3A3F46; }
+/* Same mask as icons.icon_css(): the page defines --sa-i-<name> on :root and it inherits into the
+   shadow root. The icon takes the colour of its tile (or white on a dark button). */
+.ico {
+  display: block; width: 60%; height: 60%; background-color: currentColor;
+  -webkit-mask: var(--sa-i) center / contain no-repeat;
+  mask: var(--sa-i) center / contain no-repeat;
+}
+
+/* ---------- blob, glow, pebble ---------- */
+.blob {
+  position: absolute; left: -90px; top: -110px; width: 720px; height: 780px;
+  background: radial-gradient(120% 95% at 22% 14%, var(--butter-lt) 0%, #FBDD6E 30%, var(--butter) 55%, #F7B65C 76%, var(--peach) 100%);
+  border-radius: 46% 54% 58% 42% / 40% 44% 56% 60%;
+  animation: morph 16s ease-in-out infinite alternate;
+}
+@keyframes morph {
+  0% { border-radius: 46% 54% 58% 42% / 40% 44% 56% 60%; }
+  50% { border-radius: 58% 42% 46% 54% / 52% 38% 62% 48%; }
+  100% { border-radius: 40% 60% 52% 48% / 44% 56% 44% 56%; }
+}
+.glow { position: absolute; left: calc(var(--mid) - 210px); top: 360px; width: 420px; height: 360px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(205, 184, 242, .55), rgba(246, 162, 131, .25) 60%, rgba(246, 162, 131, 0)); filter: blur(30px); }
+.sphere { position: absolute; border-radius: 50%; animation: drift 9s ease-in-out infinite alternate; pointer-events: none; }
+.sphere.bean { left: 104px; top: 580px; width: 108px; height: 60px; border-radius: 60% 40% 55% 45% / 60% 55% 45% 40%;
+  transform: rotate(-32deg); animation-duration: 11s;
+  background: radial-gradient(circle at 40% 30%, #FFFFFF 0%, #F3F3F5 55%, #D4D6DB 100%); box-shadow: 0 18px 30px rgba(146, 96, 30, .25); }
+@keyframes drift { 0% { translate: 0 0; } 100% { translate: 10px -22px; } }
+
+/* ---------- headline ---------- */
+.brand { position: absolute; left: 64px; top: 44px; display: flex; align-items: center; gap: 16px; font-size: 34px; font-weight: 600;
+  letter-spacing: -.015em; white-space: nowrap; }
+.brand .mark { flex: none; width: 58px; height: 58px; border-radius: 20px; background: var(--night); color: var(--butter); display: grid; place-items: center; }
+.headline { position: absolute; left: 64px; top: 178px; margin: 0; font-size: 98px; line-height: .92; font-weight: 700; letter-spacing: -.035em; }
+.lede { position: absolute; left: 68px; top: 424px; margin: 0; font-size: 23px; line-height: 1.35; font-weight: 400; white-space: nowrap; }
+
+/* ---------- microphone stage ---------- */
+.stage { position: absolute; left: calc(var(--mid) - 260px); top: 30px; width: 520px; height: 620px; }
+.mic3d, .mic-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mic-fallback { object-fit: contain; animation: drift 6s ease-in-out infinite alternate; }
+.mic-button {
+  position: absolute; left: 26%; top: 14%; width: 48%; height: 70%; border: 0; border-radius: 45%;
+  background: transparent; cursor: pointer;
+}
+.hero[data-state="thinking"] .mic-button, .hero.is-disabled .mic-button { cursor: default; }
+.talk { position: absolute; left: var(--mid); top: 560px; translate: -50% 0; padding: 9px 16px; border-radius: 999px;
+  font-size: 15px; font-weight: 500; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+.talk .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
+.hero[data-state="listening"] .talk .dot { background: #35C77E; animation: beat 1.1s ease-in-out infinite; }
+.hero[data-state="thinking"] .talk .dot { background: var(--warn); animation: beat .7s ease-in-out infinite; }
+.hero[data-state="speaking"] .talk .dot { background: #4FAEEB; animation: beat 1.1s ease-in-out infinite; }
+.hero[data-state="offline"] .talk .dot { background: #9AA0A6; }
+@keyframes beat { 50% { transform: scale(1.7); opacity: .5; } }
+
+/* ---------- status ---------- */
+.status { position: absolute; right: 30px; top: 22px; display: flex; align-items: center; gap: 2px; }
+.status .pill { padding: 9px 15px; border-radius: 999px; font-size: 14px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.status .pill .on { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(47, 163, 107, .18); }
+.hero.is-catalog .pill .on { background: var(--warn); box-shadow: 0 0 0 4px rgba(224, 169, 43, .2); }
+.hero.is-offline .pill .on { background: #9AA0A6; box-shadow: none; }
+.status .status3d { display: block; width: 108px; height: 100px; }
+/* The hint sits under the pill, right-aligned with it, inside the space above the picks.
+   Ink, not muted: in narrower layouts it reaches the blob. */
+.status-main { position: relative; display: grid; justify-items: end; }
+.status-hint { position: absolute; top: calc(100% + 8px); right: 4px; margin: 0; width: max-content; max-width: 340px;
+  font-size: 13px; line-height: 1.35; color: var(--ink); text-align: right; }
+
+/* ---------- picks: a panel that is always there; empty until the first answer ---------- */
+.picks { position: absolute; right: 32px; top: 132px; width: 320px; }
+.psec { padding: 22px 18px 18px; border-radius: 30px; background: #F6F7F8; box-shadow: inset 0 0 0 1px rgba(34, 38, 42, .05); }
+.phead { display: grid; gap: 4px; margin: 0 4px 16px; }
+.picks-title { margin: 0; font-size: 30px; line-height: 1; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }
+.pcap { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.pempty { display: none; align-items: center; gap: 12px; margin: 0 4px 14px; }
+.pempty .pi { flex: none; width: 40px; height: 40px; border-radius: 14px; }
+.pempty .ico { width: 22px; height: 22px; }
+.pempty p { margin: 0; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.rows, .ghosts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ghosts { display: none; }
+.hero.is-empty .pempty { display: flex; }
+.hero.is-empty .ghosts { display: grid; }
+.ghost { height: 54px; display: grid; grid-template-columns: 28px minmax(0, 1fr) 64px; gap: 10px; align-items: center; padding: 0 16px 0 12px;
+  border-radius: 20px; box-shadow: inset 0 0 0 1.5px #E3E5E8; }
+.ghost .rk { background: #E9EBEE; }
+.gbar { height: 10px; border-radius: 5px; background: #EDEEF0; }
+.row { height: 54px; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 0 16px 0 12px;
+  border-radius: 20px; background: #FFFFFF; box-shadow: 0 6px 14px rgba(34, 38, 42, .05); }
+.row.is-new { opacity: 0; translate: 24px 0; animation: slidein .7s cubic-bezier(.2, .9, .3, 1.2) forwards; }
+.row.is-new:nth-child(2) { animation-delay: .12s; } .row.is-new:nth-child(3) { animation-delay: .24s; }
+@keyframes slidein { to { opacity: 1; translate: 0 0; } }
+.rk { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: #FFFFFF;
+  background: var(--night); }
+.row[data-rank="1"] .rk { background: #1E8263; }
+.row[data-rank="2"] .rk { background: #7B5BC6; }
+.row[data-rank="3"] .rk { background: #C2502F; }
+.row .t { font-size: 15px; font-weight: 500; }
+.row .st { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.row .p { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- ask bar ---------- */
+.ask { position: absolute; left: var(--mid); bottom: 30px; translate: -50% 0; width: 440px; height: 76px; border-radius: 38px;
+  display: flex; align-items: center; gap: 8px; padding: 0 8px 0 13px; }
+.ask .ic { flex: none; width: 50px; height: 50px; padding: 0; border-radius: 17px; cursor: pointer; }
+.ask .sep { flex: none; width: 1px; height: 36px; background: rgba(34, 38, 42, .12); margin: 0 4px; }
+.ask .field { flex: 1; min-width: 0; height: 52px; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); }
+.ask .field::placeholder { color: #646A71; }
+.ask .field:focus-visible { outline: none; }
+.ask:has(.field:focus-visible) { outline: 3px solid var(--night); outline-offset: 3px; }
+.ask .go { flex: none; width: 60px; height: 60px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  transition: transform .12s ease; }
+.ask .go:active { transform: scale(.94); }
+.ask button:disabled, .ask .field:disabled { cursor: default; opacity: .45; }
+
+/* ---------- error dialog: fixed to the viewport, outside .frame ----------
+   z-index sits just above Streamlit 1.67's header (999990, stripe 999999) and sidebar
+   (999991, mobile 999995) and below its own dialogs, popups and toasts (1000050 and up). */
+.overlay { position: fixed; inset: 0; z-index: 1000000; display: grid; place-items: center; padding: 16px;
+  background: rgba(233, 235, 238, .30);
+  backdrop-filter: blur(7px) saturate(1.2); -webkit-backdrop-filter: blur(7px) saturate(1.2); }
+.modal { width: 600px; max-width: calc(100vw - 32px); padding: 42px 46px 38px; border-radius: 42px; text-align: center; color: var(--ink); }
+.modal .mi { width: 96px; height: 96px; border-radius: 32px; margin: 0 auto 22px; }
+.modal .mi .ico { width: 52px; height: 52px; }
+.modal h2 { margin: 0; font-size: 33px; line-height: 1.15; font-weight: 600; letter-spacing: -.015em; }
+.modal p { margin: 10px 0 30px; font-size: 19px; line-height: 1.45; color: var(--muted); }
+.modal .ok { height: 56px; padding: 0 44px; border-radius: 28px; font-size: 18px; font-weight: 600; cursor: pointer; }
+@media (max-width: 520px) {
+  .modal { padding: 32px 22px 28px; border-radius: 34px; }
+  .modal h2 { font-size: 27px; }
+  .modal p { font-size: 17px; }
+}
+
+/* ---------- narrower panels (container queries on .frame) ---------- */
+@container (max-width: 1240px) {
+  /* Picks move under the headline; the stage centres on the space to its right. */
+  .hero { --mid: calc(470px + (100% - 510px) / 2); }
+  .headline { top: 160px; font-size: 82px; }
+  .lede { top: 340px; font-size: 21px; }
+  .picks { left: 64px; right: auto; top: 392px; width: 380px; }
+  .sphere.bean { display: none; }  /* the panel covers it */
+}
+@container (980px < width <= 1240px) {
+  /* The hero is still 720px tall here: a shorter panel keeps the empty state inside it,
+     its bottom level with the ask bar's. */
+  .psec { padding: 18px 16px 16px; }
+  .phead { margin-bottom: 12px; }
+  .pempty { margin-bottom: 10px; }
+  .rows, .ghosts { gap: 6px; }
+  .row, .ghost { height: 44px; }
+}
+@container (max-width: 980px) {
+  .hero { height: auto; padding: 32px 20px 28px; display: flex; flex-direction: column; gap: 18px; }
+  .blob { left: -160px; top: -200px; }
+  .brand, .headline, .lede, .stage, .talk, .status, .picks, .ask { position: relative; left: auto; right: auto; top: auto; bottom: auto; translate: none; }
+  .brand { gap: 12px; font-size: min(34px, 6cqi); }
+  .brand .mark { width: min(58px, 11cqi); height: min(58px, 11cqi); border-radius: 18px; }
+  .status { align-self: flex-start; }
+  .status-main { justify-items: start; }
+  .status-hint { position: static; width: auto; max-width: none; margin-top: 8px; text-align: left; }
+  .status .status3d { width: 86px; height: 80px; }
+  .headline { font-size: min(64px, 16cqi); }
+  .lede { font-size: min(23px, 4.4cqi); }
+  .stage { width: 100%; height: 460px; }
+  .talk { align-self: center; }
+  .picks, .ask { align-self: center; width: 100%; max-width: 440px; }
+  .ask { gap: min(8px, 1.4cqi); padding-left: min(13px, 2.4cqi); }
+  .ask .ic { width: min(50px, 12cqi); height: min(50px, 12cqi); }
+  .ask .go { width: min(60px, 14.5cqi); height: min(60px, 14.5cqi); }
+  .ask .field { font-size: min(16px, 4.4cqi); }
+  .sphere.bean, .glow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .row.is-new { opacity: 1; translate: 0 0; }
+}

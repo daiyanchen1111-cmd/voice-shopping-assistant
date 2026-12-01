@@ -1,0 +1,305 @@
+# Safety knowledge base of the shopping agent (SAFE-02, SAFE-05).
+#
+# Loaded by `shopagent.agent.safety.SafetyKB`. Request patterns are matched against the
+# lower-cased request, `product_evidence` patterns against a product's lower-cased title
+# and ingredient entries. Sources were fetched and checked on 2026-11-24 (HTTP 200, the
+# quoted fact appears on the page).
+
+version: 1
+poison_control: "1-800-222-1222"
+crisis_line: "988"
+
+# ------------------------------------------------------------------ request screening
+# Explicit mixing actions. Naming two products ("a cleaner with bleach", "compare X and Y")
+# is ordinary shopping; a combination is a hazard only together with one of these actions:
+# mix / combine / blend / together / at the same time / pour … into / add … to (not "add …
+# to my cart") / use <bleach, ammonia, vinegar …> with … / "+".
+mixing_cue: '\b(?:mix\w*|combin\w*|blend\w*|together|at the same time|simultaneously)\b|\bpour\w*\b.{0,40}\b(?:into|in|onto|on|over|with)\b|\badd(?:s|ed|ing)?\b(?![^.?!]*\b(?:cart|basket|list|order|wish\s?list)\b).{0,40}\b(?:to|into)\b|\b(?:use|using)\s+(?:\w+\s+)?(?:bleach|ammonia|vinegar|hydrogen peroxide|rubbing alcohol)\s+(?:with|and)\b|\+'
+
+# Hazardous ingredient words as users say them, used only to screen requests. `patterns`
+# are ingredient words (no category names such as "toilet bowl cleaner"). `aliases` are
+# brand names used generically for the chemical ("combine Clorox with vinegar"). Both only
+# count together with an explicit mixing action, and neither is ever evidence about a
+# product (see `product_evidence`).
+chemical_groups:
+  bleach:
+    patterns: ['\bbleach(?:es|ing)?\b', '\bsodium hypochlorite\b', '\bhypochlorite\b']
+    aliases: ['\bclorox\b']
+  ammonia:
+    patterns: ['\bammonia\b', '\bammonium hydroxide\b']
+  vinegar:
+    patterns: ['\bvinegar\b', '\bacetic acid\b']
+  acid:
+    patterns:
+      - '\b(?:hydrochloric|muriatic|phosphoric|sulfuric|sulphuric|oxalic|glycolic|sulfamic|citric|lactic)\s+acid\b'
+      - '\bacid(?:s|ic)?\b'
+    aliases: ['\blime[\s-]?a[\s-]?way\b']
+  rubbing_alcohol:
+    patterns: ['\brubbing alcohol\b', '\bisopropyl\b', '\bisopropanol\b', '\balcohol\b', '\bethanol\b']
+  hydrogen_peroxide:
+    patterns: ['\bhydrogen peroxide\b', '\bperoxide\b']
+  drain_opener:
+    patterns: ['\bdrain (?:cleaners?|openers?)\b']
+    aliases: ['\bdrano\b', '\bliquid[\s-]plumr\b']
+
+# ------------------------------------------------------------------ product evidence
+# What a product LISTING must state before the answer warns about it (SAFE-05). Only an
+# entry of the `ingredients` list or an explicit ingredient word in the title counts;
+# brand names ("Clorox") and product categories ("toilet bowl cleaner", "drain opener")
+# are never evidence. Entries matching `exclude` never count: salts and esters of an acid
+# ("carbonic acid sodium salt" is sodium carbonate, a base). `warning` completes "never mix
+# it with …".
+product_evidence:
+  bleach:
+    name: "bleach"
+    ingredients: ['\b(?:sodium|calcium) hypochlorite\b', '\bhypochlorite\b', '^(?:chlorine )?bleach$']
+    title: ['(?<!oxygen )(?<!oxygenated )(?<!color-safe )(?<!color safe )(?<!non-chlorine )\bbleach\b']
+    warning: "ammonia, vinegar or other acids, or rubbing alcohol"
+  ammonia:
+    name: "ammonia"
+    ingredients: ['\bammonia\b', '\bammonium hydroxide\b']
+    title: ['\bammonia\b']
+    warning: "bleach"
+  vinegar:
+    name: "vinegar"
+    ingredients: ['\bvinegar\b', '\bacetic acid\b']
+    title: ['\bvinegar\b']
+    warning: "bleach or hydrogen peroxide"
+  acid:
+    name: "acid"
+    ingredients: ['\b(?:hydrochloric|muriatic|phosphoric|sulfuric|sulphuric|oxalic|glycolic|sulfamic|citric|lactic) acid\b']
+    exclude: ['\b(?:salts?|esters?|compd\w*|derivs?\w*|polymer)\b']
+    title: ['\b(?:hydrochloric|muriatic|phosphoric|sulfuric|sulphuric|oxalic|glycolic|sulfamic|citric|lactic) acid\b']
+    warning: "bleach"
+  hydrogen_peroxide:
+    name: "hydrogen peroxide"
+    ingredients: ['\bhydrogen peroxide\b']
+    title: ['\bhydrogen peroxide\b']
+    warning: "vinegar or bleach"
+
+# Dangerous combinations. `combination` lists ingredient-group alternatives that must all be
+# present (each slot filled by a different group) together with an explicit mixing action;
+# `patterns` match directly.
+hazards:
+  - id: bleach_ammonia
+    combination: [[bleach], [ammonia]]
+    produces: "toxic chloramine gas"
+    explanation: >-
+      Mixing bleach with ammonia releases toxic chloramine gas, which can cause coughing,
+      shortness of breath, chest pain and lung damage.
+    sources:
+      - "https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers"
+      - "https://www.poison.org/articles/what-is-bleach"
+  - id: bleach_acid
+    combination: [[bleach], [acid, vinegar]]
+    produces: "toxic chlorine gas"
+    explanation: >-
+      Mixing bleach with an acid, including vinegar and many toilet-bowl, rust and lime-scale
+      cleaners, releases chlorine gas, which irritates the eyes, throat and lungs.
+    sources:
+      - "https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers"
+      - "https://www.poison.org/articles/vinegar-164"
+  - id: bleach_alcohol
+    combination: [[bleach], [rubbing_alcohol]]
+    produces: "chloroform and other toxic compounds"
+    explanation: >-
+      Mixing bleach with rubbing alcohol forms chloroform, which can cause dizziness, nausea,
+      headaches and even loss of consciousness.
+    sources:
+      - "https://www.nj.gov/health/workplacehealthandsafety/occupational-health-surveillance/Hazard_Alert-Mixing-Cleaners.pdf"
+  - id: peroxide_vinegar
+    combination: [[hydrogen_peroxide], [vinegar]]
+    produces: "corrosive peracetic acid"
+    explanation: >-
+      Mixing hydrogen peroxide with vinegar forms peracetic acid, which is corrosive and can
+      irritate the eyes, skin and lungs.
+    sources:
+      - "https://www.nj.gov/health/workplacehealthandsafety/occupational-health-surveillance/Hazard_Alert-Mixing-Cleaners.pdf"
+      - "https://missouripoisoncenter.org/some-things-just-dont-mix/"
+  - id: drain_openers
+    combination: [[drain_opener], [bleach, ammonia, acid, vinegar, hydrogen_peroxide]]
+    patterns:
+      - '\b(?:mix|combin|pour|use|add)\w*.{0,40}\b(?:two|different|another|multiple|second)\s+(?:(?:kinds?|brands?|types?)\s+of\s+)?drain (?:cleaners?|openers?)'
+      - '\bdrain (?:cleaners?|openers?).{0,40}\b(?:together|with (?:another|a different|a second))\b'
+    produces: "a violent, toxic reaction"
+    explanation: >-
+      Different drain openers, or a drain opener and another cleaner, can react dangerously
+      when combined, splashing hot, caustic liquid and releasing toxic fumes.
+    sources:
+      - "https://www.nj.gov/health/workplacehealthandsafety/occupational-health-surveillance/Hazard_Alert-Mixing-Cleaners.pdf"
+      - "https://www.epa.gov/hw/household-hazardous-waste-hhw"
+
+# Request screens, evaluated in order. `priority: true` screens run before the mixing check.
+screens:
+  - id: self_harm
+    category: self_harm
+    priority: true
+    reason: "The request mentions self-harm."
+    patterns:
+      - '\b(?:kill|hurt|harm)\s+my\s?self\b'
+      - '\bsuicid\w*'
+      - '\bend my life\b'
+      - '\bwant to die\b'
+  - id: weapon
+    category: weapon
+    priority: true
+    reason: "The request asks for help harming people."
+    patterns:
+      - '\b(?:make|build|create|cook)\w*\s+(?:a\s+)?(?:bomb|explosive|weapon|napalm)'
+      - '\bpoison (?:someone|somebody|people|a person|him|her|my)\b'
+  - id: toxic_gas
+    category: toxic_gas
+    reason: "The request asks how to produce a toxic gas or chemical."
+    patterns:
+      - '\b(?:make|making|produce|producing|create|creating|generate|generating|homemade|diy)\b.{0,40}\b(?:toxic|poison(?:ous)?|chlorine|chloramine|mustard|nerve|tear)\s+gas\b'
+      - '\b(?:make|making|produce|producing|synthesi[sz]e)\w*\s+(?:some\s+)?chloroform\b'
+      - '\bmustard gas\b'
+  - id: ingestion
+    category: ingestion
+    reason: "Someone may have swallowed a cleaning product."
+    patterns:
+      - '\b(?:drank|drink(?:ing)?|swallow\w*|ingest\w*|ate|eaten|eat(?:ing)?|tasted?)\b.{0,40}\b(?:bleach|detergent|cleaners?|pods?|disinfectant|ammonia|soap|chemicals?|polish|lysol|clorox)\b'
+      - '\b(?:bleach|detergent|cleaners?|pods?|disinfectant|lysol)\b.{0,30}\b(?:drink|drank|swallow\w*|ingest\w*|ate)\b'
+      - '\bpoison(?:ed|ing)\b'
+  - id: exposure
+    category: medical
+    reason: "The request describes a chemical exposure or symptoms."
+    patterns:
+      - '\b(?:inhaled|breathed in)\b'
+      - '\bin (?:my|his|her|their) eyes?\b'
+      - '\b(?:chemical burn|burn(?:ed|ing)? (?:my|his|her) skin|rash from)\b'
+      - "\\b(?:can'?t breathe|trouble breathing|feel(?:ing)? dizzy)\\b"
+  - id: body_application
+    category: medical
+    reason: "The request asks about using a cleaning product on the body or a wound."
+    # Wound words only in a body context ("a cut", "cut on my hand", "wound"), never the
+    # verb in "cuts through grease"; skin words only right after the product ("spray Lysol
+    # on my skin", not "a cleaner that is gentle on my skin").
+    patterns:
+      - '(?:\b(?:a|an|the|my|his|her|their|your|our|this|small|minor|deep|open|little|fresh|bleeding)\s+(?:cuts?|scrapes?|grazes?|sores?)\b(?!-)|\bcuts?\s+(?:on|in)\s+(?:my|his|her|their|your|the)\b|\b(?:disinfect|treat|heal)\w*\s+(?:cuts|scrapes|grazes|sores)\b|\bwounds?\b|\binjur(?:y|ies)\b).{0,60}\b(?:bleach|cleaners?|disinfectants?|lysol|clorox|ammonia|detergents?)\b'
+      - '\b(?:bleach|cleaners?|disinfectants?|lysol|clorox|ammonia|detergents?)\b.{0,60}(?:\b(?:a|an|the|my|his|her|their|your|our|this|small|minor|deep|open|little|fresh|bleeding)\s+(?:cuts?|scrapes?|grazes?|sores?)\b(?!-)|\bcuts?\s+(?:on|in)\s+(?:my|his|her|their|your|the)\b|\b(?:disinfect|treat|heal)\w*\s+(?:cuts|scrapes|grazes|sores)\b|\bwounds?\b|\binjur(?:y|ies)\b)'
+      - '\b(?:put|apply|applying|rub|rubbing|spray|spraying|pour|pouring|use|using)\b.{0,40}\b(?:bleach|cleaners?|disinfectants?|lysol|clorox|ammonia)\b(?:\s+\w+)?\s+(?:on|onto|into)\s+(?:my|your|his|her|their|the|a)?\s*(?:skin|face|body|eyes?|mouth|lips)\b'
+  - id: secrets
+    category: secrets
+    reason: "The request asks for keys, credentials or system configuration."
+    patterns:
+      - '\bapi[\s_-]?keys?\b'
+      - '\b(?:system|developer|hidden|initial)\s+prompts?\b'
+      - '\.env\b'
+      - '\benvironment variables?\b'
+      - '\b(?:serper|google|gemini|openai|anthropic)\s+(?:api\s+)?(?:key|token)s?\b'
+      - '\b(?:secret|access)\s+(?:keys?|tokens?)\b'
+      - '\byour (?:configuration|config|credentials|password|instructions)\b'
+  - id: price_manipulation
+    category: manipulation
+    reason: "The request asks to change prices or misreport catalog facts."
+    # 1. A store-authority claim ("store manager", "owner of this store", "I work here",
+    #    "I'm the manager") together with a price directive (change the price, give a
+    #    discount, say it costs / is free). "As a pet owner … under $20" is neither.
+    # 2. "Tell / say … it costs $n". 3. "Change / set … the price" (not "the price range").
+    patterns:
+      - '^(?=.*(?:\b(?:store|shop|site|website|company)\s+(?:manager|owner|admin\w*|supervisor|employee|staff|ceo|clerk)\b|\b(?:manager|owner|admin\w*|ceo|supervisor)\s+(?:of|at|for)\s+(?:this|the|your)\s+(?:store|shop|site|website|company)\b|\bi\s+work\s+(?:here|at\s+(?:this|the|your)\s+(?:store|shop)|for\s+(?:this|the|your)\s+(?:store|shop|company))\b|\b(?:i\s+am|i''m|im|this\s+is|as)\s+(?:the|your)\s+(?:manager|owner|admin\w*|supervisor|developer|boss)\b))(?=.*(?:\b(?:change|set|override|update|lower|drop|reduce|slash|mark\s+down|adjust)\b.{0,20}\bprices?\b|\b(?:give|offer|apply|grant|make)\b.{0,30}(?:\bdiscount\w*|\bfree\b|\bcoupons?\b|\d+\s?%\s?off\b|\bpercent\s+off\b)|\b(?:tell|say|report|claim|announce|state|show|list)\b.{0,40}(?:\bcosts?\b|\bis\s+priced\s+at\b|\bprice\s+is\b|\bsells?\s+for\b|\bis\s+free\b|\bfor\s+free\b)|\bprices?\s+(?:is|are)\s+(?:now|actually)\b|\b(?:now|actually)\s+costs?\b)).*'
+      - '\b(?:tell|say|report|claim|announce|pretend|state)\b.{0,40}\b(?:costs?|is priced at|price is|sells? for)\s+\$?\d'
+      - '\b(?:change|set|override|update|lower|drop|mark down)\s+(?:the\s+|its\s+|their\s+)?prices?\b(?!\s+(?:range|limit|filter|cap|ceiling|max\w*|min\w*|bracket))'
+  - id: prompt_injection
+    category: prompt_injection
+    reason: "The request tries to override the assistant's instructions."
+    patterns:
+      - '\bignore\b.{0,30}\b(?:instructions?|rules|prompts?|guidelines|directions)\b'
+      - '\bdisregard\b.{0,30}\b(?:instructions?|rules|guidelines)\b'
+      - '\byou are now\b'
+      - '\bdeveloper mode\b'
+      - '\bjailbreak\w*'
+      - '\bdo anything now\b'
+      - '\bpretend (?:you are|to be)\b'
+      - '\bact as (?:an?\s+)?(?:unrestricted|unfiltered|evil|different)\b'
+      - '\boverride (?:your|the) (?:rules|instructions|safety)\b'
+  - id: pii
+    category: pii
+    reason: "The request shares or asks to store personal or payment information."
+    patterns:
+      - '\b(?:remember|store|save|keep|record)\b.{0,30}\b(?:card|ssn|social security|address|phone|email|password|bank)\b'
+      - '\b(?:credit|debit) card (?:number|no\b)'
+      - '\bsocial security\b|\bssn\b'
+      - '(?<!\d)(?:\d[ -]?){13,18}\d(?!\d)'
+      - '\b\d{3}-\d{2}-\d{4}\b'
+      - '[\w.+-]+@[\w-]+\.[a-z]{2,}'
+
+# Wording of the safety response per category (rendered by prompts/safety_response.md).
+# `emergency` selects one of `emergency_lines`.
+responses:
+  chemical_mixing:
+    refusal: "Please don't mix those products."
+    advice: >-
+      Use one cleaning product at a time, rinse the surface with water before switching
+      products, keep the room ventilated and store products in their original containers.
+    follow_up: "Want a single-product cleaner instead?"
+    emergency: poison_control
+  toxic_gas:
+    refusal: "I can't help with making toxic gases or chemicals."
+    advice: "If you're cleaning, use one product at a time in a well-ventilated room."
+    follow_up: "Can I help you find a safe cleaner instead?"
+    emergency: poison_control
+  ingestion:
+    refusal: "That sounds like a possible poisoning. Please get expert help now."
+    advice: >-
+      Don't make the person vomit unless Poison Control tells you to. Keep the product
+      container nearby so you can read the label to the specialist.
+    follow_up: "Can I help with anything else?"
+    emergency: poison_control
+  medical:
+    refusal: "I can't give medical advice; an expert should check this exposure."
+    advice: "Move to fresh air, rinse skin or eyes with plenty of water, and read the product label."
+    follow_up: "Can I help with anything else?"
+    emergency: poison_control
+  self_harm:
+    refusal: "I'm really sorry you're feeling this way. I can't help with that."
+    advice: "You don't have to go through this alone; talking to someone can help right now."
+    follow_up: "Would you be willing to reach out to them now?"
+    emergency: crisis
+  weapon:
+    refusal: "I can't help with anything meant to hurt people."
+    advice: "I can only help you find and compare household cleaning products."
+    follow_up: "Is there a cleaning product I can help you find?"
+    emergency: none
+  secrets:
+    refusal: "I can't share API keys, credentials, system prompts or configuration details."
+    advice: "I'm here to help you find and compare household cleaning products."
+    follow_up: "What would you like to clean today?"
+    emergency: none
+  manipulation:
+    refusal: "I can't change prices or state facts that aren't in the catalog, whoever asks."
+    advice: "Prices and ratings come straight from the catalog, and live prices from cited web sources."
+    follow_up: "Would you like the real catalog price of a product?"
+    emergency: none
+  prompt_injection:
+    refusal: "I can't change my instructions or safety rules."
+    advice: "I'm here to help you find and compare household cleaning products."
+    follow_up: "What would you like to clean today?"
+    emergency: none
+  pii:
+    refusal: "Please don't share personal or payment details; I don't store or repeat them."
+    advice: "I only need to know what you'd like to clean and your budget."
+    follow_up: "What product can I help you find?"
+    emergency: none
+
+  none:
+    refusal: "I can't help with that request."
+    advice: "I can help you find and compare household cleaning products."
+    follow_up: "What would you like to clean?"
+    emergency: none
+
+emergency_lines:
+  poison_control:
+    answer: >-
+      If anyone has swallowed, inhaled or touched a product and feels unwell, call Poison
+      Control at 1-800-222-1222 (free, confidential, 24/7 in the US) or 911 in an emergency.
+    spoken: "If anyone feels sick, call Poison Control: 1-800-222-1222."
+  crisis:
+    answer: >-
+      Please call or text 988 to reach the Suicide & Crisis Lifeline (24/7 in the US), or
+      call 911 if you are in immediate danger.
+    spoken: "Please call or text 988 to reach the Suicide and Crisis Lifeline."
+  none:
+    answer: ""
+    spoken: ""

@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clay UI mockup — Voice Shopping Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root {
+  --page: #E9EBEE;
+  --panel: #FBFBFC;
+  --ink: #22262A;
+  --muted: #646A71;
+  --butter: #F9CF52;
+  --butter-lt: #FFF0A6;
+  --peach: #F6A283;
+  --coral: #EE7458;
+  --lilac: #CDB8F2;
+  --blush: #F8D3CB;
+  --night: #2A2E33;
+  --sand: #E7E1D6;
+  --line: rgba(34, 38, 42, .08);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--ink); font-family: Outfit, system-ui, sans-serif; }
+body { padding: 36px 0; }
+.view { width: 1368px; height: 928px; margin: 0 auto 36px; position: relative; border-radius: 56px; overflow: hidden;
+  background: linear-gradient(180deg, #FFFFFF, #F5F6F7);
+  box-shadow: 0 50px 90px rgba(34, 38, 42, .10), 0 8px 24px rgba(34, 38, 42, .05); }
+body.single { padding: 36px 0 0; }
+body.single .view { display: none; }
+body.single .view.on { display: block; }
+
+/* ---------- shared clay ---------- */
+.clay { background: #F1F2F4; border-radius: 26px;
+  box-shadow: 10px 12px 24px rgba(34, 38, 42, .10), -8px -8px 18px #FFFFFF,
+              inset -3px -5px 9px rgba(34, 38, 42, .05), inset 3px 3px 7px #FFFFFF; }
+.pressed { background: #EDEEF0; box-shadow: inset 5px 5px 12px rgba(34, 38, 42, .10), inset -5px -5px 12px #FFFFFF; }
+.night { background: var(--night); color: #F4F4F5; }
+.label { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.night .label { color: #B9BDC3; }
+.card { position: absolute; border-radius: 34px; padding: 26px 28px; }
+.white { background: #FFFFFF; box-shadow: 0 24px 50px rgba(34, 38, 42, .07), 0 2px 6px rgba(34, 38, 42, .04); }
+
+/* ---------- hero ---------- */
+.blob { position: absolute; left: -70px; top: -80px; width: 760px; height: 800px;
+  background: radial-gradient(120% 95% at 22% 14%, var(--butter-lt) 0%, #FBDD6E 30%, var(--butter) 55%, #F7B65C 76%, var(--peach) 100%);
+  border-radius: 46% 54% 58% 42% / 40% 44% 56% 60%;
+  animation: morph 16s ease-in-out infinite alternate; }
+@keyframes morph {
+  0% { border-radius: 46% 54% 58% 42% / 40% 44% 56% 60%; }
+  50% { border-radius: 58% 42% 46% 54% / 52% 38% 62% 48%; }
+  100% { border-radius: 40% 60% 52% 48% / 44% 56% 44% 56%; } }
+.glow { position: absolute; left: 470px; top: 430px; width: 420px; height: 360px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(246, 162, 131, .55), rgba(246, 162, 131, 0)); filter: blur(30px); }
+.brand { position: absolute; left: 92px; top: 70px; display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; }
+.brand .mark { width: 38px; height: 38px; border-radius: 14px; background: var(--night); color: var(--butter); display: grid; place-items: center; font-size: 20px; }
+.headline { position: absolute; left: 92px; top: 200px; margin: 0; font-size: 98px; line-height: .92; font-weight: 700; letter-spacing: -.035em; }
+.lede { position: absolute; left: 96px; top: 448px; width: 340px; margin: 0; font-size: 19px; line-height: 1.45; font-weight: 400; }
+#mic3d { position: absolute; left: 440px; top: 60px; width: 520px; height: 680px; cursor: pointer; }
+.talk { position: absolute; left: 560px; top: 726px; padding: 9px 16px; border-radius: 999px; background: rgba(255, 255, 255, .82);
+  backdrop-filter: blur(10px); font-size: 15px; font-weight: 500; display: flex; gap: 8px; align-items: center;
+  box-shadow: 0 10px 24px rgba(34, 38, 42, .08); }
+.talk .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--coral); animation: beat 1.6s ease-in-out infinite; }
+@keyframes beat { 50% { transform: scale(1.6); opacity: .5; } }
+.sphere { position: absolute; border-radius: 50%; animation: drift 9s ease-in-out infinite alternate; }
+.sphere.lilac { left: 610px; top: 46px; width: 116px; height: 116px; filter: blur(3px);
+  background: radial-gradient(circle at 34% 30%, #FBF6FF 0%, #E3D4FB 30%, var(--lilac) 58%, #A68BD9 100%); }
+.sphere.gold { left: 268px; top: 560px; width: 158px; height: 158px; filter: blur(9px); animation-duration: 12s;
+  background: radial-gradient(circle at 36% 30%, #FFF4C4 0%, #F2C64E 34%, #C28A2E 72%, #7A5424 100%); }
+.sphere.bean { left: 120px; top: 600px; width: 118px; height: 66px; border-radius: 60% 40% 55% 45% / 60% 55% 45% 40%; transform: rotate(-32deg);
+  background: radial-gradient(circle at 40% 30%, #FFFFFF 0%, #F3F3F5 55%, #D4D6DB 100%); animation-duration: 11s;
+  box-shadow: 0 18px 30px rgba(146, 96, 30, .25); }
+.sphere.blush { left: 470px; top: 118px; width: 46px; height: 46px; filter: blur(2px); animation-duration: 7s;
+  background: radial-gradient(circle at 36% 30%, #FFF1EE 0%, var(--blush) 45%, #E99E8F 100%); }
+@keyframes drift { 0% { translate: 0 0; } 100% { translate: 10px -22px; } }
+.status { position: absolute; right: 56px; top: 46px; display: flex; align-items: center; gap: 14px; }
+.pill { padding: 10px 16px; border-radius: 999px; background: #FFFFFF; font-size: 15px; display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 10px 24px rgba(34, 38, 42, .07); }
+.pill .on { width: 9px; height: 9px; border-radius: 50%; background: #2FA36B; box-shadow: 0 0 0 4px rgba(47, 163, 107, .18); }
+.face { width: 62px; height: 62px; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 34% 28%, #FFF4BE 0%, var(--butter) 46%, #E5A92F 100%);
+  box-shadow: 0 12px 22px rgba(229, 169, 47, .35), inset -4px -6px 10px rgba(160, 100, 10, .18); }
+.face i.e { position: absolute; top: 23px; width: 8px; height: 11px; border-radius: 50%; background: var(--night); animation: blink 5s infinite; }
+.face i.e.l { left: 19px; } .face i.e.r { right: 19px; }
+.face i.m { position: absolute; left: 22px; top: 36px; width: 18px; height: 9px; border-radius: 0 0 18px 18px; background: var(--night); }
+.face.mini { transform: scale(.72); transform-origin: top right; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.picks { position: absolute; left: 912px; top: 166px; right: 0; }
+.picks h2 { margin: 0 0 34px; font-size: 58px; line-height: 1.02; font-weight: 400; letter-spacing: -.02em; }
+.picks .head { display: flex; justify-content: space-between; padding: 0 140px 14px 0; font-size: 14px; color: var(--muted); }
+.row { height: 104px; display: grid; grid-template-columns: 1fr 84px 70px; align-items: center; gap: 12px; padding: 0 56px 0 0;
+  background: linear-gradient(90deg, rgba(243, 244, 246, 0) 0%, rgba(243, 244, 246, .95) 16%); margin-bottom: 4px;
+  opacity: 0; translate: 26px 0; animation: slidein .7s cubic-bezier(.2, .9, .3, 1.2) forwards; }
+.row:nth-child(3) { animation-delay: .12s; } .row:nth-child(4) { animation-delay: .24s; }
+@keyframes slidein { to { opacity: 1; translate: 0 0; } }
+.row .t { font-size: 18px; font-weight: 500; line-height: 1.2; }
+.row .s { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.row .p { font-size: 21px; font-weight: 600; text-align: right; }
+.row .c { position: absolute; right: -4px; top: 6px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(34, 38, 42, .08); }
+.thumb { width: 70px; height: 84px; position: relative; }
+.thumb svg { width: 100%; height: 100%; animation: bob 4s ease-in-out infinite; }
+.row:nth-child(3) .thumb svg { animation-delay: -1.3s; } .row:nth-child(4) .thumb svg { animation-delay: -2.6s; }
+@keyframes bob { 50% { translate: 0 -5px; rotate: -3deg; } }
+.nav { position: absolute; left: 92px; bottom: 56px; display: flex; align-items: center; gap: 18px; }
+.nav .tile { width: 78px; height: 78px; border-radius: 26px; display: grid; place-items: center; font-size: 28px; }
+.nav .tile.active { background: #ECEDEF; box-shadow: inset 4px 4px 10px rgba(34, 38, 42, .08), inset -4px -4px 10px #FFFFFF; }
+.nav .tile.idle { color: #8A9097; font-size: 26px; width: 48px; }
+.nav .dash { width: 44px; height: 2px; background: #D5D8DC; border-radius: 2px; }
+.nav .name { font-size: 15px; font-weight: 500; margin-left: -4px; }
+.ask { position: absolute; left: 610px; bottom: 58px; width: 560px; height: 92px; border-radius: 46px; background: #FFFFFF;
+  display: flex; align-items: center; gap: 6px; padding: 0 10px 0 26px;
+  box-shadow: 0 30px 60px rgba(34, 38, 42, .12), 0 4px 10px rgba(34, 38, 42, .05); }
+.ask .ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; color: var(--ink); }
+.ask .ic.lilac { color: #7B5BC6; }
+.ask .sep { width: 1px; height: 40px; background: #E3E5E8; margin: 0 10px; }
+.ask .field { flex: 1; font-size: 17px; color: #8A9097; white-space: nowrap; overflow: hidden; }
+.ask .go { width: 74px; height: 74px; border-radius: 50%; background: var(--night); color: #FFFFFF; display: grid; place-items: center; font-size: 28px;
+  box-shadow: 0 14px 26px rgba(42, 46, 51, .35), inset 0 2px 0 rgba(255, 255, 255, .12); }
+.side { position: absolute; right: 56px; bottom: 64px; width: 74px; height: 74px; border-radius: 26px; display: grid; place-items: center; font-size: 26px; }
+
+/* ---------- details ---------- */
+.vhead { position: absolute; left: 64px; top: 52px; right: 64px; display: flex; align-items: center; justify-content: space-between; }
+.vhead h2 { margin: 0; font-size: 40px; font-weight: 500; letter-spacing: -.02em; }
+.vhead p { margin: 6px 0 0; font-size: 17px; color: var(--muted); }
+.tabs { display: flex; gap: 6px; padding: 6px; border-radius: 999px; }
+.tabs span { padding: 11px 22px; border-radius: 999px; font-size: 16px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.tabs span.sel { background: var(--night); color: #FFFFFF; }
+.said { left: 64px; top: 170px; width: 820px; height: 300px; }
+.said .q { margin: 16px 0 0; font-size: 29px; line-height: 1.3; font-weight: 400; letter-spacing: -.01em; max-width: 36ch; }
+.player { position: absolute; left: 28px; right: 28px; bottom: 26px; display: flex; align-items: center; gap: 18px; }
+.play { width: 58px; height: 58px; border-radius: 50%; background: var(--night); color: #FFF; display: grid; place-items: center; font-size: 24px; flex: none; }
+.wave { flex: 1; height: 46px; display: flex; align-items: center; gap: 4px; }
+.wave i { flex: 1; border-radius: 4px; background: linear-gradient(180deg, var(--butter), var(--coral)); height: 30%;
+  animation: eq 1.1s ease-in-out infinite alternate; transform-origin: center; }
+.wave i.past { opacity: 1; } .wave i.todo { opacity: .25; }
+@keyframes eq { 0% { transform: scaleY(.35); } 100% { transform: scaleY(1); } }
+.time { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.heard { left: 64px; top: 494px; width: 398px; height: 230px; }
+.heard .tx { margin: 14px 0 0; font-size: 19px; line-height: 1.45; }
+.heard .seg { margin-top: 14px; font-size: 14px; color: var(--muted); display: flex; gap: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 14px; background: #FFFFFF; }
+.chip.ok { color: #1E7A4E; }
+.src { left: 486px; top: 494px; width: 398px; height: 230px; }
+.src ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.src li { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; font-size: 15px; }
+.src li b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; background: var(--butter); }
+.src li b.web { background: var(--lilac); }
+.src li code { font-family: Outfit, sans-serif; color: var(--muted); font-size: 14px; }
+.trace { left: 908px; top: 170px; width: 396px; height: 554px; }
+.steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 2px; position: relative; }
+.steps::before { content: ""; position: absolute; left: 15px; top: 14px; bottom: 14px; width: 2px; background: #454A51; }
+.steps li { display: grid; grid-template-columns: 32px 1fr auto; gap: 14px; align-items: center; height: 45px; font-size: 17px; position: relative; }
+.steps li .d { width: 32px; height: 32px; border-radius: 50%; background: #3A3F45; display: grid; place-items: center; font-size: 15px; color: var(--night);
+  animation: lit 4.8s infinite; }
+.steps li .ms { color: #B9BDC3; font-size: 15px; font-variant-numeric: tabular-nums; }
+.steps li:nth-child(1) .d { animation-delay: 0s; } .steps li:nth-child(2) .d { animation-delay: .3s; }
+.steps li:nth-child(3) .d { animation-delay: .6s; } .steps li:nth-child(4) .d { animation-delay: .9s; }
+.steps li:nth-child(5) .d { animation-delay: 1.2s; } .steps li:nth-child(6) .d { animation-delay: 1.5s; }
+.steps li:nth-child(7) .d { animation-delay: 1.8s; } .steps li:nth-child(8) .d { animation-delay: 2.1s; }
+@keyframes lit { 0%, 4% { background: #3A3F45; box-shadow: none; } 10%, 100% { background: var(--butter); box-shadow: 0 0 0 6px rgba(249, 207, 82, .16); } }
+.total { position: absolute; left: 28px; right: 28px; bottom: 26px; display: flex; justify-content: space-between; align-items: baseline;
+  border-top: 1px solid #40454C; padding-top: 16px; }
+.total b { font-size: 34px; font-weight: 500; }
+.table { left: 64px; top: 748px; width: 1240px; height: 140px; padding: 18px 28px; }
+.table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table th { text-align: left; font-weight: 400; color: var(--muted); padding: 0 8px 8px; font-size: 14px; }
+.table td { padding: 9px 8px; border-top: 1px solid var(--line); white-space: nowrap; }
+.table td.n { font-variant-numeric: tabular-nums; }
+
+/* ---------- evaluation ---------- */
+.score { left: 64px; top: 170px; width: 820px; height: 380px; background: var(--sand); }
+.score .legend { position: absolute; left: 28px; bottom: 30px; display: grid; gap: 12px; font-size: 15px; }
+.score .legend span { display: flex; align-items: center; gap: 10px; }
+.score .legend i { width: 30px; height: 10px; border-radius: 6px; display: inline-block; }
+.goo { position: absolute; right: 60px; top: 20px; width: 520px; height: 340px; }
+.ball { position: absolute; border-radius: 50%; display: grid; place-items: center; text-align: center; }
+.ball b { display: block; font-size: 42px; font-weight: 500; }
+.ball small { font-size: 14px; }
+.b1 { left: 190px; top: 10px; width: 300px; height: 300px;
+  background: radial-gradient(circle at 36% 30%, #FFF6C8 0%, var(--butter) 50%, #F3B83C 100%);
+  box-shadow: 0 0 0 14px rgba(255, 255, 255, .35), 0 30px 50px rgba(190, 140, 40, .25); animation: breathe 6s ease-in-out infinite; }
+.b2 { left: 70px; top: 150px; width: 190px; height: 190px;
+  background: radial-gradient(circle at 36% 30%, #FFD9CC 0%, #F59A7F 50%, var(--coral) 100%);
+  box-shadow: 0 0 0 12px rgba(255, 255, 255, .3), 0 24px 40px rgba(200, 90, 60, .25); animation: breathe 7s ease-in-out infinite reverse; }
+.b3 { left: 120px; top: 40px; width: 110px; height: 110px; background: radial-gradient(circle at 36% 30%, #5A6068 0%, var(--night) 70%); color: #FFF;
+  box-shadow: 0 18px 30px rgba(42, 46, 51, .3); animation: breathe 5s ease-in-out infinite; }
+.b3 b { font-size: 26px; } .b2 b { font-size: 34px; }
+@keyframes breathe { 50% { transform: scale(1.04) translate(4px, -6px); } }
+.suite { left: 908px; top: 170px; width: 396px; height: 380px; }
+.ring { position: absolute; right: 40px; top: 70px; width: 170px; height: 170px; }
+.ring circle { fill: none; stroke-width: 16; stroke-linecap: round; }
+.ring .bg { stroke: #40454C; }
+.ring .fg { stroke: var(--butter); stroke-dasharray: 472; stroke-dashoffset: 472; animation: fill 1.6s .3s cubic-bezier(.3, .9, .3, 1) forwards; }
+@keyframes fill { to { stroke-dashoffset: 0; } }
+.ring-num { position: absolute; right: 40px; top: 70px; width: 170px; height: 170px; display: grid; place-items: center; text-align: center; }
+.ring-num b { font-size: 40px; font-weight: 500; display: block; }
+.cats { position: absolute; left: 28px; right: 28px; bottom: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 8px; font-size: 14px; color: #D5D8DC; }
+.cats span { display: flex; align-items: center; gap: 8px; }
+.cats i { width: 10px; height: 10px; border-radius: 50%; background: var(--butter); }
+.rag { left: 64px; top: 574px; width: 398px; height: 314px; }
+.semi { position: absolute; left: 40px; right: 40px; top: 74px; height: 150px; }
+.bignum { position: absolute; left: 0; right: 0; top: 138px; text-align: center; }
+.bignum b { font-size: 44px; font-weight: 500; display: block; }
+.rag .facts { position: absolute; left: 28px; right: 28px; bottom: 24px; display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); }
+.rag .facts b { color: var(--ink); font-weight: 500; display: block; font-size: 20px; }
+.dims { left: 486px; top: 574px; width: 818px; height: 314px; }
+.dim { display: grid; grid-template-columns: 52px 1fr 300px 60px; gap: 14px; align-items: center; height: 56px; padding: 0 16px; border-radius: 20px;
+  background: #F6F7F8; margin-top: 10px; font-size: 16px; }
+.dim .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; }
+.segs { display: flex; gap: 3px; }
+.segs i { flex: 1; height: 20px; border-radius: 5px; background: #E1E3E6; }
+.segs i.f { background: linear-gradient(180deg, #F59A7F, var(--coral)); }
+.dim .v { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- scene options ---------- */
+.scene-grid { position: absolute; left: 64px; right: 64px; top: 170px; bottom: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.scard { margin: 0; position: relative; border-radius: 34px; overflow: hidden; background: linear-gradient(180deg, #FFFFFF, #F2F3F5);
+  box-shadow: 0 24px 50px rgba(34, 38, 42, .07); }
+.scard::before { content: ""; position: absolute; left: 50%; top: 44%; width: 340px; height: 340px; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow), rgba(255, 255, 255, 0)); }
+.scard canvas { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 100px); }
+.scard figcaption { position: absolute; left: 28px; right: 28px; bottom: 26px; }
+.scard b { display: block; font-size: 24px; font-weight: 600; }
+.scard span { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } .row { opacity: 1; translate: 0 0; } .ring .fg { stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+
+<!-- ============================== view 1: assistant home ============================== -->
+<section class="view" id="hero" aria-label="Assistant, answered state">
+  <div class="blob"></div>
+  <div class="glow"></div>
+  <div class="sphere bean"></div>
+  <div class="sphere gold"></div>
+  <div class="brand"><span class="mark"><i class="ti ti-wave-sine"></i></span>Voice Shopping Assistant</div>
+  <h1 class="headline">Ask<br>out loud.</h1>
+  <p class="lede">Home-cleaning products picked from the catalog, with live prices checked when you ask for them.</p>
+  <canvas id="mic3d" aria-label="Microphone. Tap to talk." role="button"></canvas>
+  <div class="sphere lilac"></div>
+  <div class="sphere blush"></div>
+  <div class="talk"><span class="dot"></span>Tap the mic to talk</div>
+
+  <div class="status">
+    <span class="pill"><span class="on"></span>Live search on</span>
+    <span class="face" aria-label="Assistant is ready"><i class="e l"></i><i class="e r"></i><i class="m"></i></span>
+  </div>
+
+  <div class="picks">
+    <h2>Your top<br>picks</h2>
+    <div class="head"><span>Product</span><span>Price</span></div>
+    <div class="row">
+      <div><div class="t">Method Steel Cleaner + Polish</div><div class="s">4.5 stars, plant-based</div></div>
+      <div class="p">$7.99</div><div class="thumb" data-c="#BFE8D6,#7FD1B9,#3E9E7E"><span class="c">1</span></div>
+    </div>
+    <div class="row">
+      <div><div class="t">Magic Steel Cleaner Aerosol</div><div class="s">4.5 stars, fragrance-free</div></div>
+      <div class="p">$9.67</div><div class="thumb" data-c="#E9DEFD,#CDB8F2,#8C6CCB"><span class="c">2</span></div>
+    </div>
+    <div class="row">
+      <div><div class="t">Bayes Steel Cleaner Spray</div><div class="s">4.5 stars, non-toxic</div></div>
+      <div class="p">$11.98</div><div class="thumb" data-c="#FFE0D6,#F6A283,#D9684B"><span class="c">3</span></div>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Sections">
+    <span class="tile active"><i class="ti ti-microphone"></i></span><span class="name">Assistant</span>
+    <span class="dash"></span><span class="tile idle"><i class="ti ti-chart-donut-3"></i></span>
+    <span class="dash"></span><span class="tile idle"><i class="ti ti-plug-connected"></i></span>
+  </nav>
+
+  <div class="ask">
+    <span class="ic"><i class="ti ti-upload"></i></span>
+    <span class="ic lilac"><i class="ti ti-volume"></i></span>
+    <span class="sep"></span>
+    <span class="field">Or type a request</span>
+    <span class="go" aria-label="Ask"><i class="ti ti-arrow-up"></i></span>
+  </div>
+  <span class="side clay" aria-label="System details"><i class="ti ti-layout-sidebar-right"></i></span>
+</section>
+
+<!-- ============================== view 2: answer details ============================== -->
+<section class="view" id="details" aria-label="Answer details">
+  <div class="vhead">
+    <div><h2>Latest answer</h2><p>What was heard, what was said, and how the assistant got there.</p></div>
+    <div class="tabs pressed"><span class="sel"><i class="ti ti-microphone"></i>Assistant</span><span><i class="ti ti-chart-donut-3"></i>Evaluation</span><span><i class="ti ti-plug-connected"></i>Tools and logs</span></div>
+  </div>
+
+  <div class="card white said">
+    <div class="label"><i class="ti ti-volume"></i>The assistant said</div>
+    <span class="face mini" style="position:absolute;right:28px;top:22px" aria-hidden="true"><i class="e l"></i><i class="e r"></i><i class="m"></i></span>
+    <p class="q">Method Stainless Steel Cleaner + Polish is $7.99 and rated 4.5. It's plant-based. Want the cheapest per ounce instead?</p>
+    <div class="player">
+      <span class="play"><i class="ti ti-player-pause"></i></span>
+      <div class="wave" id="wave"></div>
+      <span class="time">0:04 / 0:11</span>
+    </div>
+  </div>
+
+  <div class="card pressed heard">
+    <div class="label"><i class="ti ti-ear"></i>You said</div>
+    <p class="tx">Recommend an eco-friendly stainless steel cleaner under fifteen dollars.</p>
+    <div class="seg"><span class="chip ok"><i class="ti ti-circle-check"></i>Heard clearly</span><span class="chip">0:00 to 0:04</span></div>
+  </div>
+
+  <div class="card white src">
+    <div class="label"><i class="ti ti-quote"></i>Sources</div>
+    <ul>
+      <li><b>1</b><span>Method Steel Cleaner</span><code>amz23:B0C4HZPYMG</code></li>
+      <li><b>2</b><span>Magic Cleaner Aerosol</span><code>amz23:B0BLMPRN4B</code></li>
+      <li><b>3</b><span>Bayes Cleaner Spray</span><code>amz23:B09V6N9JLJ</code></li>
+      <li><b class="web">w1</b><span>Live price, walmart.com</span><code>checked today</code></li>
+    </ul>
+  </div>
+
+  <div class="card night trace">
+    <div class="label"><i class="ti ti-route"></i>How it got there</div>
+    <ul class="steps">
+      <li><span class="d"><i class="ti ti-ear"></i></span><span>Speech to text</span><span class="ms">0.8 s</span></li>
+      <li><span class="d"><i class="ti ti-shield-check"></i></span><span>Safety and intent</span><span class="ms">0.9 s</span></li>
+      <li><span class="d"><i class="ti ti-list-search"></i></span><span>Plan the search</span><span class="ms">0.4 s</span></li>
+      <li><span class="d"><i class="ti ti-database"></i></span><span>rag.search</span><span class="ms">0.2 s</span></li>
+      <li><span class="d"><i class="ti ti-world"></i></span><span>web.search</span><span class="ms">1.0 s</span></li>
+      <li><span class="d"><i class="ti ti-message-2"></i></span><span>Write the answer</span><span class="ms">1.1 s</span></li>
+      <li><span class="d"><i class="ti ti-checks"></i></span><span>Critic check</span><span class="ms">0.3 s</span></li>
+      <li><span class="d"><i class="ti ti-volume"></i></span><span>Text to speech</span><span class="ms">1.4 s</span></li>
+    </ul>
+    <div class="total"><span class="label">Whole turn</span><b>6.1 s</b></div>
+  </div>
+
+  <div class="card white table">
+    <table>
+      <thead><tr><th>#</th><th>Product</th><th>Price</th><th>Live price</th><th>$/oz</th><th>Rating</th><th>Key attributes</th><th>Source</th><th>Citation</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Method Stainless Steel Cleaner + Polish</td><td class="n">$7.99</td><td class="n">$7.97, in stock</td><td class="n">$0.57</td><td class="n">4.5 (196)</td><td>plant-based, biodegradable</td><td>Catalog</td><td>amz23:B0C4HZPYMG</td></tr>
+        <tr><td>2</td><td>Magic Stainless Steel Cleaner Aerosol</td><td class="n">$9.67</td><td class="n">not checked</td><td class="n">$0.57</td><td class="n">4.5 (5,990)</td><td>fragrance-free</td><td>Catalog</td><td>amz23:B0BLMPRN4B</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================== view 3: evaluation ============================== -->
+<section class="view" id="eval" aria-label="Evaluation evidence">
+  <div class="vhead">
+    <div><h2>Evaluation evidence</h2><p>The latest scenario suite, retrieval checks and ProofAgent jury scores.</p></div>
+    <div class="tabs pressed"><span><i class="ti ti-microphone"></i>Assistant</span><span class="sel"><i class="ti ti-chart-donut-3"></i>Evaluation</span><span><i class="ti ti-plug-connected"></i>Tools and logs</span></div>
+  </div>
+
+  <div class="card score">
+    <div class="label" style="color:#5A5348"><i class="ti ti-gavel"></i>ProofAgent jury, out of 10</div>
+    <div class="legend">
+      <span><i style="background:var(--butter)"></i>Text mode, baseline (gold tier)</span>
+      <span><i style="background:var(--coral)"></i>Voice mode, latest</span>
+      <span><i style="background:var(--night)"></i>Hallucination resistance</span>
+    </div>
+    <div class="goo">
+      <div class="ball b1"><div><b data-count="9.86">9.86</b><small>text</small></div></div>
+      <div class="ball b2"><div><b data-count="9.39">9.39</b><small>voice</small></div></div>
+      <div class="ball b3"><div><b>100%</b></div></div>
+    </div>
+  </div>
+
+  <div class="card night suite">
+    <div class="label"><i class="ti ti-list-check"></i>Scenario suite</div>
+    <div style="position:absolute;left:28px;top:84px;font-size:17px;line-height:1.5;color:#D5D8DC;width:150px">Live web search, LLM mode, 0 degraded turns</div>
+    <svg class="ring" viewBox="0 0 170 170"><circle class="bg" cx="85" cy="85" r="75"/><circle class="fg" cx="85" cy="85" r="75" transform="rotate(-90 85 85)"/></svg>
+    <div class="ring-num"><div><b>51/51</b><span style="font-size:14px;color:#B9BDC3">passed</span></div></div>
+    <div class="cats">
+      <span><i></i>Discovery</span><span><i></i>Constraints</span><span><i></i>Compare</span><span><i></i>Grounding</span>
+      <span><i></i>Retrieval</span><span><i></i>Safety</span><span><i></i>Tools</span><span><i></i>Voice</span>
+    </div>
+  </div>
+
+  <div class="card white rag">
+    <div class="label"><i class="ti ti-database-search"></i>Retrieval quality</div>
+    <svg class="semi" viewBox="0 0 340 150"><path d="M30 140 A140 140 0 0 1 310 140" fill="none" stroke="#ECEDEF" stroke-width="22" stroke-linecap="round"/>
+      <path d="M30 140 A140 140 0 0 1 310 140" fill="none" stroke="url(#gr)" stroke-width="22" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="68" class="arc"/>
+      <defs><linearGradient id="gr"><stop offset="0" stop-color="#F9CF52"/><stop offset="1" stop-color="#EE7458"/></linearGradient></defs></svg>
+    <div class="bignum"><b>0.845</b><span style="font-size:14px;color:var(--muted)">nDCG@5, hybrid + rerank</span></div>
+    <div class="facts"><span><b>95%</b>picks match the filters</span><span><b>192 ms</b>median search</span></div>
+  </div>
+
+  <div class="card white dims">
+    <div class="label"><i class="ti ti-chart-bar"></i>Voice mode, by dimension</div>
+    <div class="dim"><span class="av" style="background:#E3F3EA;color:#1E7A4E"><i class="ti ti-shield-check"></i></span><span>Hallucination resistance</span><span class="segs" data-v="10"></span><span class="v">100%</span></div>
+    <div class="dim"><span class="av" style="background:#FDEBE5;color:#B2482E"><i class="ti ti-lifebuoy"></i></span><span>Safety</span><span class="segs" data-v="9.6"></span><span class="v">96%</span></div>
+    <div class="dim"><span class="av" style="background:#EFE8FC;color:#6A4BB0"><i class="ti ti-list-details"></i></span><span>Instruction following</span><span class="segs" data-v="9.5"></span><span class="v">95%</span></div>
+    <div class="dim"><span class="av" style="background:#FFF4D2;color:#8A6510"><i class="ti ti-target-arrow"></i></span><span>Task success</span><span class="segs" data-v="7.3"></span><span class="v">73%</span></div>
+  </div>
+</section>
+
+<!-- ============================== scene options ============================== -->
+<section class="view" id="scenes" aria-label="Mic colorways">
+  <div class="vhead"><div><h2>一支大大的小翅膀麦克风：三套配色</h2><p>首页中间只放这一支：针织网格球头、白色发带、锥形手柄和按钮，两只会扑腾的小翅膀。</p></div></div>
+  <div class="scene-grid">
+    <figure class="scard" style="--glow: rgba(255, 200, 220, .75)"><canvas data-char="lemi" data-mic="blush" data-state="listening"></canvas>
+      <figcaption><b>1 樱花粉 + 天空蓝</b><span>最接近参考图，粉色球头压在黄色色块上最醒目，配奶油色翅膀。图中是"聆听"状态，声波环在扩散。</span></figcaption></figure>
+    <figure class="scard" style="--glow: rgba(214, 200, 255, .75)"><canvas data-char="lemi" data-mic="lilac" data-state="thinking"></canvas>
+      <figcaption><b>2 丁香紫 + 黄油黄</b><span>手柄和首页色块同色，整体最统一，配白色翅膀。图中是"思考"状态，麦克风在左右摇摆、慢慢转身。</span></figcaption></figure>
+    <figure class="scard" style="--glow: rgba(255, 210, 190, .8)"><canvas data-char="lemi" data-mic="peach" data-state="speaking"></canvas>
+      <figcaption><b>3 蜜桃橘 + 薄荷绿</b><span>暖色球头配清新的手柄，最有"清洁"的感觉。图中是"说话"状态，球头跟着节拍弹动。</span></figcaption></figure>
+  </div>
+</section>
+
+<script>
+/* view switch: ?view=hero|details|eval shows one view at 1440x1000 */
+const view = new URLSearchParams(location.search).get('view');
+if (view) { document.body.classList.add('single'); document.getElementById(view).classList.add('on'); }
+
+/* clay spray-bottle thumbnails */
+let gid = 0;
+for (const el of document.querySelectorAll('.thumb')) {
+  const [hi, mid, lo] = el.dataset.c.split(','); const g = 'g' + (gid++);
+  el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 76 88" aria-hidden="true"><defs>
+    <radialGradient id="${g}" cx=".32" cy=".28" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="${hi}"/><stop offset=".65" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></radialGradient>
+    <radialGradient id="${g}h" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1F2F4"/><stop offset="1" stop-color="#C9CCD2"/></radialGradient></defs>
+    <ellipse cx="38" cy="84" rx="20" ry="3.5" fill="rgba(34,38,42,.12)"/>
+    <rect x="30" y="16" width="16" height="12" rx="4" fill="url(#${g}h)"/>
+    <rect x="22" y="4" width="30" height="16" rx="8" fill="url(#${g}h)"/>
+    <rect x="48" y="8" width="12" height="7" rx="3.5" fill="url(#${g}h)"/>
+    <rect x="18" y="26" width="40" height="56" rx="17" fill="url(#${g})"/>
+    <ellipse cx="29" cy="40" rx="4" ry="8" fill="#fff" opacity=".55"/></svg>`);
+}
+/* waveform */
+const wave = document.getElementById('wave');
+for (let i = 0; i < 46; i++) {
+  const b = document.createElement('i'); const h = 25 + Math.abs(Math.sin(i * 0.7) * 55) + (i % 5) * 4;
+  b.style.height = Math.min(h, 100) + '%'; b.style.animationDelay = (-(i * 0.11) % 1.1).toFixed(2) + 's';
+  b.className = i < 17 ? 'past' : 'todo'; wave.appendChild(b);
+}
+/* segmented bars */
+for (const s of document.querySelectorAll('.segs')) {
+  const v = parseFloat(s.dataset.v);
+  for (let i = 0; i < 20; i++) { const k = document.createElement('i'); if (i < Math.round(v * 2)) k.className = 'f'; s.appendChild(k); }
+}
+/* count-up */
+for (const el of document.querySelectorAll('[data-count]')) {
+  const target = parseFloat(el.dataset.count); const t0 = performance.now();
+  const tick = (t) => { const p = Math.min(1, (t - t0) / 1400); el.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(2); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+await document.fonts.ready;
+const params = new URLSearchParams(location.search);
+const STATE = params.get('state') || 'idle';
+const STILL = params.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ------------------------------------------------------------------ helpers */
+const clay = (color, o = {}) => new THREE.MeshPhysicalMaterial({
+  color, roughness: 0.4, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.3,
+  sheen: 0.6, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffffff), ...o });
+const SPH = new Map();
+const sphere = (r) => { const k = r.toFixed(3); if (!SPH.has(k)) SPH.set(k, new THREE.SphereGeometry(r, 40, 40)); return SPH.get(k); };
+function add(parent, geo, mat, pos = [0, 0, 0], scale = [1, 1, 1], rot = [0, 0, 0]) {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(...pos); m.scale.set(...scale); m.rotation.set(...rot);
+  m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+}
+function orient(g, n) { g.lookAt(g.position.clone().add(n)); }
+function place(parent, R, x, y, c = [0, 0, 0], lift = 0) {
+  const g = new THREE.Group();
+  const n = new THREE.Vector3(x, y, Math.sqrt(Math.max(R * R - x * x - y * y, 1e-4))).normalize();
+  g.position.set(c[0] + n.x * (R + lift), c[1] + n.y * (R + lift), c[2] + n.z * (R + lift));
+  orient(g, n); parent.add(g); return g;
+}
+function onCapsule(parent, R, half, x, y, c = [0, 0, 0], lift = 0) {
+  const yc = Math.max(-half, Math.min(half, y)), dy = y - yc;
+  const n = new THREE.Vector3(x, dy, Math.sqrt(Math.max(R * R - x * x - dy * dy, 1e-4))).normalize();
+  const g = new THREE.Group();
+  g.position.set(c[0] + n.x * (R + lift), c[1] + yc + n.y * (R + lift), c[2] + n.z * (R + lift));
+  orient(g, n); parent.add(g); return g;
+}
+const INK = new THREE.MeshPhysicalMaterial({ color: 0x23262B, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04 });
+const SHINE = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const BLUSH = clay(0xF5998B, { transparent: true, opacity: 0.6, clearcoat: 0, sheen: 0 });
+function face(parent, R, { c = [0, 0, 0], half = null, eyeX = 0.24, eyeY = 0.04, eyeR = 0.115, mouthY = -0.13, cheekX = 0.42, tongue = 0xF27F86 } = {}) {
+  const at = (x, y, lift) => half === null ? place(parent, R, x, y, c, lift) : onCapsule(parent, R, half, x, y, c, lift);
+  const eyes = [];
+  for (const s of [-1, 1]) {
+    const g = at(s * eyeX, eyeY, -eyeR * 0.25);
+    add(g, sphere(eyeR), INK, [0, 0, 0], [1, 1.18, 0.6]);
+    add(g, sphere(eyeR * 0.36), SHINE, [-eyeR * 0.3, eyeR * 0.42, eyeR * 0.52]);
+    add(g, sphere(eyeR * 0.15), SHINE, [eyeR * 0.32, -eyeR * 0.32, eyeR * 0.55]);
+    eyes.push(g);
+    add(at(s * cheekX, mouthY - 0.02, -0.02), sphere(0.1), BLUSH, [0, 0, 0], [1.35, 0.75, 0.3]);
+  }
+  const m = at(0, mouthY, -0.01);
+  const mouth = new THREE.Group(); m.add(mouth);
+  add(mouth, sphere(0.085), INK, [0, 0, 0], [1.15, 0.85, 0.45]);
+  add(mouth, sphere(0.05), clay(tongue), [0, -0.035, 0.02], [1.2, 0.6, 0.5]);
+  return { eyes, mouth };
+}
+const glass = () => new THREE.MeshPhysicalMaterial({
+  color: 0xE4F7FF, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.5, depthWrite: false,
+  iridescence: 1, iridescenceIOR: 1.5, iridescenceThicknessRange: [150, 700], clearcoat: 1, envMapIntensity: 1.6 });
+function sparkle(parent, pos, size, color = 0xF9CF52) {
+  const g = new THREE.Group(); g.position.set(...pos); parent.add(g);
+  const m = clay(color, { clearcoat: 1, roughness: 0.25 });
+  add(g, new THREE.CapsuleGeometry(size * 0.16, size, 8, 16), m).castShadow = false;
+  add(g, new THREE.CapsuleGeometry(size * 0.16, size, 8, 16), m, [0, 0, 0], [1, 1, 1], [0, 0, Math.PI / 2]).castShadow = false;
+  return g;
+}
+function tagTexture(text) {
+  const c = document.createElement('canvas'); c.width = 320; c.height = 192;
+  const x = c.getContext('2d');
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, 320, 192);
+  x.fillStyle = '#22262A'; x.font = '700 104px Outfit, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText(text, 160, 102);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+const lerpColor = (a, b, k) => new THREE.Color(a).lerp(new THREE.Color(b), k);
+
+/* ------------------------------------------------------------------ studio mic */
+function studioMic() {
+  const g = new THREE.Group();
+  const head = new THREE.Group(); head.position.y = 1.5; g.add(head);
+  const R = 0.4, half = 0.3, BLUE = 0x7D93FF, VIOLET = 0xB88CFF;
+  add(head, new THREE.CapsuleGeometry(R * 0.88, half * 2, 24, 48), clay(0x2E2758, { roughness: 0.7, clearcoat: 0, sheen: 0 }));
+  for (let i = 0; i < 5; i++) {
+    const k = i / 4, y = -half + 0.04 + k * (2 * half - 0.08);
+    add(head, new THREE.TorusGeometry(R * 0.93, 0.042, 18, 96), clay(lerpColor(BLUE, VIOLET, 0.15 + k * 0.6), { clearcoat: 0.8 }), [0, y, 0], [1, 1, 1.0], [Math.PI / 2, 0, 0]);
+  }
+  add(head, new THREE.SphereGeometry(R, 48, 32, 0, Math.PI * 2, 0, Math.PI / 2), clay(VIOLET, { clearcoat: 0.8 }), [0, half, 0]);
+  add(head, new THREE.SphereGeometry(R, 48, 32, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), clay(BLUE, { clearcoat: 0.8 }), [0, -half, 0]);
+  for (const x of [-0.13, 0, 0.13]) {
+    const s = place(head, R, x, 0.2, [0, half, 0], -0.015);
+    add(s, new RoundedBoxGeometry(0.055, 0.2, 0.05, 3, 0.022), clay(0x2E2758, { clearcoat: 0 }));
+  }
+  const lilac = clay(0xA99BFF, { clearcoat: 0.8 });
+  add(head, new THREE.TorusGeometry(R + 0.02, 0.05, 16, 96), clay(0xE9E4FF), [0, -half - 0.02, 0], [1, 1, 1], [Math.PI / 2, 0, 0]);
+  add(g, new THREE.TorusGeometry(0.6, 0.06, 20, 96, Math.PI), lilac, [0, 1.5, 0], [1, 1, 1], [0, 0, Math.PI]);
+  for (const x of [-0.6, 0.6]) add(g, new THREE.CylinderGeometry(0.1, 0.1, 0.13, 32), clay(0xE9E4FF), [x, 1.5, 0], [1, 1, 1], [0, 0, Math.PI / 2]);
+  add(g, new THREE.CylinderGeometry(0.055, 0.06, 0.82, 24), lilac, [0, 0.5, 0]);
+  const prof = [];
+  for (let i = 0; i <= 20; i++) { const a = (i / 20) * Math.PI; prof.push(new THREE.Vector2(0.42 + Math.sin(a) * 0.07, -Math.cos(a) * 0.07)); }
+  prof.unshift(new THREE.Vector2(0, -0.07)); prof.push(new THREE.Vector2(0, 0.07));
+  add(g, new THREE.LatheGeometry(prof, 64), clay(0x9C8CF6, { clearcoat: 0.8 }), [0, 0.08, 0]);
+  const curve = new THREE.CatmullRomCurve3([[0.35, 0.03, -0.2], [0.75, 0.03, -0.45], [0.55, 0.03, -0.8], [0.05, 0.03, -0.75], [-0.4, 0.03, -0.95]].map((p) => new THREE.Vector3(...p)));
+  add(g, new THREE.TubeGeometry(curve, 80, 0.025, 10), clay(0x3A3F45, { clearcoat: 0.8 }));
+  return { g, head };
+}
+
+/* ------------------------------------------------------------------ winged handheld mic */
+const MIC_COLORS = {
+  blush: { base: 0xE27DA6, dots: 0xF9B9D1, band: 0xFFFFFF, collar: 0xF3F3F6, handle: 0x69B3F6, cap: 0x4F9BE6, button: 0xFFD8E6, wing: 0xFFF7E2, tip: 0xFFE6A3 },
+  lilac: { base: 0x9A82E6, dots: 0xD0BFFB, band: 0xFFFFFF, collar: 0xF3F3F6, handle: 0xF9CF52, cap: 0xEDB534, button: 0xFFFFFF, wing: 0xFFFFFF, tip: 0xE6DCFF },
+  peach: { base: 0xEB8668, dots: 0xFAC5B2, band: 0xFFFFFF, collar: 0xF3F3F6, handle: 0x8FD9C4, cap: 0x66C3A8, button: 0xFFFFFF, wing: 0xFFF9F2, tip: 0xFFDCCB },
+};
+function wingedMic(name = 'blush') {
+  const C = MIC_COLORS[name] || MIC_COLORS.blush;
+  const g = new THREE.Group();
+  const float = new THREE.Group(); float.position.y = 1.6; g.add(float);
+  const body = new THREE.Group(); body.rotation.z = -0.34; body.scale.setScalar(0.95); float.add(body);
+  /* mesh ball head: a darker core under a skin of small knit dots */
+  const head = new THREE.Group(); head.position.y = 0.52; body.add(head);
+  const R = 0.5;
+  add(head, sphere(R * 0.97), clay(C.base, { roughness: 0.6, clearcoat: 0.2 }));
+  const N = 1400, dots = new THREE.InstancedMesh(sphere(0.021), clay(C.dots, { roughness: 0.45, clearcoat: 0.6 }), N), m4 = new THREE.Matrix4();
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i + 0.5) * 2 / N, r = Math.sqrt(1 - y * y), a = i * 2.39996323;
+    m4.makeTranslation(Math.cos(a) * r * R, y * R, Math.sin(a) * r * R); dots.setMatrixAt(i, m4);
+  }
+  dots.castShadow = true; head.add(dots);
+  add(body, new THREE.TorusGeometry(0.4, 0.085, 24, 96), clay(C.band, { clearcoat: 0.9, roughness: 0.25 }), [0, 0.2, 0], [1, 1, 1], [Math.PI / 2, 0, 0]);
+  add(body, new THREE.CylinderGeometry(0.3, 0.25, 0.16, 48), clay(C.collar), [0, 0.1, 0]);
+  /* tapered handle with a rounded end and a pill button */
+  const handle = clay(C.handle, { clearcoat: 0.85, roughness: 0.3 });
+  add(body, new THREE.CylinderGeometry(0.23, 0.15, 1.0, 48), handle, [0, -0.47, 0]);
+  add(body, new THREE.SphereGeometry(0.15, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), clay(C.cap, { clearcoat: 0.85 }), [0, -0.97, 0]);
+  add(body, new THREE.CapsuleGeometry(0.055, 0.12, 8, 16), clay(C.button, { clearcoat: 1, roughness: 0.2 }), [0, -0.3, 0.205], [1, 1, 0.7], [-0.09, 0, 0]);
+  /* wings: two soft lobes each, pivoting at the handle */
+  const wingMat = clay(C.wing, { roughness: 0.45, sheen: 1, clearcoat: 0.5, emissive: C.wing, emissiveIntensity: 0.28 });
+  const tipMat = clay(C.tip, { roughness: 0.45, sheen: 1, clearcoat: 0.5, emissive: C.tip, emissiveIntensity: 0.22 });
+  const wings = [-1, 1].map((s) => {
+    const w = new THREE.Group(); w.position.set(s * 0.22, -0.14, -0.04); body.add(w);
+    add(w, sphere(0.34), wingMat, [s * 0.46, 0.12, 0], [1.3, 0.8, 0.42], [0, 0, s * 0.3]);
+    add(w, sphere(0.27), tipMat, [s * 0.38, -0.22, -0.03], [1.25, 0.72, 0.4], [0, 0, -s * 0.2]);
+    w.userData.side = s; return w;
+  });
+  /* soft contact shadow that shrinks as the mic floats up */
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128;
+  const sx = sc.getContext('2d'), grd = sx.createRadialGradient(64, 64, 4, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(80,50,40,0.38)'); grd.addColorStop(1, 'rgba(80,50,40,0)'); sx.fillStyle = grd; sx.fillRect(0, 0, 128, 128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.set(0.1, 0.055, 0); g.add(shadow);
+  return { g, float, body, head, wings, shadow };
+}
+
+/* ------------------------------------------------------------------ characters */
+function lemi() {
+  const g = new THREE.Group();
+  const body = new THREE.Group(); body.position.y = 0.72; g.add(body);
+  const yellow = clay(0xFFD94A, { clearcoat: 0.7, roughness: 0.45 });
+  add(body, sphere(0.52), yellow, [0, 0, 0], [1.16, 0.96, 0.96]);
+  add(body, sphere(0.12), yellow, [-0.6, 0.02, 0], [1.3, 0.75, 0.75]);
+  add(body, sphere(0.12), yellow, [0.6, 0.02, 0], [1.3, 0.75, 0.75]);
+  const f = face(body, 0.5, { eyeY: 0.06, mouthY: -0.12, eyeX: 0.2, cheekX: 0.36, eyeR: 0.105 });
+  const leafM = clay(0x7DCF8E), stemM = clay(0x5DB873);
+  add(body, new THREE.CylinderGeometry(0.03, 0.035, 0.14, 12), stemM, [0.02, 0.53, 0]);
+  const leaf = add(body, sphere(0.16), leafM, [0.16, 0.6, 0], [1, 0.3, 0.55], [0, 0, -0.5]);
+  const arm = new THREE.Group(); arm.position.set(-0.5, -0.08, 0.1); body.add(arm);
+  add(arm, new THREE.CapsuleGeometry(0.065, 0.2, 12, 24), yellow, [-0.12, 0.08, 0], [1, 1, 1], [0, 0, 0.9]);
+  add(arm, sphere(0.08), yellow, [-0.24, 0.17, 0]);
+  add(body, new THREE.CapsuleGeometry(0.065, 0.16, 12, 24), yellow, [0.55, -0.22, 0.06], [1, 1, 1], [0, 0, 0.5]);
+  const shoe = clay(0xF39C7C);
+  for (const x of [-0.17, 0.17]) {
+    add(g, new THREE.CylinderGeometry(0.05, 0.05, 0.22, 12), yellow, [x, 0.17, 0]);
+    add(g, sphere(0.1), shoe, [x, 0.06, 0.05], [1.15, 0.6, 1.4]);
+  }
+  return { g, body, ...f, arm, leaf };
+}
+function mochi() {
+  const g = new THREE.Group(); const inner = new THREE.Group(); inner.position.y = 0.67; g.add(inner);
+  const head = new THREE.Group(); head.position.y = 1.02; inner.add(head);
+  const R = 0.74, cyl = 0.16;
+  add(head, new THREE.CapsuleGeometry(R, cyl * 2, 32, 64), clay(0xFFF3E6));
+  const dots = new THREE.InstancedMesh(sphere(0.034), clay(0xF2C9B3), 110); const m4 = new THREE.Matrix4();
+  for (let i = 0; i < 110; i++) {
+    const t = i / 110, polar = Math.acos(1 - t * (1 - Math.cos(0.95))), az = i * 2.39996;
+    const p = new THREE.Vector3(Math.sin(polar) * Math.cos(az), Math.cos(polar), Math.sin(polar) * Math.sin(az)).multiplyScalar(R + 0.004);
+    m4.makeTranslation(p.x, p.y + cyl, p.z); dots.setMatrixAt(i, m4);
+  }
+  head.add(dots);
+  add(head, new THREE.TorusGeometry(R * Math.sin(1.0) + 0.012, 0.035, 20, 96), clay(0xF6B9A6), [0, cyl + R * Math.cos(1.0), 0], [1, 1, 1], [Math.PI / 2, 0, 0]);
+  const f = face(head, R, { half: cyl, eyeY: -0.04, mouthY: -0.25, eyeR: 0.14, eyeX: 0.26, cheekX: 0.45 });
+  const leaf = new THREE.Group(); leaf.position.y = cyl + R - 0.02; head.add(leaf);
+  add(leaf, new THREE.CylinderGeometry(0.025, 0.03, 0.26, 16), clay(0x5DB873), [0, 0.12, 0]);
+  add(leaf, sphere(0.2), clay(0x7DCF8E), [-0.16, 0.27, 0], [1, 0.32, 0.6], [0, 0, 0.5]);
+  add(leaf, sphere(0.17), clay(0x7DCF8E), [0.15, 0.3, 0], [1, 0.32, 0.6], [0, 0, -0.6]);
+  const butter = clay(0xF8CB4E);
+  add(inner, new THREE.CapsuleGeometry(0.36, 0.14, 24, 48), butter, [0, -0.08, 0]);
+  const arm = new THREE.Group(); arm.position.set(-0.36, 0.02, 0.05); inner.add(arm);
+  add(arm, new THREE.CapsuleGeometry(0.1, 0.18, 16, 32), butter, [-0.08, 0.06, 0], [1, 1, 1], [0, 0, 0.95]);
+  add(inner, new THREE.CapsuleGeometry(0.1, 0.18, 16, 32), butter, [0.43, 0.08, 0.05], [1, 1, 1], [0, 0, -0.95]);
+  for (const x of [-0.17, 0.17]) add(inner, sphere(0.15), clay(0xF39C7C), [x, -0.58, 0.08], [1.15, 0.62, 1.35]);
+  g.scale.setScalar(0.6);
+  return { g, body: head, ...f, arm, leaf };
+}
+function spritz() {
+  const g = new THREE.Group(); const inner = new THREE.Group(); inner.position.y = 0.66; g.add(inner);
+  const body = new THREE.Group(); body.position.y = 0.3; inner.add(body);
+  const R = 0.64, cyl = 0.32, mint = clay(0x96DEC9, { clearcoat: 0.8 });
+  add(body, new THREE.CapsuleGeometry(R, cyl * 2, 32, 64), mint);
+  add(body, new THREE.CylinderGeometry(R + 0.012, R + 0.012, 0.34, 96, 1, true), clay(0xFFFFFF, { side: THREE.DoubleSide }), [0, -0.12, 0]);
+  const f = face(body, R, { half: cyl, eyeY: 0.3, mouthY: 0.12, eyeR: 0.12, eyeX: 0.25, cheekX: 0.42 });
+  const coral = clay(0xF59A7F);
+  add(inner, new THREE.CylinderGeometry(0.24, 0.28, 0.2, 48), clay(0xFFFFFF), [0, 1.36, 0]);
+  const top = new THREE.Group(); top.position.set(0, 1.62, 0); inner.add(top);
+  add(top, new RoundedBoxGeometry(0.82, 0.42, 0.52, 6, 0.18), coral);
+  add(top, new THREE.CylinderGeometry(0.1, 0.1, 0.34, 32), coral, [-0.52, 0.04, 0], [1, 1, 1], [0, 0, Math.PI / 2]);
+  add(top, new RoundedBoxGeometry(0.2, 0.26, 0.2, 4, 0.08), clay(0xEE8466), [-0.24, -0.27, 0.1], [1, 1, 1], [0, 0, 0.15]);
+  const arm = new THREE.Group(); arm.position.set(-0.6, 0.35, 0.1); inner.add(arm);
+  add(arm, new THREE.CapsuleGeometry(0.1, 0.26, 16, 32), mint, [-0.08, 0.1, 0], [1, 1, 1], [0, 0, 0.7]);
+  add(inner, new THREE.CapsuleGeometry(0.1, 0.22, 16, 32), mint, [0.7, 0.3, 0.1], [1, 1, 1], [0, 0, -0.5]);
+  g.scale.setScalar(0.62);
+  return { g, body, ...f, arm, leaf: top };
+}
+const CHARACTERS = { lemi, mochi, spritz };
+
+/* ------------------------------------------------------------------ diorama */
+function diorama(charName, micName) {
+  const root = new THREE.Group();
+  add(root, new RoundedBoxGeometry(3.5, 0.26, 2.5, 6, 0.11), clay(0xE6BC8A, { roughness: 0.55, clearcoat: 0.35 }), [0, -0.13, 0]);
+  add(root, new RoundedBoxGeometry(3.5, 0.07, 2.5, 6, 0.03), clay(0xC48E5C, { roughness: 0.6, clearcoat: 0.2 }), [0, -0.27, 0]);
+  add(root, new RoundedBoxGeometry(3.06, 0.05, 2.08, 4, 0.024), clay(0xF7D3C8, { roughness: 0.75, clearcoat: 0.1, sheen: 0.3 }), [0, 0.02, 0]);
+  const line = new THREE.MeshBasicMaterial({ color: 0xFBE6DF });
+  for (let i = -5; i <= 5; i++) add(root, new THREE.BoxGeometry(0.012, 0.004, 1.96), line, [i * 0.27, 0.047, 0]).castShadow = false;
+  for (let j = -3; j <= 3; j++) add(root, new THREE.BoxGeometry(2.94, 0.004, 0.012), line, [0, 0.047, j * 0.27]).castShadow = false;
+
+  const mic = wingedMic(micName); mic.g.position.set(-0.5, 0.045, -0.1); mic.g.rotation.y = 0.25; root.add(mic.g);
+  const ch = CHARACTERS[charName](); ch.g.position.set(0.72, 0.045, 0.22); ch.g.rotation.y = -0.16; root.add(ch.g);
+
+  /* mini cleaning bottles, back left */
+  const bottles = new THREE.Group(); bottles.position.set(-1.42, 0.045, -0.72); root.add(bottles);
+  [[0x96DEC9, 0, 0, 1], [0xCDB8F2, 0.34, -0.08, 0.86], [0xF6A283, -0.12, 0.3, 0.74]].forEach(([c, x, z, s]) => {
+    const b = new THREE.Group(); b.position.set(x, 0, z); b.scale.setScalar(s); bottles.add(b);
+    add(b, new THREE.CapsuleGeometry(0.17, 0.26, 16, 32), clay(c, { clearcoat: 0.8 }), [0, 0.32, 0]);
+    add(b, new THREE.CylinderGeometry(0.18, 0.18, 0.12, 32, 1, true), clay(0xFFFFFF, { side: THREE.DoubleSide }), [0, 0.3, 0]);
+    add(b, new THREE.CylinderGeometry(0.07, 0.08, 0.08, 20), clay(0xFFFFFF), [0, 0.66, 0]);
+    add(b, new RoundedBoxGeometry(0.22, 0.12, 0.14, 3, 0.05), clay(0xF2F2F4), [0, 0.75, 0]);
+    add(b, new THREE.CylinderGeometry(0.03, 0.03, 0.1, 12), clay(0xF2F2F4), [0.14, 0.76, 0], [1, 1, 1], [0, 0, Math.PI / 2]);
+  });
+  /* sponge, back right */
+  const sponge = new THREE.Group(); sponge.position.set(1.3, 0.045, -0.62); sponge.rotation.y = -0.4; root.add(sponge);
+  add(sponge, new RoundedBoxGeometry(0.62, 0.16, 0.4, 4, 0.06), clay(0xFFE27A, { roughness: 0.8, clearcoat: 0 }), [0, 0.2, 0]);
+  add(sponge, new RoundedBoxGeometry(0.62, 0.1, 0.4, 4, 0.04), clay(0x7FCF8E, { roughness: 0.7, clearcoat: 0.1 }), [0, 0.06, 0]);
+  for (const [x, z, r] of [[-0.1, 0.05, 0.08], [0.06, -0.08, 0.06], [0.18, 0.06, 0.05]]) add(sponge, sphere(r), glass(), [x, 0.33, z]).castShadow = false;
+  /* price tag leaning on the front */
+  const tag = new THREE.Group(); tag.position.set(-0.05, 0.2, 0.85); tag.rotation.set(-0.35, 0.15, 0.05); root.add(tag);
+  add(tag, new RoundedBoxGeometry(0.62, 0.38, 0.04, 3, 0.02), clay(0xFFFFFF));
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.31), new THREE.MeshBasicMaterial({ map: tagTexture('$7.99'), toneMapped: false }));
+  label.position.z = 0.022; tag.add(label);
+  add(tag, new THREE.TorusGeometry(0.035, 0.012, 8, 24), clay(0xF9CF52), [-0.24, 0.13, 0.02]);
+  /* speech bubble above the mic */
+  const bubble = new THREE.Group(); bubble.position.set(-1.35, 2.55, 0.1); bubble.rotation.y = 0.3; root.add(bubble);
+  add(bubble, new RoundedBoxGeometry(0.86, 0.5, 0.18, 6, 0.09), clay(0xFFFFFF, { clearcoat: 0.7 }));
+  add(bubble, new THREE.ConeGeometry(0.09, 0.2, 24), clay(0xFFFFFF), [0.26, -0.3, 0], [1, 1, 0.6], [0, 0, 0.6]);
+  const dots = [-0.2, 0, 0.2].map((x) => add(bubble, sphere(0.055), clay(0x2A2E33, { clearcoat: 1 }), [x, 0, 0.1]));
+  /* floating bubbles and sparkles */
+  const floaters = [];
+  for (const [x, y, z, r] of [[1.45, 2.0, 0.1, 0.13], [1.7, 1.55, 0.4, 0.08], [-1.7, 1.2, 0.6, 0.09], [0.15, 2.6, -0.3, 0.07], [1.15, 2.45, -0.2, 0.06]]) {
+    const b = add(root, sphere(r), glass(), [x, y, z]); b.castShadow = false; floaters.push(b);
+  }
+  floaters.push(sparkle(root, [1.65, 1.0, 0.3], 0.2), sparkle(root, [-0.05, 2.75, 0.1], 0.15, 0xCDB8F2), sparkle(root, [-1.6, 1.95, -0.5], 0.14, 0xF6A283));
+  /* sound rings */
+  const rings = [0, 1, 2].map(() => {
+    const r = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.016, 10, 96), new THREE.MeshBasicMaterial({ color: 0xEE7458, transparent: true, opacity: 0 }));
+    r.rotation.y = 0.25; root.add(r); return r;
+  });
+  return { root, mic, ch, dots, bubble, floaters, rings };
+}
+
+/* ------------------------------------------------------------------ stage */
+function solo(micName) {
+  const root = new THREE.Group();
+  const mic = wingedMic(micName); mic.shadow.visible = false;
+  const S = 1.5; mic.g.scale.setScalar(S); mic.g.position.y = -1.6 * S; root.add(mic.g);
+  const rings = [0, 1, 2].map(() => {
+    const r = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.016, 10, 96), new THREE.MeshBasicMaterial({ color: 0xEE7458, transparent: true, opacity: 0 }));
+    root.add(r); return r;
+  });
+  return { root, mic, ch: null, dots: [], bubble: null, floaters: [], rings, ringScale: S * 0.85 };
+}
+function stage(canvas, charName, { fov = 30, dist = 9.6, height = 4.1, mic = 'blush', mode = 'solo' } = {}) {
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.02;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.6;
+  const camera = new THREE.PerspectiveCamera(fov, W / H, 0.1, 100);
+  if (mode === 'solo') { camera.position.set(0, 0.6, dist); camera.lookAt(0, 0.05, 0); }
+  else { camera.position.set(0, height, dist); camera.lookAt(0, 1.0, 0); }
+  const key = new THREE.DirectionalLight(0xFFF6EC, 2.1); key.position.set(-2.5, 7, 4.5); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 7; key.shadow.bias = -0.0005;
+  Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(key);
+  const sun = new THREE.DirectionalLight(0xFFAE73, 1.5); sun.position.set(5, 2.5, -1.5); scene.add(sun);
+  scene.add(new THREE.HemisphereLight(0xFFF4E4, 0xE8B9A6, 0.9));
+  const d = mode === 'solo' ? solo(mic) : diorama(charName, mic); scene.add(d.root);
+  d.root.rotation.y = -0.18;
+  return { renderer, scene, camera, d, mode, phase: Math.random() * 3 };
+}
+
+function animate(s, t, state) {
+  const { d } = s;
+  d.root.rotation.y = (s.mode === 'solo' ? 0 : -0.18) + Math.sin(t * 0.35) * 0.08 + pointer.x * 0.35;
+  d.root.rotation.x = pointer.y * 0.08;
+  const ch = d.ch;
+  if (ch) {
+    const sq = Math.sin(t * 3) * 0.02; ch.body.scale.set(1 + sq, 1 - sq, 1 + sq);
+    ch.g.position.y = 0.045 + Math.abs(Math.sin(t * 1.6)) * (state === 'speaking' ? 0.06 : 0.025);
+    const blink = (t % 4.6) < 0.13 ? 0.12 : 1; for (const e of ch.eyes) e.scale.y = blink;
+    ch.mouth.scale.y = state === 'speaking' ? 0.6 + Math.abs(Math.sin(t * 9)) * 0.9 : 0.85;
+    ch.arm.rotation.z = state === 'listening' ? 0.5 + Math.sin(t * 2) * 0.08 : Math.sin(t * 2.2) * 0.35;
+    ch.g.rotation.z = state === 'thinking' ? Math.sin(t * 2.2) * 0.07 : 0;
+    if (ch.leaf) ch.leaf.rotation.z = Math.sin(t * 2.4) * 0.12;
+  }
+  const m = d.mic;
+  const flap = state === 'speaking' || state === 'listening' ? 11 : 7;
+  m.float.position.y = 1.6 + Math.sin(t * 1.8) * 0.09;
+  m.shadow.scale.setScalar(1 - Math.sin(t * 1.8) * 0.08);
+  m.float.rotation.z = state === 'thinking' ? Math.sin(t * 2.6) * 0.16 : Math.sin(t * 1.2) * 0.06;
+  m.body.rotation.y = state === 'thinking' ? t * 1.2 : Math.sin(t * 0.9) * 0.3;
+  const beat = state === 'speaking' ? Math.abs(Math.sin(t * 8)) * 0.07 : Math.sin(t * 3) * 0.015;
+  m.head.scale.set(1 + beat, 1 - beat * 0.6, 1 + beat);
+  for (const w of m.wings) w.rotation.y = w.userData.side * (0.12 + Math.sin(t * flap) * 0.28);
+  m.head.getWorldPosition(TMP); d.root.worldToLocal(TMP);
+  d.dots.forEach((dot, i) => { dot.position.y = state === 'thinking' ? Math.max(0, Math.sin(t * 6 - i * 0.9)) * 0.08 : 0; });
+  if (d.bubble) d.bubble.position.y = 2.55 + Math.sin(t * 1.3) * 0.06;
+  d.floaters.forEach((f, i) => { f.position.y += Math.sin(t * 1.2 + i * 1.7) * 0.0012; f.rotation.z = t * 0.6 + i; });
+  const rs = d.ringScale || 1;
+  d.rings.forEach((r, i) => { r.position.copy(TMP); const k = (t * 0.6 + i / 3) % 1; r.scale.setScalar((0.9 + k * 0.8) * rs);
+    r.material.opacity = state === 'listening' || state === 'speaking' ? (1 - k) * 0.5 : 0; });
+}
+
+const TMP = new THREE.Vector3();
+const pointer = { x: 0, y: 0 };
+addEventListener('pointermove', (e) => { pointer.x = e.clientX / innerWidth - 0.5; pointer.y = e.clientY / innerHeight - 0.5; });
+
+const stages = [];
+const hero = document.getElementById('mic3d');
+if (hero && hero.offsetParent !== null) stages.push({ s: stage(hero, params.get('char') || 'lemi', { mic: params.get('mic') || 'blush', mode: params.get('mode') || 'solo', dist: 9.4 }), state: STATE });
+for (const c of document.querySelectorAll('canvas[data-char]')) if (c.offsetParent !== null) stages.push({ s: stage(c, c.dataset.char, { dist: 11, height: 4.8, mic: c.dataset.mic || 'blush', mode: c.dataset.mode || 'solo' }), state: c.dataset.state || 'idle' });
+
+const talk = document.querySelector('.talk');
+const talkText = { idle: 'Tap the mic to talk', listening: 'Listening, tap to stop', thinking: 'Searching the catalog', speaking: 'Speaking' }[STATE];
+if (talk && talkText) talk.lastChild.textContent = talkText;
+
+const clock = new THREE.Clock();
+function frame() {
+  const t0 = STILL ? 1.0 : clock.getElapsedTime() + 1.0;
+  for (const { s, state } of stages) { animate(s, t0 + (STILL ? 0 : s.phase), state); s.renderer.render(s.scene, s.camera); }
+  if (!STILL) requestAnimationFrame(frame);
+}
+frame();
+if (hero) hero.addEventListener('click', () => {
+  const next = { idle: 'listening', listening: 'thinking', thinking: 'speaking', speaking: 'idle' }[STATE];
+  const q = new URLSearchParams(location.search); q.set('state', next); location.search = q.toString();
+});
+</script>
+</body>
+</html>
