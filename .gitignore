@@ -31,3 +31,4 @@ dist/
 
 # Which Python env the demo scripts use (conda or venv), written by scripts/setup_mac.command
 .demo_env
+.demo_noserper
