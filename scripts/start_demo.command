@@ -32,8 +32,10 @@ if ! activate_env; then
 fi
 
 PORT="$(grep -E '^MCP_PORT=' .env 2>/dev/null | tail -1 | cut -d= -f2)"; PORT="${PORT:-8765}"
-lsof -ti "tcp:$PORT" 2>/dev/null | xargs kill 2>/dev/null
-lsof -ti tcp:8501 2>/dev/null | xargs kill 2>/dev/null
+for p in "$PORT" 8501; do   # stop an old copy of the demo, then wait until its port is free
+  lsof -ti "tcp:$p" 2>/dev/null | xargs kill 2>/dev/null
+  for _ in $(seq 1 30); do lsof -ti "tcp:$p" -sTCP:LISTEN >/dev/null 2>&1 || break; sleep 0.5; done
+done
 mkdir -p logs
 
 python -m shopagent.mcp_server --transport http > logs/mcp_server.log 2>&1 &
