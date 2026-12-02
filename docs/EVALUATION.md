@@ -377,7 +377,7 @@ The first runs with a real Gemini key (2026-11-25) exposed defects that no offli
 
 - **ProofAgent re-measurement of Case B fix 5** (§5.4). Top up the Gemini prepaid credits (AI Studio → Billing), then run `make eval-proofagent TAG=final` and `make eval-proofagent-voice TAG=final` with the command in §5.4.
 - **Optional:**
-  - Set `SERPER_API_KEY` for faster live search (about 1 s versus 8–19 s per Gemini-grounded search). `WEB_SEARCH_PROVIDER=auto` then prefers it.
+  - Serper: set on the demo laptop since Dec 1, so live search takes about 1 s instead of 8–19 s with Gemini grounding (`WEB_SEARCH_PROVIDER=auto` prefers it). The scenario and ProofAgent runs above used Gemini grounding or no live search, as noted with each run.
   - Record the 5 voice cases in `eval/voice/README.md` with your own voice.
 
 **Budget.**

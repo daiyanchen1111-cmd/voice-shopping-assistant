@@ -32,6 +32,54 @@ the rag-first rule after the planner; the critic rules (`agent/critic_rules.py`)
 the LLM critic; `agent/templates.py` writes the fallback answer when the models are
 unavailable or the draft fails the critic twice.
 
+## Prompts kept in code
+
+Two prompts are not files in this folder, because they belong to a tool backend and to an
+evaluation script rather than to a LangGraph node. Their exact text is below.
+
+**`web.search`, Gemini backend** (`src/shopagent/mcp_server/web_tool.py`, `_GROUNDED_PROMPTS`).
+Used only when `web.search` runs on Gemini Google Search grounding, that is when no
+`SERPER_API_KEY` is set or `WEB_SEARCH_PROVIDER=gemini`. `{query}` and `{num}` are the tool's arguments; only lines that the
+grounding metadata ties to a source become results.
+
+`mode="shopping"`:
+
+```text
+Search Google for current offers for: {query}
+List up to {num} offers, one per line, in exactly this form and nothing else:
+Store | Product title as listed | Price in USD | In stock or Out of stock
+List only offers that the search results show.
+```
+
+`mode="web"`:
+
+```text
+Search Google for: {query}
+List up to {num} facts from the results, one per line, in exactly this form and nothing else:
+Site | Page title | Fact
+```
+
+**Retrieval relevance judge** (`src/shopagent/evaluation/rag_eval.py`, `JUDGE_PROMPT`). Used
+only by `make eval-rag` with an LLM key, to grade each of the top 5 results 0–2
+(`docs/EVALUATION.md` §4). It is not part of the agent.
+
+```text
+You grade search results for a household-cleaning shopping assistant.
+
+Shopper request: $request
+Hard constraints: $constraints
+
+Product:
+$product
+
+Grade how well this product answers the request, ignoring price and brand constraints
+(they are checked separately):
+- 2 = clearly the kind of product requested, suitable for the surface/use;
+- 1 = related but only a partial fit (wrong form, generic, or unclear suitability);
+- 0 = not what the shopper asked for.
+Return the grade and a one-sentence reason.
+```
+
 ## How prompts are assembled
 
 * **System message** = `system.md` + the node's prompt, rendered with

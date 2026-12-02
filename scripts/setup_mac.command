@@ -20,21 +20,26 @@ setv() { touch "$ENVF"; sed -i '' "/^$1=/d" "$ENVF"; printf '%s=%s\n' "$1" "$2" 
 
 step "Voice Shopping Agent setup in $ROOT"
 
-# ------------------------------------------------------------------ 1. GitHub (only when run by hand)
+# ------------------------------------------------------------------ 1. GitHub (maintainer's Mac only)
+# Only a Mac with the git-ignored marker file .demo_push commits and pushes. Anyone else who runs
+# this script (a teammate, a grader) skips this step and is never asked to sign in to GitHub.
+# An optional, git-ignored .commit_message file supplies the next commit's message.
 PUSH_FAILED=0
-if [ "$QUIET" = 1 ]; then
-  : # a copy on a teammate's Mac never commits or pushes
+if [ "$QUIET" = 1 ] || [ ! -f .demo_push ]; then
+  : # no marker: never commit or push
 elif [ -d .git ] && command -v git >/dev/null 2>&1; then
   step "1/5  Save the code to GitHub ($REPO_URL)"
-  git config user.name >/dev/null 2>&1 || git config user.name "Philip Chen"
-  git config user.email >/dev/null 2>&1 || git config user.email "daiyanchen1111-cmd@users.noreply.github.com"
+  git config user.name "Philip Chen"
+  git config user.email "daiyanchen1111-cmd@users.noreply.github.com"
+  MSG="Update the voice shopping demo"
+  [ -s .commit_message ] && MSG="$(cat .commit_message)"
   git add -A
   if git diff --cached --quiet; then
     ok "nothing new to commit"
   else
-    git commit -q -m "Update the voice shopping demo" \
+    git commit -q -m "$MSG" \
       -m "$(printf 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015EXumaCSUB33AVb173FvhW')" \
-      && ok "committed"
+      && ok "committed" && rm -f .commit_message
   fi
   if [ "$(git remote get-url origin 2>/dev/null)" != "$REPO_URL" ]; then
     git remote get-url panshen >/dev/null 2>&1 || git remote rename origin panshen 2>/dev/null

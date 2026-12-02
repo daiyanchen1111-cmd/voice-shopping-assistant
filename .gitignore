@@ -32,3 +32,6 @@ dist/
 # Which Python env the demo scripts use (conda or venv), written by scripts/setup_mac.command
 .demo_env
 .demo_noserper
+# Marks the maintainer's Mac (the only one that commits and pushes) and holds its next commit message
+.demo_push
+.commit_message

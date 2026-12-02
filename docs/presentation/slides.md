@@ -1,4 +1,8 @@
-# Voice Shopping Agent — final demo deck
+# Voice Shopping Agent — earlier 12-slide draft
+
+> This is an earlier draft with speaker notes. The 4-slide deck we presented is
+> [`final_slides.pdf`](final_slides.pdf); the run of show and the demo script are in
+> [`DEMO_GUIDE.md`](DEMO_GUIDE.md).
 
 ## 1 · Problem and scenario
 

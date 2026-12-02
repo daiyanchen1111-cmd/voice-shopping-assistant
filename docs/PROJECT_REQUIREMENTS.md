@@ -7,7 +7,7 @@
 |---|---|
 | 文档版本 | v1.1 |
 | 创建日期 | 2026-11-23 |
-| 修订记录 | v1.1（2026-11-24）：根据讲师澄清，放宽数据集限制（DATA-01、DATA-06/07，附录 B）<br>v1.2（2026-11-25）：实现完成后更新状态；EVAL-06/07 等待评委 LLM key 后跑 ProofAgent（见 `docs/EVALUATION.md` §6）<br>v1.3（2026-11-25）：真实 Gemini 模式验证完成；ProofAgent 文字与语音评分卡及基于评分卡的失败分析完成（EVAL-06/07 ☑，`docs/EVALUATION.md` §5.4）；实时网页搜索仍缺 `SERPER_API_KEY`<br>v1.4（2026-11-28）：`web.search` 增加 Gemini Google Search grounding 后端（无需 Serper），LLM 模式场景评测 51/51 |
+| 修订记录 | v1.1（2026-11-24）：根据讲师澄清，放宽数据集限制（DATA-01、DATA-06/07，附录 B）<br>v1.2（2026-11-25）：实现完成后更新状态；EVAL-06/07 等待评委 LLM key 后跑 ProofAgent（见 `docs/EVALUATION.md` §6）<br>v1.3（2026-11-25）：真实 Gemini 模式验证完成；ProofAgent 文字与语音评分卡及基于评分卡的失败分析完成（EVAL-06/07 ☑，`docs/EVALUATION.md` §5.4）；实时网页搜索仍缺 `SERPER_API_KEY`<br>v1.4（2026-11-28）：`web.search` 增加 Gemini Google Search grounding 后端（无需 Serper），LLM 模式场景评测 51/51<br>v1.5（2026-12-01）：新增 ProofAgent Nano 运行时护栏（MCP，最多 4 个检查点）；演示电脑配好 Serper 实时搜价和一键启动脚本；代码推到 GitHub |
 | 状态图例 | ☐ 未开始 ◐ 进行中 ☑ 已完成 |
 | 级别图例 | **必须**：缺了会扣分；**可选**：原文写了 optionally 或 when needed |
 
@@ -233,9 +233,9 @@ Record → Transcribe → Process → Synthesize → Play。
 
 | 节点 | 提交内容 | 状态 |
 |---|---|---|
-| **Checkpoint 1 — Week 6** | 一页 proposal、问题定义、选定的数据切片、拟用工具、数据导入 notebook、简要相关工作 | ☐ |
-| **Checkpoint 2 — Week 8** | 架构图、LangGraph 流程、MCP/工具调用、UI wireframe、RAG 评测计划、MCP README 和 schema、初步 ProofAgent 评测计划/场景 | ☐ |
-| **Final — Week 10** | ≤7 分钟现场 demo、可运行的语音 agent、ProofAgent 评测结果、代码整洁的仓库、README、索引/MCP 构建脚本、简短演示文稿 | ◐ |
+| **Checkpoint 1 — Week 6** | 一页 proposal、问题定义、选定的数据切片、拟用工具、数据导入 notebook、简要相关工作 | —（不在本仓库跟踪） |
+| **Checkpoint 2 — Week 8** | 架构图、LangGraph 流程、MCP/工具调用、UI wireframe、RAG 评测计划、MCP README 和 schema、初步 ProofAgent 评测计划/场景 | —（不在本仓库跟踪） |
+| **Final — Week 10** | ≤7 分钟现场 demo、可运行的语音 agent、ProofAgent 评测结果、代码整洁的仓库、README、索引/MCP 构建脚本、简短演示文稿 | ☑（12 月 2 日展示） |
 
 ## 6. 评分标准（100 分）
 

@@ -2,14 +2,16 @@
 
 > 截至 **2026-12-01**。给接手开发的人（或新的 Claude Code 会话）看：先读这一页，再按需进入其他文档。
 > 最近一次门禁：2026-12-01，`make lint` 通过（ruff、format 208 个文件、mypy 83 个源文件），`make test` **1140 passed**（另有 5 个 live/slow 用例不在快速套件里）。
+>
+> **12/2 更新**：这份是 12 月 1 日代码发布前的开发交接记录，下面有些状态已经过时。之后的变化：代码已推到 GitHub（`daiyanchen1111-cmd/voice-shopping-assistant`）；ProofAgent Nano 运行时护栏已通过 MCP 接入；演示电脑换用新的 Gemini 免费层级 key，实时搜价改用 Serper；12 月 2 日期末展示。当前状态以 [README](../README.md) 为准。
 
 ## 1. 现状
 
 - **已完成**：功能、评测、文档和粘土界面 v3、v3.1。对应评分项的 P0 交付都已实现，两版界面都已在真实应用里验证。
-- **同伴在自己电脑上跑**：按 README 里 Quick start 前面的 "Run it on your computer" 做 5 步，Key 在页面侧栏 Models → Configure 里填。勾 "Remember on this computer" 时 Key 只写进本机 `.env`（已在 `.gitignore` 里）。
-- **仓库还没有任何提交**：当前在 `main` 分支，0 个 commit，所有文件都是 untracked。
-- **Gemini 预充额度已用完**：2026-11-28 起返回 HTTP 402。充值之前 agent 只能跑离线降级模式，也查不了实时价格。
-- **剩下的主要是演示准备**，大部分只能由你来做，见[第 8 节](#8-剩余工作)。
+- **同伴在自己电脑上跑**：按 README 里 "Setup and run" 一节做，Key 在页面侧栏 Models → Configure 里填。勾 "Remember on this computer" 时 Key 只写进本机 `.env`（已在 `.gitignore` 里）。
+- **仓库已发布**：12 月 1 日推到 GitHub（`daiyanchen1111-cmd/voice-shopping-assistant`），提交记录从那天开始。
+- **Gemini**：原账号的预充额度 2026-11-28 用完（HTTP 402）；12 月 1 日演示电脑换成新的免费层级 key，实时搜价改用 Serper。
+- **期末展示**：12 月 2 日。[第 8 节](#8-剩余工作)是 12 月 1 日时还剩下的演示准备工作。
 
 ## 2. 接手时先读
 
@@ -89,9 +91,9 @@ make lint && make test          # 门禁：离线，约 10 秒
 
 | 项 | 状态 | 影响和处理 |
 |---|---|---|
-| git | `main` 分支，0 个 commit | `git status --untracked-files=all` 列出 374 个未跟踪文件（2026-11-30 v3 完成时）：11/28 的 287 个，加上两版界面的文件。`data/`、`logs/`、`audio_out/`、`.env`、`.claude/`、`.superpowers/sdd/` 都已忽略。11/28 拟的提交信息是 `Add voice shopping agent with MCP tools, evaluation and docs`，加上界面后需要改写 |
-| Gemini 额度 | 已用完（402） | 状态徽标显示 “Catalog only”；回答是规则模板，语音用 macOS `say`，查不了实时价格 |
-| Serper | 没配 | 实时搜索每次要 8–19 秒（Gemini grounding）；配了 Serper 约 1 秒，而且不依赖 Gemini 额度 |
+| git | `main` 分支，12 月 1 日起推送到 GitHub | 之前在本地开发，没有提交记录；`data/`、`logs/` 等运行产物在 `.gitignore` 里，不进仓库 |
+| Gemini 额度 | 原账号已用完（402）；演示电脑用新的免费层级 key | 免费层级够跑 demo；完整评测需要开通计费 |
+| Serper | 演示电脑已配好（12 月 1 日） | 实时搜价约 1 秒，不依赖 Gemini 额度 |
 | 自录语音 | `eval/voice/recordings/` 为空 | 对应的 5 个语音场景会被跳过；合成语音的场景照常运行 |
 | 本地遗留 | 都在 git 忽略范围内，没有删除 | 这些都可以清理，但按约定删除前要先确认：`logs/runs/` 里有 913 份运行日志（其中 57 份是修复 #15 之前的无效运行）；`data/raw/` 里的 2020 数据集已不再使用；`data/external/meta_Toys_and_Games.overlap2020.jsonl`；三版界面的进度台账 `.superpowers/sdd/2026-11-30-clay-ui/`、`.superpowers/sdd/2026-11-30-clay-ui-v3/` 和 `.superpowers/sdd/2026-11-30-clay-ui-v3-1/`（后两个含每个任务开始前的快照，v3 是 `snap-1` 到 `snap-7`，v3.1 是 `snap-1` 到 `snap-5` 加 `snap-4fix`、`snap-4fix2`） |
 | :8501 上的 Streamlit | 11/30 20:11 启动（经 `scratchpad/harness/app_wrapper.py`），早于 v3.1 改成只监听 `127.0.0.1`，所以仍监听所有网卡 | 重启这个服务（平时用 `make app`）后，同一网络的其他设备就打不开了 |
