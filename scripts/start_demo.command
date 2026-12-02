@@ -31,7 +31,7 @@ if ! activate_env; then
   fi
 fi
 
-PORT="$(grep -E '^MCP_PORT=' .env 2>/dev/null | tail -1 | cut -d= -f2)"; PORT="${PORT:-8765}"
+PORT="$(grep -E '^MCP_PORT=' .env 2>/dev/null | tail -1 | cut -d= -f2- | sed -E 's/[[:space:]]+#.*$//; s/^[[:space:]]+//; s/[[:space:]]+$//')"; PORT="${PORT:-8765}"
 for p in "$PORT" 8501; do   # stop an old copy of the demo, then wait until its port is free
   lsof -ti "tcp:$p" 2>/dev/null | xargs kill 2>/dev/null
   for _ in $(seq 1 30); do lsof -ti "tcp:$p" -sTCP:LISTEN >/dev/null 2>&1 || break; sleep 0.5; done

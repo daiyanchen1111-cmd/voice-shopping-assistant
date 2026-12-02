@@ -15,7 +15,8 @@ CONDA_FALLBACKS="$HOME/miniconda3/bin/conda $HOME/anaconda3/bin/conda $HOME/mini
 step() { printf '\n\033[1;36m== %s\033[0m\n' "$*"; }
 ok() { printf '\033[32m✓ %s\033[0m\n' "$*"; }
 warn() { printf '\033[33m! %s\033[0m\n' "$*"; }
-getv() { grep -E "^$1=" "$ENVF" 2>/dev/null | tail -1 | cut -d= -f2-; }
+# Like the app (python-dotenv): drop an inline ` # comment` and surrounding spaces.
+getv() { grep -E "^$1=" "$ENVF" 2>/dev/null | tail -1 | cut -d= -f2- | sed -E 's/[[:space:]]+#.*$//; s/^[[:space:]]+//; s/[[:space:]]+$//'; }
 setv() { touch "$ENVF"; sed -i '' "/^$1=/d" "$ENVF"; printf '%s=%s\n' "$1" "$2" >> "$ENVF"; }
 
 step "Voice Shopping Agent setup in $ROOT"
